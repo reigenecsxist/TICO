@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,21 +8,23 @@
     <!-- Fontes Google: Inter e Nunito Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,800;0,6..12,900;1,6..12,800;1,6..12,900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <!-- Ícones FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
+<body>
     <div class="dashboard-container">
-        
+
         <!-- Sidebar Esquerda Unificada -->
         <aside class="sidebar">
             <div class="logo">
                 <h2 class="app-brand">TICO</h2>
             </div>
-            
+
             <nav class="menu">
                 <a href="feed.html" class="menu-item">
                     <i class="fa-solid fa-house"></i>
@@ -34,10 +37,6 @@
                 <a href="explorar.html" class="menu-item">
                     <i class="fa-solid fa-compass"></i>
                     <span>Explorar Projetos</span>
-                </a>
-                <a href="criar-projeto.html" class="menu-item">
-                    <i class="fa-solid fa-circle-plus"></i>
-                    <span>Criar Projeto</span>
                 </a>
                 <a href="talentos.html" class="menu-item">
                     <i class="fa-solid fa-users"></i>
@@ -61,14 +60,15 @@
 
         <!-- Conteúdo Principal -->
         <main class="main-content">
-            
+
             <!-- Barra Superior (Topbar) -->
             <header class="topbar">
                 <div>
                     <h1>Meu Perfil Acadêmico</h1>
-                    <p class="subtitle" style="margin-bottom: 0;">Visualize seus dados institucionais, histórico de equipes e competências cadastradas.</p>
+                    <p class="subtitle" style="margin-bottom: 0;">Visualize seus dados institucionais, histórico de
+                        equipes e competências cadastradas.</p>
                 </div>
-                
+
                 <div class="topbar-actions">
                     <div class="search-box">
                         <i class="fa-solid fa-magnifying-glass"></i>
@@ -82,9 +82,9 @@
 
                     <!-- User Pill no Topo -->
                     <a href="perfil.html" class="topbar-user-badge">
-                        <img src="https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=80" 
-                             th:src="${usuario.avatarUrl} ?: 'https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=80'" 
-                             alt="Avatar">
+                        <img src="https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=80"
+                            th:src="${usuario.avatarUrl} ?: 'https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=80'"
+                            alt="Avatar">
                         <div class="topbar-user-info">
                             <strong th:text="${usuario.nome} ?: 'Gabriel de Moura'">Gabriel de Moura</strong>
                             <small th:text="${usuario.campus} ?: 'UEG Pires do Rio'">UEG Pires do Rio</small>
@@ -99,35 +99,51 @@
 
             <!-- Grid de Cards (Bento Grid) -->
             <div class="dashboard-grid">
-                
+
                 <!-- Card 1: Informações do Usuário -->
                 <div class="card profile-card">
                     <a href="configuracoes.html" class="edit-btn" title="Editar Informações nas Configurações">
                         <i class="fa-regular fa-pen-to-square"></i>
                     </a>
-                    
+
                     <div class="profile-header">
                         <div class="avatar">
-                            <img src="https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=120" 
-                                 th:src="${usuario.avatarUrl} ?: 'https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=120'" 
-                                 alt="Avatar do Usuário">
+                            <img src="https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=120"
+                                th:src="${usuario.avatarUrl} ?: 'https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=120'"
+                                alt="Avatar do Usuário">
                         </div>
                         <div class="profile-info">
                             <h2 id="user-name" th:text="${usuario.nome} ?: 'Gabriel de Moura'">Gabriel de Moura</h2>
-                            <span id="user-role" th:text="${usuario.cargo} ?: 'Desenvolvedor Fullstack | Eng. de Software'">Desenvolvedor Fullstack | Eng. de Software</span>
-                            <p class="subtitle" th:text="${usuario.instituicao} ?: 'Universidade Estadual de Goiás - UEG'">Universidade Estadual de Goiás - UEG</p>
-                            
+                            <span id="user-role"
+                                th:text="${usuario.cargo} ?: 'Desenvolvedor Fullstack | Eng. de Software'">Desenvolvedor
+                                Fullstack | Eng. de Software</span>
+                            <p class="subtitle"
+                                th:text="${usuario.instituicao} ?: 'Universidade Estadual de Goiás - UEG'">Universidade
+                                Estadual de Goiás - UEG</p>
+
                             <ul class="info-list">
-                                <li><strong>Ingresso no GAIO:</strong> <span th:text="${usuario.dataIngresso} ?: 'Outubro de 2026'">Outubro de 2026</span></li>
-                                <li><strong>Especialidade:</strong> <span th:text="${usuario.especialidade} ?: 'Engenharia de Software & IoT'">Engenharia de Software & IoT</span></li>
-                                <li><strong>Câmpus / Unidade:</strong> <span th:text="${usuario.campus} ?: 'Pires do Rio, GO'">Pires do Rio, GO</span></li>
-                                <li><strong>Email Oficial:</strong> <span th:text="${usuario.email} ?: 'gabriel.moura@ueg.br'">gabriel.moura@ueg.br</span></li>
+                                <li><strong>Ingresso no GAIO:</strong> <span
+                                        th:text="${usuario.dataIngresso} ?: 'Outubro de 2026'">Outubro de 2026</span>
+                                </li>
+                                <li><strong>Especialidade:</strong> <span
+                                        th:text="${usuario.especialidade} ?: 'Engenharia de Software & IoT'">Engenharia
+                                        de Software & IoT</span></li>
+                                <li><strong>Câmpus / Unidade:</strong> <span
+                                        th:text="${usuario.campus} ?: 'Pires do Rio, GO'">Pires do Rio, GO</span></li>
+                                <li><strong>Email Oficial:</strong> <span
+                                        th:text="${usuario.email} ?: 'gabriel.moura@ueg.br'">gabriel.moura@ueg.br</span>
+                                </li>
                             </ul>
 
                             <div class="social-links">
-                                <a href="https://github.com" th:href="${usuario.githubUrl} ?: 'https://github.com'" target="_blank"><i class="fa-brands fa-github"></i></a>
-                                <a href="https://linkedin.com" th:href="${usuario.linkedinUrl} ?: 'https://linkedin.com'" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-                                <a href="http://lattes.cnpq.br" th:href="${usuario.lattesUrl} ?: 'http://lattes.cnpq.br'" target="_blank" title="Currículo Lattes"><i class="fa-solid fa-graduation-cap"></i></a>
+                                <a href="https://github.com" th:href="${usuario.githubUrl} ?: 'https://github.com'"
+                                    target="_blank"><i class="fa-brands fa-github"></i></a>
+                                <a href="https://linkedin.com"
+                                    th:href="${usuario.linkedinUrl} ?: 'https://linkedin.com'" target="_blank"><i
+                                        class="fa-brands fa-linkedin"></i></a>
+                                <a href="http://lattes.cnpq.br"
+                                    th:href="${usuario.lattesUrl} ?: 'http://lattes.cnpq.br'" target="_blank"
+                                    title="Currículo Lattes"><i class="fa-solid fa-graduation-cap"></i></a>
                             </div>
                         </div>
                     </div>
@@ -140,48 +156,57 @@
                             <h3>Minhas Habilidades</h3>
                             <p class="subtitle">Tags de pareamento automático em projetos</p>
                         </div>
-                        <a href="configuracoes.html" style="font-size: 12px; color: var(--primary-color); text-decoration: none; font-weight: 600;">+ Gerenciar</a>
+                        <a href="configuracoes.html"
+                            style="font-size: 12px; color: var(--primary-color); text-decoration: none; font-weight: 600;">+
+                            Gerenciar</a>
                     </div>
-                    
+
                     <div class="skills-container">
                         <!-- Iteração Thymeleaf com fallback -->
                         <span class="skill-tag" th:each="hab : ${usuario.habilidades}">
                             <i class="fa-solid fa-tag"></i> <span th:text="${hab.nome}">Tag</span>
                         </span>
-                        
+
                         <!-- Fallback visual para visualização estática -->
-                        <span class="skill-tag" th:if="${usuario == null or usuario.habilidades == null}"><i class="fa-brands fa-java"></i> Java / Spring Boot</span>
-                        <span class="skill-tag" th:if="${usuario == null or usuario.habilidades == null}"><i class="fa-solid fa-microchip"></i> Eletrônica / IoT</span>
-                        <span class="skill-tag" th:if="${usuario == null or usuario.habilidades == null}"><i class="fa-solid fa-database"></i> PostgreSQL</span>
-                        <span class="skill-tag" th:if="${usuario == null or usuario.habilidades == null}"><i class="fa-solid fa-fire-burner"></i> Soldagem MIG</span>
-                        <span class="skill-tag" th:if="${usuario == null or usuario.habilidades == null}"><i class="fa-solid fa-leaf"></i> Hidroponia</span>
+                        <span class="skill-tag" th:if="${usuario == null or usuario.habilidades == null}"><i
+                                class="fa-brands fa-java"></i> Java / Spring Boot</span>
+                        <span class="skill-tag" th:if="${usuario == null or usuario.habilidades == null}"><i
+                                class="fa-solid fa-microchip"></i> Eletrônica / IoT</span>
+                        <span class="skill-tag" th:if="${usuario == null or usuario.habilidades == null}"><i
+                                class="fa-solid fa-database"></i> PostgreSQL</span>
+                        <span class="skill-tag" th:if="${usuario == null or usuario.habilidades == null}"><i
+                                class="fa-solid fa-fire-burner"></i> Soldagem MIG</span>
+                        <span class="skill-tag" th:if="${usuario == null or usuario.habilidades == null}"><i
+                                class="fa-solid fa-leaf"></i> Hidroponia</span>
                     </div>
                 </div>
 
                 <!-- Card 3: Histórico de Projetos -->
                 <div class="card projects-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                         <h3 style="margin-bottom: 0;">Meus Projetos & Equipes</h3>
-                        <a href="criar-projeto.html" class="btn-primary btn-sm">
-                            <i class="fa-solid fa-plus"></i> Novo Projeto
-                        </a>
                     </div>
-                    
+
                     <div class="timeline">
                         <!-- Projeto 1 (Completado) -->
                         <div class="timeline-item item-light-green">
                             <div class="timeline-dot dot-green"></div>
                             <div class="timeline-content">
                                 <div class="item-header">
-                                    <h4 th:text="${projetoConcluido.titulo} ?: 'Estufa Semi-Hidropônica Integrada'">Estufa Semi-Hidropônica Integrada</h4>
-                                    <span class="status-badge bg-green" th:text="${projetoConcluido.status} ?: 'Concluído'">Concluído</span>
+                                    <h4 th:text="${projetoConcluido.titulo} ?: 'Estufa Semi-Hidropônica Integrada'">
+                                        Estufa Semi-Hidropônica Integrada</h4>
+                                    <span class="status-badge bg-green"
+                                        th:text="${projetoConcluido.status} ?: 'Concluído'">Concluído</span>
                                 </div>
-                                <p th:text="${projetoConcluido.descricao} ?: 'Estruturação em eucalipto tratado e telemetria de solo e irrigação automatizada.'">
+                                <p
+                                    th:text="${projetoConcluido.descricao} ?: 'Estruturação em eucalipto tratado e telemetria de solo e irrigação automatizada.'">
                                     Estruturação em eucalipto tratado e telemetria de solo e irrigação automatizada.
                                 </p>
                                 <span class="meta-info">Equipe de 3 pessoas • Bolsista PIBIC</span>
                             </div>
-                            <a href="projeto-detalhes.html" class="action-btn" title="Ver detalhes do projeto" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                            <a href="projeto-detalhes.html" class="action-btn" title="Ver detalhes do projeto"
+                                style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
                                 <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>
@@ -194,10 +219,12 @@
                                     <h4>Módulo <span class="app-brand">TICO</span> - Plataforma GAIO</h4>
                                     <span class="status-badge bg-orange">Em andamento</span>
                                 </div>
-                                <p>Desenvolvimento da arquitetura MVC com Spring Boot, Thymeleaf e sistema de matching de competências.</p>
+                                <p>Desenvolvimento da arquitetura MVC com Spring Boot, Thymeleaf e sistema de matching
+                                    de competências.</p>
                                 <span class="meta-info">Parceria com Kawic • 2 Vagas Abertas</span>
                             </div>
-                            <a href="projeto-detalhes.html" class="action-btn" title="Ver detalhes do projeto" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                            <a href="projeto-detalhes.html" class="action-btn" title="Ver detalhes do projeto"
+                                style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
                                 <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>
@@ -209,19 +236,23 @@
                     <h3>Avisos da Comunidade GAIO</h3>
                     <ul class="features-list">
                         <li th:each="aviso : ${avisosComunidade}">
-                            <strong th:text="${aviso.titulo}">Título do Aviso</strong> <span th:text="${aviso.conteudo}">Conteúdo</span>
+                            <strong th:text="${aviso.titulo}">Título do Aviso</strong> <span
+                                th:text="${aviso.conteudo}">Conteúdo</span>
                         </li>
                         <li th:if="${avisosComunidade == null}">
                             <strong>Edital PIBIC:</strong> Faltam 5 dias para o encerramento das inscrições de equipes.
                         </li>
                         <li th:if="${avisosComunidade == null}">
-                            <strong>Nova Vaga:</strong> Projeto de Automação no Câmpus Pires do Rio busca aluno com Python/OpenCV.
+                            <strong>Nova Vaga:</strong> Projeto de Automação no Câmpus Pires do Rio busca aluno com
+                            Python/OpenCV.
                         </li>
                         <li th:if="${avisosComunidade == null}">
-                            <strong>Dica TICO:</strong> Mantenha suas tags de habilidades sempre atualizadas para aparecer no topo das buscas.
+                            <strong>Dica TICO:</strong> Mantenha suas tags de habilidades sempre atualizadas para
+                            aparecer no topo das buscas.
                         </li>
                     </ul>
-                    <a href="explorar.html" class="btn-primary-inverse" style="display: block; text-align: center; text-decoration: none;">
+                    <a href="explorar.html" class="btn-primary-inverse"
+                        style="display: block; text-align: center; text-decoration: none;">
                         Buscar Novas Equipes
                     </a>
                 </div>
@@ -230,5 +261,7 @@
         </main>
     </div>
 
+    <script src="script.js"></script>
 </body>
+
 </html>

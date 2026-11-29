@@ -7,7 +7,7 @@
     <!-- Fontes Google: Inter e Nunito Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,800;0,6..12,900;1,6..12,800;1,6..12,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Ícones FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -34,10 +34,6 @@
                 <a href="explorar.html" class="menu-item">
                     <i class="fa-solid fa-compass"></i>
                     <span>Explorar Projetos</span>
-                </a>
-                <a href="criar-projeto.html" class="menu-item">
-                    <i class="fa-solid fa-circle-plus"></i>
-                    <span>Criar Projeto</span>
                 </a>
                 <a href="talentos.html" class="menu-item active">
                     <i class="fa-solid fa-users"></i>
@@ -70,9 +66,6 @@
                 </div>
                 
                 <div class="topbar-actions">
-                    <a href="criar-projeto.html" class="btn-primary btn-sm">
-                        <i class="fa-solid fa-plus"></i> Criar Demanda de Equipe
-                    </a>
 
                     <!-- User Pill no Topo -->
                     <a href="perfil.html" class="topbar-user-badge">
@@ -208,7 +201,7 @@
                         <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
                             <i class="fa-regular fa-user"></i> Ver Perfil
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" onclick="alert('Convite enviado com sucesso para Lucas Ferreira!')">
+                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Convite enviado com sucesso para Lucas Ferreira!">
                             <i class="fa-solid fa-paper-plane"></i> Convidar
                         </button>
                     </div>
@@ -254,7 +247,7 @@
                         <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
                             <i class="fa-regular fa-user"></i> Ver Perfil
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" onclick="alert('Convite enviado com sucesso para Beatriz Santos!')">
+                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Convite enviado com sucesso para Beatriz Santos!">
                             <i class="fa-solid fa-paper-plane"></i> Convidar
                         </button>
                     </div>
@@ -300,7 +293,7 @@
                         <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
                             <i class="fa-regular fa-user"></i> Ver Perfil
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" onclick="alert('Convite enviado com sucesso para Mariana Alencar!')">
+                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Convite enviado com sucesso para Mariana Alencar!">
                             <i class="fa-solid fa-paper-plane"></i> Convidar
                         </button>
                     </div>
@@ -346,7 +339,7 @@
                         <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
                             <i class="fa-regular fa-user"></i> Ver Perfil
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" onclick="alert('Convite enviado com sucesso para Rodrigo Lima!')">
+                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Convite enviado com sucesso para Rodrigo Lima!">
                             <i class="fa-solid fa-paper-plane"></i> Convidar
                         </button>
                     </div>
@@ -392,7 +385,7 @@
                         <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
                             <i class="fa-regular fa-user"></i> Ver Perfil
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" onclick="alert('Convite enviado com sucesso para Thiago Mendonça!')">
+                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Convite enviado com sucesso para Thiago Mendonça!">
                             <i class="fa-solid fa-paper-plane"></i> Convidar
                         </button>
                     </div>
@@ -437,7 +430,7 @@
                         <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
                             <i class="fa-regular fa-user"></i> Ver Perfil
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" onclick="alert('Convite enviado com sucesso para Camila Vasconcelos!')">
+                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Convite enviado com sucesso para Camila Vasconcelos!">
                             <i class="fa-solid fa-paper-plane"></i> Convidar
                         </button>
                     </div>
@@ -448,5 +441,6 @@
         </main>
     </div>
 
+    <script src="script.js"></script>
 </body>
 </html>

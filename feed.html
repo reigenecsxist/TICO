@@ -7,7 +7,7 @@
     <!-- Fontes Google: Inter e Nunito Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,800;0,6..12,900;1,6..12,800;1,6..12,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Ícones FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -34,10 +34,6 @@
                 <a href="explorar.html" class="menu-item">
                     <i class="fa-solid fa-compass"></i>
                     <span>Explorar Projetos</span>
-                </a>
-                <a href="criar-projeto.html" class="menu-item">
-                    <i class="fa-solid fa-circle-plus"></i>
-                    <span>Criar Projeto</span>
                 </a>
                 <a href="talentos.html" class="menu-item">
                     <i class="fa-solid fa-users"></i>
@@ -174,15 +170,11 @@
                             <img src="https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=80" 
                                  th:src="${usuarioLogado.avatarUrl} ?: 'https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=80'" 
                                  alt="Avatar">
-                            <button class="create-post-trigger" onclick="window.location.href='criar-projeto.html'">
+                            <button class="create-post-trigger" type="button" id="abrir-publicacao">
                                 No que você está trabalhando ou precisando de equipe na UEG?
                             </button>
                         </div>
                         <div class="create-post-actions">
-                            <a href="criar-projeto.html" class="post-action-btn action-vaga">
-                                <i class="fa-solid fa-briefcase"></i>
-                                <span>Demanda de Projeto</span>
-                            </a>
                             <button type="button" class="post-action-btn action-midia">
                                 <i class="fa-regular fa-image"></i>
                                 <span>Mídia / Foto</span>
@@ -550,5 +542,6 @@
         </main>
     </div>
 
+    <script src="script.js"></script>
 </body>
 </html>

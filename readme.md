@@ -24,9 +24,22 @@ A interface do TICO é construída em **HTML5**, **CSS3 puro** (sem frameworks u
 | **Configurações da Conta** | [`configuracoes.html`](configuracoes.html) | Painel de controle do usuário dividido em abas: dados acadêmicos sincronizados, preferências de visibilidade no banco de talentos, alertas de novas vagas por e-mail e segurança/SSO UEG. |
 | **Meu Perfil** | [`perfil.html`](perfil.html) | Visão em *Bento Grid* do acadêmico: identificação e redes (Lattes/GitHub), nuvem de tags de habilidades, linha do tempo de projetos concluídos/ativos e avisos da comunidade. |
 | **Explorar Oportunidades** | [`explorar.html`](explorar.html) | Catálogo de projetos com vagas abertas, filtros por grandes áreas do conhecimento e pílulas de busca rápida por tecnologia. |
-| **Criar Novo Projeto** | [`criar-projeto.html`](criar-projeto.html) | Formulário estruturado para submissão de projetos: escopo, alocação de vagas (remuneradas ou voluntárias) e seleção interativa de competências necessárias para o pareamento. |
 | **Detalhes do Projeto** | [`projeto-detalhes.html`](projeto-detalhes.html) | Visão completa do projeto: justificativa, objetivos, competências aplicadas, perfil do orientador, requisitos de cada vaga e fluxo de candidatura. |
 | **Autenticação & Onboarding** | [`login.html`](login.html) e [`cadastro.html`](cadastro.html) | Fluxo de início de sessão (com suporte a login institucional UEG) e onboarding em duas etapas com cadastro de competências iniciais. |
+
+> **Tela reservada:** a tela *Criar Novo Projeto* foi retirada da navegação, pois a criação e a gestão de projetos já são feitas pelo GAIO, sistema pai do TICO. O arquivo foi guardado em [`futuro/criar-projeto.html`](futuro/criar-projeto.html) para a futura integração.
+
+## ⚡ Interatividade (JavaScript)
+
+Todas as páginas carregam o arquivo [`script.js`](script.js), escrito em JavaScript puro e sem bibliotecas. Cada função só age se a página tiver os elementos dela, e nada é salvo em servidor:
+
+* **Avisos na tela (toast):** substituem os `alert()`; qualquer botão com `data-aviso="texto"` mostra a mensagem.
+* **Animação de entrada:** os cards aparecem suavemente ao rolar a página (`IntersectionObserver`).
+* **Busca em tempo real:** filtra posts, talentos e projetos enquanto o usuário digita, ignorando acentos.
+* **Filtros rápidos:** as pílulas de tecnologia em *Explorar* filtram os projetos.
+* **Feed:** apoiar (com contador), comentar com Enter, copiar link, enviar a colega e criar uma nova publicação.
+* **Configurações:** menu lateral com rolagem suave, aviso nos interruptores e ao salvar.
+* **Cadastro:** confere se as senhas são iguais e conta as competências marcadas.
 
 ---
 

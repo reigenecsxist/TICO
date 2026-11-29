@@ -7,7 +7,7 @@
     <!-- Fontes Google: Inter e Nunito Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,800;0,6..12,900;1,6..12,800;1,6..12,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Ícones FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -34,10 +34,6 @@
                 <a href="explorar.html" class="menu-item">
                     <i class="fa-solid fa-compass"></i>
                     <span>Explorar Projetos</span>
-                </a>
-                <a href="criar-projeto.html" class="menu-item">
-                    <i class="fa-solid fa-circle-plus"></i>
-                    <span>Criar Projeto</span>
                 </a>
                 <a href="talentos.html" class="menu-item">
                     <i class="fa-solid fa-users"></i>
@@ -70,9 +66,6 @@
                 </div>
                 
                 <div class="topbar-actions">
-                    <a href="criar-projeto.html" class="btn-primary btn-sm">
-                        <i class="fa-solid fa-file-circle-plus"></i> Vincular Novo Projeto a Edital
-                    </a>
 
                     <!-- User Pill no Topo -->
                     <a href="perfil.html" class="topbar-user-badge">
@@ -177,9 +170,9 @@
                         <a href="#" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
                             <i class="fa-regular fa-file-pdf"></i> Edital PDF
                         </a>
-                        <a href="criar-projeto.html" class="btn-primary btn-sm" style="flex: 1; text-align: center;">
+                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="A submissão de equipes é feita pelo GAIO.">
                             <i class="fa-solid fa-paper-plane"></i> Submeter Equipe
-                        </a>
+                        </button>
                     </div>
                 </div>
 
@@ -226,9 +219,9 @@
                         <a href="#" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
                             <i class="fa-regular fa-file-pdf"></i> Edital PDF
                         </a>
-                        <a href="criar-projeto.html" class="btn-primary btn-sm" style="flex: 1; text-align: center;">
+                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="A submissão de equipes é feita pelo GAIO.">
                             <i class="fa-solid fa-paper-plane"></i> Submeter Equipe
-                        </a>
+                        </button>
                     </div>
                 </div>
 
@@ -275,7 +268,7 @@
                         <a href="#" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
                             <i class="fa-solid fa-circle-info"></i> Regulamento
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" onclick="alert('Inscrição da equipe iniciada via GAIO!')">
+                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Inscrição da equipe iniciada via GAIO!">
                             <i class="fa-solid fa-user-group"></i> Montar Time
                         </button>
                     </div>
@@ -324,7 +317,7 @@
                         <a href="#" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
                             <i class="fa-regular fa-file-lines"></i> Modelo Resumo
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" onclick="alert('Redirecionando para o formulário de submissão do resumo!')">
+                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Redirecionando para o formulário de submissão do resumo!">
                             <i class="fa-solid fa-upload"></i> Submeter Artigo
                         </button>
                     </div>
@@ -335,5 +328,6 @@
         </main>
     </div>
 
+    <script src="script.js"></script>
 </body>
 </html>
