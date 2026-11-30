@@ -23,9 +23,12 @@
         <aside class="sidebar">
             <div class="logo">
                 <h2 class="app-brand">TICO</h2>
+                <button type="button" class="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
 
-            <nav class="menu">
+            <nav class="menu" id="menu-principal">
                 <a href="feed.html" class="menu-item">
                     <i class="fa-solid fa-house"></i>
                     <span>Feed Inicial</span>
@@ -65,7 +68,7 @@
             <header class="topbar">
                 <div>
                     <h1>Meu Perfil Acadêmico</h1>
-                    <p class="subtitle" style="margin-bottom: 0;">Visualize seus dados institucionais, histórico de
+                    <p class="subtitle u-mb-0">Visualize seus dados institucionais, histórico de
                         equipes e competências cadastradas.</p>
                 </div>
 
@@ -151,13 +154,13 @@
 
                 <!-- Card 2: Habilidades Cadastradas -->
                 <div class="card skills-card">
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div class="u-d-flex u-justificar-entre u-alinhar-inicio">
                         <div>
                             <h3>Minhas Habilidades</h3>
                             <p class="subtitle">Tags de pareamento automático em projetos</p>
                         </div>
-                        <a href="configuracoes.html"
-                            style="font-size: 12px; color: var(--primary-color); text-decoration: none; font-weight: 600;">+
+                        <a class="u-fs-12 u-cor-tijolo u-sublinhado-nenhum u-peso-600" href="configuracoes.html"
+                           >+
                             Gerenciar</a>
                     </div>
 
@@ -183,9 +186,16 @@
 
                 <!-- Card 3: Histórico de Projetos -->
                 <div class="card projects-card">
-                    <div
-                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                        <h3 style="margin-bottom: 0;">Meus Projetos & Equipes</h3>
+                    <div class="u-d-flex u-justificar-entre u-alinhar-centro u-mb-20"
+                       >
+                        <h3 class="u-mb-0">Meus Projetos & Equipes</h3>
+                    </div>
+
+                    <!-- Estado vazio: aparece quando o usuário ainda não tem projetos -->
+                    <div class="estado-vazio" hidden th:hidden="${not #lists.isEmpty(projetos)}">
+                        <i class="fa-regular fa-folder-open"></i>
+                        <p>Você ainda não participa de nenhum projeto.</p>
+                        <a href="explorar.html" th:href="@{/explorar}" class="btn-primary btn-sm">Explorar projetos com vagas</a>
                     </div>
 
                     <div class="timeline">
@@ -205,8 +215,8 @@
                                 </p>
                                 <span class="meta-info">Equipe de 3 pessoas • Bolsista PIBIC</span>
                             </div>
-                            <a href="projeto-detalhes.html" class="action-btn" title="Ver detalhes do projeto"
-                                style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                            <a href="projeto-detalhes.html" class="action-btn u-d-flex u-alinhar-centro u-justificar-centro u-sublinhado-nenhum" title="Ver detalhes do projeto"
+                               >
                                 <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>
@@ -223,8 +233,8 @@
                                     de competências.</p>
                                 <span class="meta-info">Parceria com Kawic • 2 Vagas Abertas</span>
                             </div>
-                            <a href="projeto-detalhes.html" class="action-btn" title="Ver detalhes do projeto"
-                                style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                            <a href="projeto-detalhes.html" class="action-btn u-d-flex u-alinhar-centro u-justificar-centro u-sublinhado-nenhum" title="Ver detalhes do projeto"
+                               >
                                 <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>
@@ -251,8 +261,8 @@
                             aparecer no topo das buscas.
                         </li>
                     </ul>
-                    <a href="explorar.html" class="btn-primary-inverse"
-                        style="display: block; text-align: center; text-decoration: none;">
+                    <a href="explorar.html" class="btn-primary-inverse u-d-bloco u-texto-centro u-sublinhado-nenhum"
+                       >
                         Buscar Novas Equipes
                     </a>
                 </div>
@@ -264,4 +274,4 @@
     <script src="script.js"></script>
 </body>
 
-</html>
+</html>

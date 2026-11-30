@@ -64,7 +64,7 @@
             
             <!-- Barra Superior (Topbar) -->
             <header class="topbar">
-                <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="u-d-flex u-alinhar-centro u-gap-12">
                     <a href="../explorar.html" class="btn-outline btn-sm" title="Voltar à lista">
                         <i class="fa-solid fa-arrow-left"></i> Voltar
                     </a>
@@ -103,17 +103,17 @@
             <div class="create-project-wrapper">
                 <div class="form-card">
                     
-                    <div style="margin-bottom: 24px;">
-                        <span class="badge-featured" style="margin-bottom: 10px;">Alocação de Talentos UEG</span>
-                        <h2 style="font-size: 24px; color: var(--accent-color); margin-bottom: 6px;">Publique sua Iniciativa</h2>
-                        <p class="subtitle" style="margin-bottom: 0;">Defina o escopo do projeto e as tags de habilidades que sua equipe precisa. O <span class="app-brand">TICO</span> fará o match automático com os estudantes cadastrados.</p>
+                    <div class="u-mb-24">
+                        <span class="badge-featured u-mb-10">Alocação de Talentos UEG</span>
+                        <h2 class="u-fs-24 u-cor-petroleo u-mb-6">Publique sua Iniciativa</h2>
+                        <p class="subtitle u-mb-0">Defina o escopo do projeto e as tags de habilidades que sua equipe precisa. O <span class="app-brand">TICO</span> fará o match automático com os estudantes cadastrados.</p>
                     </div>
 
                     <!-- Formulário com Notações Thymeleaf -->
                     <form action="explorar.html" th:action="@{/projetos/salvar}" th:object="${projeto}" method="POST">
                         
                         <!-- SEÇÃO 1: Dados Gerais do Projeto -->
-                        <div class="form-section-divider" style="margin-top: 10px;">
+                        <div class="form-section-divider u-mt-10">
                             <i class="fa-solid fa-circle-info"></i>
                             <h3>1. Identificação Geral</h3>
                         </div>
@@ -177,7 +177,7 @@
                             <h3>2. Habilidades que a Equipe Precisa</h3>
                         </div>
 
-                        <p class="form-hint" style="margin-bottom: 12px;">
+                        <p class="form-hint u-mb-12">
                             Marque as competências que você busca nos candidatos. Alunos com essas tags cadastradas receberão recomendação prioritária deste projeto.
                         </p>
 

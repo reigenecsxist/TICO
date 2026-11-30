@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Explorar Projetos & Talentos - TICO</title>
-    <!-- Fontes Google: Inter e Nunito Sans (ExtraBold/Black) -->
+    <!-- Fontes Google: Bricolage Grotesque (títulos) e Figtree (texto) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,9 +20,12 @@
         <aside class="sidebar">
             <div class="logo">
                 <h2 class="app-brand">TICO</h2>
+                <button type="button" class="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
             
-            <nav class="menu">
+            <nav class="menu" id="menu-principal">
                 <a href="feed.html" class="menu-item">
                     <i class="fa-solid fa-house"></i>
                     <span>Feed Inicial</span>
@@ -62,7 +65,7 @@
             <header class="topbar">
                 <div>
                     <h1>Explorar Oportunidades</h1>
-                    <p class="subtitle" style="margin-bottom: 0;">Encontre projetos acadêmicos com vagas ou descubra colaboradores com as habilidades certas.</p>
+                    <p class="subtitle u-mb-0">Encontre projetos acadêmicos com vagas ou descubra colaboradores com as habilidades certas.</p>
                 </div>
                 
                 <div class="topbar-actions">
@@ -117,7 +120,7 @@
                     </div>
 
                     <div>
-                        <select class="form-select" style="padding: 10px 14px; font-size: 13px; background-color: var(--bg-main);">
+                        <select class="form-select u-p-10-14 u-fs-13 u-fundo-claro">
                             <option value="">Todos os Cursos / Áreas</option>
                             <option value="eng-software">Engenharia de Software</option>
                             <option value="sistemas-info">Sistemas de Informação</option>
@@ -128,7 +131,7 @@
                     </div>
 
                     <div>
-                        <select class="form-select" style="padding: 10px 14px; font-size: 13px; background-color: var(--bg-main);">
+                        <select class="form-select u-p-10-14 u-fs-13 u-fundo-claro">
                             <option value="">Todos os Câmpus UEG</option>
                             <option value="anapolis">Anápolis (CET)</option>
                             <option value="pires-do-rio">Pires do Rio</option>
@@ -138,7 +141,7 @@
                         </select>
                     </div>
 
-                    <button type="submit" class="btn-primary" style="padding: 10px 18px;">
+                    <button type="submit" class="btn-primary u-p-10-18">
                         <i class="fa-solid fa-filter"></i> Filtrar
                     </button>
                 </form>
@@ -160,11 +163,11 @@
             <!-- ================= PAINEL 1: VITRINE DE PROJETOS ================= -->
             <div id="painel-projetos">
                 
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                    <h3 style="font-size: 18px; color: var(--accent-color);">
+                <div class="u-d-flex u-justificar-entre u-alinhar-centro u-mb-20">
+                    <h3 class="u-fs-18 u-cor-petroleo">
                         Projetos com Vagas de Pareamento Abertas
                     </h3>
-                    <span style="font-size: 13px; color: var(--text-secondary);">Exibindo 6 projetos</span>
+                    <span class="contador-resultados" id="contador-projetos" aria-live="polite">Exibindo 6 projetos</span>
                 </div>
 
                 <div class="cards-grid">
@@ -397,11 +400,11 @@
             <!-- ================= PAINEL 2: BANCO DE TALENTOS ================= -->
             <div id="painel-talentos">
                 
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                    <h3 style="font-size: 18px; color: var(--accent-color);">
+                <div class="u-d-flex u-justificar-entre u-alinhar-centro u-mb-20">
+                    <h3 class="u-fs-18 u-cor-petroleo">
                         Estudantes e Pesquisadores com Habilidades Cadastradas
                     </h3>
-                    <span style="font-size: 13px; color: var(--text-secondary);">Exibindo 6 talentos</span>
+                    <span class="u-fs-13 u-cor-secundario">Exibindo 6 talentos</span>
                 </div>
 
                 <div class="cards-grid">
@@ -424,7 +427,7 @@
                             Desenvolvedor Fullstack com foco em ecossistema Spring Boot, arquitetura MVC com Thymeleaf e automação de serviços.
                         </p>
 
-                        <div class="skills-container" style="margin-top: 0; margin-bottom: 16px;">
+                        <div class="skills-container u-mt-0 u-mb-16">
                             <span class="skill-tag"><i class="fa-brands fa-java"></i> Java</span>
                             <span class="skill-tag"><i class="fa-solid fa-gears"></i> Spring Boot</span>
                             <span class="skill-tag"><i class="fa-solid fa-database"></i> SQL</span>
@@ -432,10 +435,10 @@
                         </div>
 
                         <div class="talent-footer">
-                            <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1;">
+                            <a href="perfil.html" class="btn-outline btn-sm u-flex-1">
                                 <i class="fa-regular fa-user"></i> Ver Perfil
                             </a>
-                            <a href="#modal-convite-talento" class="btn-primary btn-sm" style="flex: 1;">
+                            <a href="#modal-convite-talento" class="btn-primary btn-sm u-flex-1">
                                 <i class="fa-solid fa-paper-plane"></i> Convidar
                             </a>
                         </div>
@@ -459,7 +462,7 @@
                             Especialista em levantamento de requisitos, prototipagem ágil e desenvolvimento frontend com CSS moderno e acessível.
                         </p>
 
-                        <div class="skills-container" style="margin-top: 0; margin-bottom: 16px;">
+                        <div class="skills-container u-mt-0 u-mb-16">
                             <span class="skill-tag"><i class="fa-brands fa-html5"></i> HTML5/CSS3</span>
                             <span class="skill-tag"><i class="fa-solid fa-list-check"></i> Scrum</span>
                             <span class="skill-tag"><i class="fa-solid fa-palette"></i> UI/UX</span>
@@ -467,10 +470,10 @@
                         </div>
 
                         <div class="talent-footer">
-                            <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1;">
+                            <a href="perfil.html" class="btn-outline btn-sm u-flex-1">
                                 <i class="fa-regular fa-user"></i> Ver Perfil
                             </a>
-                            <a href="#modal-convite-talento" class="btn-primary btn-sm" style="flex: 1;">
+                            <a href="#modal-convite-talento" class="btn-primary btn-sm u-flex-1">
                                 <i class="fa-solid fa-paper-plane"></i> Convidar
                             </a>
                         </div>
@@ -494,17 +497,17 @@
                             Pesquisa em hidroponia fechada, controle nutricional de soluções aquosas e biofertilizantes sustentáveis para hortaliças.
                         </p>
 
-                        <div class="skills-container" style="margin-top: 0; margin-bottom: 16px;">
+                        <div class="skills-container u-mt-0 u-mb-16">
                             <span class="skill-tag"><i class="fa-solid fa-leaf"></i> Hidroponia</span>
                             <span class="skill-tag"><i class="fa-solid fa-flask"></i> Soluções Nutritivas</span>
                             <span class="skill-tag"><i class="fa-solid fa-seedling"></i> Manejo Integrado</span>
                         </div>
 
                         <div class="talent-footer">
-                            <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1;">
+                            <a href="perfil.html" class="btn-outline btn-sm u-flex-1">
                                 <i class="fa-regular fa-user"></i> Ver Perfil
                             </a>
-                            <a href="#modal-convite-talento" class="btn-primary btn-sm" style="flex: 1;">
+                            <a href="#modal-convite-talento" class="btn-primary btn-sm u-flex-1">
                                 <i class="fa-solid fa-paper-plane"></i> Convidar
                             </a>
                         </div>
@@ -528,17 +531,17 @@
                             Experiência em soldagem estrutural MIG, cálculo de cargas em estufas e galpões agrícolas e modelagem 3D em AutoCAD.
                         </p>
 
-                        <div class="skills-container" style="margin-top: 0; margin-bottom: 16px;">
+                        <div class="skills-container u-mt-0 u-mb-16">
                             <span class="skill-tag"><i class="fa-solid fa-fire-burner"></i> Soldagem MIG</span>
                             <span class="skill-tag"><i class="fa-solid fa-compass-drafting"></i> AutoCAD</span>
                             <span class="skill-tag"><i class="fa-solid fa-trowel-bricks"></i> Estruturas</span>
                         </div>
 
                         <div class="talent-footer">
-                            <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1;">
+                            <a href="perfil.html" class="btn-outline btn-sm u-flex-1">
                                 <i class="fa-regular fa-user"></i> Ver Perfil
                             </a>
-                            <a href="#modal-convite-talento" class="btn-primary btn-sm" style="flex: 1;">
+                            <a href="#modal-convite-talento" class="btn-primary btn-sm u-flex-1">
                                 <i class="fa-solid fa-paper-plane"></i> Convidar
                             </a>
                         </div>
@@ -562,17 +565,17 @@
                             Designer de produtos digitais, focada em design systems, testes de usabilidade, protótipos de alta fidelidade e acessibilidade.
                         </p>
 
-                        <div class="skills-container" style="margin-top: 0; margin-bottom: 16px;">
+                        <div class="skills-container u-mt-0 u-mb-16">
                             <span class="skill-tag"><i class="fa-solid fa-palette"></i> UI/UX Design</span>
                             <span class="skill-tag"><i class="fa-brands fa-figma"></i> Figma</span>
                             <span class="skill-tag"><i class="fa-solid fa-universal-access"></i> Acessibilidade</span>
                         </div>
 
                         <div class="talent-footer">
-                            <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1;">
+                            <a href="perfil.html" class="btn-outline btn-sm u-flex-1">
                                 <i class="fa-regular fa-user"></i> Ver Perfil
                             </a>
-                            <a href="#modal-convite-talento" class="btn-primary btn-sm" style="flex: 1;">
+                            <a href="#modal-convite-talento" class="btn-primary btn-sm u-flex-1">
                                 <i class="fa-solid fa-paper-plane"></i> Convidar
                             </a>
                         </div>
@@ -596,17 +599,17 @@
                             Entusiasta de IoT e Ciência de Dados. Experiência na programação de firmware para microcontroladores ESP32 e modelos em Python.
                         </p>
 
-                        <div class="skills-container" style="margin-top: 0; margin-bottom: 16px;">
+                        <div class="skills-container u-mt-0 u-mb-16">
                             <span class="skill-tag"><i class="fa-brands fa-python"></i> Python</span>
                             <span class="skill-tag"><i class="fa-solid fa-microchip"></i> ESP32 / C++</span>
                             <span class="skill-tag"><i class="fa-solid fa-chart-line"></i> Análise de Dados</span>
                         </div>
 
                         <div class="talent-footer">
-                            <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1;">
+                            <a href="perfil.html" class="btn-outline btn-sm u-flex-1">
                                 <i class="fa-regular fa-user"></i> Ver Perfil
                             </a>
-                            <a href="#modal-convite-talento" class="btn-primary btn-sm" style="flex: 1;">
+                            <a href="#modal-convite-talento" class="btn-primary btn-sm u-flex-1">
                                 <i class="fa-solid fa-paper-plane"></i> Convidar
                             </a>
                         </div>
@@ -628,7 +631,7 @@
 
             <form action="explorar.html" method="GET">
                 <div class="modal-body">
-                    <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;">
+                    <p class="u-fs-13 u-cor-secundario u-lh-1_5">
                         Envie um convite oficial direto pelo <span class="app-brand">TICO</span>. O estudante receberá a notificação em seu mural acadêmico e e-mail institucional.
                     </p>
 

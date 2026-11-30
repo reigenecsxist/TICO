@@ -20,9 +20,12 @@
         <aside class="sidebar">
             <div class="logo">
                 <h2 class="app-brand">TICO</h2>
+                <button type="button" class="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
             
-            <nav class="menu">
+            <nav class="menu" id="menu-principal">
                 <a href="feed.html" class="menu-item">
                     <i class="fa-solid fa-house"></i>
                     <span>Feed Inicial</span>
@@ -62,7 +65,7 @@
             <header class="topbar">
                 <div>
                     <h1>Banco de Talentos UEG</h1>
-                    <p class="subtitle" style="margin-bottom: 0;">Encontre colaboradores, pesquisadores e bolsistas filtrando por competências comprovadas e câmpus.</p>
+                    <p class="subtitle u-mb-0">Encontre colaboradores, pesquisadores e bolsistas filtrando por competências comprovadas e câmpus.</p>
                 </div>
                 
                 <div class="topbar-actions">
@@ -87,7 +90,7 @@
             <!-- Banner Hero com Estatísticas de Pareamento -->
             <div class="talents-hero-banner">
                 <div class="talents-hero-info">
-                    <h2><i class="fa-solid fa-circle-nodes" style="color: var(--primary-color);"></i> Conexão Inteligente por Competências</h2>
+                    <h2><i class="fa-solid fa-circle-nodes u-cor-tijolo"></i> Conexão Inteligente por Competências</h2>
                     <p>O algoritmo do <span class="app-brand">TICO</span> calcula a afinidade técnica das tags dos estudantes com as necessidades declaradas nos projetos de pesquisa e extensão do GAIO.</p>
                 </div>
 
@@ -101,11 +104,11 @@
                         <small>Câmpus</small>
                     </div>
                     <div class="talent-stat-box">
-                        <strong th:text="${stats.disponiveisImediato} ?: '42'" style="color: #4CAF50;">42</strong>
+                        <strong class="u-cor-verde" th:text="${stats.disponiveisImediato} ?: '42'">42</strong>
                         <small>Disponíveis</small>
                     </div>
                     <div class="talent-stat-box">
-                        <strong th:text="${stats.bolsistasAtivos} ?: '18'" style="color: #FFC107;">18</strong>
+                        <strong class="u-cor-amarelo" th:text="${stats.bolsistasAtivos} ?: '18'">18</strong>
                         <small>Bolsistas</small>
                     </div>
                 </div>
@@ -113,7 +116,7 @@
 
             <!-- Barra de Busca e Filtros Rápidos -->
             <div class="filter-bar">
-                <form class="filter-form" action="#" th:action="@{/talentos}" method="GET">
+                <form class="filter-form" id="filtros-talentos" action="#" th:action="@{/talentos}" method="GET">
                     
                     <div class="filter-search-input">
                         <i class="fa-solid fa-magnifying-glass"></i>
@@ -158,17 +161,19 @@
                 </form>
             </div>
 
+            <p class="contador-resultados" id="contador-talentos" aria-live="polite">Exibindo 6 talentos</p>
+
             <!-- Grade de Talentos Registrados -->
             <div class="talents-grid">
                 
                 <!-- Card Talento 1 -->
-                <div class="talent-card-item">
+                <div class="talent-card-item" data-campus="anapolis" data-disponibilidade="imediata bolsa" data-cadastro="2026-09-14">
                     <div class="talent-card-header-top">
                         <span class="talent-match-pill">
                             <i class="fa-solid fa-star"></i> <span th:text="${talento1.match} ?: '98% Match'">98% Match</span>
                         </span>
                         <span class="talent-availability-badge avail-open">
-                            <i class="fa-solid fa-circle" style="font-size: 8px;"></i> Início Imediato
+                            <i class="fa-solid fa-circle u-fs-8"></i> Início Imediato
                         </span>
                     </div>
 
@@ -190,7 +195,7 @@
                         Pesquisador com foco em automação agrícola de baixo custo, telemetria com ESP32 e calibração de sensores de umidade de solo capacitivos.
                     </p>
 
-                    <div class="skills-container" style="margin-bottom: 16px;">
+                    <div class="skills-container u-mb-16">
                         <span class="skill-tag"><i class="fa-solid fa-microchip"></i> ESP32 / Arduino</span>
                         <span class="skill-tag"><i class="fa-solid fa-bolt"></i> Eletrônica</span>
                         <span class="skill-tag"><i class="fa-solid fa-wifi"></i> Telemetria IoT</span>
@@ -198,23 +203,23 @@
                     </div>
 
                     <div class="talent-footer">
-                        <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
+                        <a href="perfil.html" class="btn-outline btn-sm u-flex-1 u-texto-centro">
                             <i class="fa-regular fa-user"></i> Ver Perfil
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Convite enviado com sucesso para Lucas Ferreira!">
+                        <button type="button" class="btn-primary btn-sm u-flex-1" data-aviso="Convite enviado com sucesso para Lucas Ferreira!">
                             <i class="fa-solid fa-paper-plane"></i> Convidar
                         </button>
                     </div>
                 </div>
 
                 <!-- Card Talento 2 -->
-                <div class="talent-card-item">
+                <div class="talent-card-item" data-campus="pires-do-rio" data-disponibilidade="imediata" data-cadastro="2026-11-18">
                     <div class="talent-card-header-top">
                         <span class="talent-match-pill">
                             <i class="fa-solid fa-star"></i> <span th:text="${talento2.match} ?: '94% Match'">94% Match</span>
                         </span>
                         <span class="talent-availability-badge avail-open">
-                            <i class="fa-solid fa-circle" style="font-size: 8px;"></i> Início Imediato
+                            <i class="fa-solid fa-circle u-fs-8"></i> Início Imediato
                         </span>
                     </div>
 
@@ -236,7 +241,7 @@
                         Especialista em interfaces intuitivas para o usuário do campo, prototipagem ágil no Figma, CSS3 modular e integração frontend com Thymeleaf.
                     </p>
 
-                    <div class="skills-container" style="margin-bottom: 16px;">
+                    <div class="skills-container u-mb-16">
                         <span class="skill-tag"><i class="fa-brands fa-figma"></i> Figma / UI</span>
                         <span class="skill-tag"><i class="fa-brands fa-html5"></i> HTML5 & CSS3</span>
                         <span class="skill-tag"><i class="fa-solid fa-code"></i> Thymeleaf</span>
@@ -244,23 +249,23 @@
                     </div>
 
                     <div class="talent-footer">
-                        <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
+                        <a href="perfil.html" class="btn-outline btn-sm u-flex-1 u-texto-centro">
                             <i class="fa-regular fa-user"></i> Ver Perfil
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Convite enviado com sucesso para Beatriz Santos!">
+                        <button type="button" class="btn-primary btn-sm u-flex-1" data-aviso="Convite enviado com sucesso para Beatriz Santos!">
                             <i class="fa-solid fa-paper-plane"></i> Convidar
                         </button>
                     </div>
                 </div>
 
                 <!-- Card Talento 3 -->
-                <div class="talent-card-item">
+                <div class="talent-card-item" data-campus="anapolis" data-disponibilidade="parcial bolsa" data-cadastro="2026-08-02">
                     <div class="talent-card-header-top">
                         <span class="talent-match-pill">
                             <i class="fa-solid fa-star"></i> <span th:text="${talento3.match} ?: '91% Match'">91% Match</span>
                         </span>
                         <span class="talent-availability-badge avail-partial">
-                            <i class="fa-solid fa-clock" style="font-size: 8px;"></i> Em Projeto Ativo
+                            <i class="fa-solid fa-clock u-fs-8"></i> Em Projeto Ativo
                         </span>
                     </div>
 
@@ -269,7 +274,7 @@
                             <img src="https://ui-avatars.com/api/?name=Mariana+Alencar&background=D99C41&color=fff&size=100" 
                                  th:src="${talento3.avatarUrl} ?: 'https://ui-avatars.com/api/?name=Mariana+Alencar&background=D99C41&color=fff&size=100'" 
                                  alt="Mariana Alencar" class="talent-avatar">
-                            <span class="talent-status-dot" style="background-color: var(--status-pending);" title="Disponível Parcialmente"></span>
+                            <span class="talent-status-dot u-fundo-pendente" title="Disponível Parcialmente"></span>
                         </div>
                         <div class="talent-details">
                             <h4 th:text="${talento3.nome} ?: 'Mariana Alencar'">Mariana Alencar</h4>
@@ -282,7 +287,7 @@
                         Líder de equipe em projetos semi-hidropônicos. Atuação em dimensionamento de reservatórios, bombas solares e química de nutrientes agrícolas.
                     </p>
 
-                    <div class="skills-container" style="margin-bottom: 16px;">
+                    <div class="skills-container u-mb-16">
                         <span class="skill-tag"><i class="fa-solid fa-leaf"></i> Hidroponia</span>
                         <span class="skill-tag"><i class="fa-solid fa-droplet"></i> Irrigação</span>
                         <span class="skill-tag"><i class="fa-solid fa-solar-panel"></i> Energia Solar</span>
@@ -290,23 +295,23 @@
                     </div>
 
                     <div class="talent-footer">
-                        <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
+                        <a href="perfil.html" class="btn-outline btn-sm u-flex-1 u-texto-centro">
                             <i class="fa-regular fa-user"></i> Ver Perfil
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Convite enviado com sucesso para Mariana Alencar!">
+                        <button type="button" class="btn-primary btn-sm u-flex-1" data-aviso="Convite enviado com sucesso para Mariana Alencar!">
                             <i class="fa-solid fa-paper-plane"></i> Convidar
                         </button>
                     </div>
                 </div>
 
                 <!-- Card Talento 4 -->
-                <div class="talent-card-item">
+                <div class="talent-card-item" data-campus="ipameri" data-disponibilidade="imediata" data-cadastro="2026-10-27">
                     <div class="talent-card-header-top">
                         <span class="talent-match-pill">
                             <i class="fa-solid fa-star"></i> <span th:text="${talento4.match} ?: '89% Match'">89% Match</span>
                         </span>
                         <span class="talent-availability-badge avail-open">
-                            <i class="fa-solid fa-circle" style="font-size: 8px;"></i> Início Imediato
+                            <i class="fa-solid fa-circle u-fs-8"></i> Início Imediato
                         </span>
                     </div>
 
@@ -328,7 +333,7 @@
                         Experiência em mapeamento de fertilidade de lavouras com drones multi-espectrais, manejo integrado de pragas e elaboração de relatórios técnicos.
                     </p>
 
-                    <div class="skills-container" style="margin-bottom: 16px;">
+                    <div class="skills-container u-mb-16">
                         <span class="skill-tag"><i class="fa-solid fa-earth-americas"></i> Análise de Solo</span>
                         <span class="skill-tag"><i class="fa-solid fa-helicopter"></i> Drones Agrícolas</span>
                         <span class="skill-tag"><i class="fa-solid fa-satellite"></i> GIS / QGIS</span>
@@ -336,23 +341,23 @@
                     </div>
 
                     <div class="talent-footer">
-                        <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
+                        <a href="perfil.html" class="btn-outline btn-sm u-flex-1 u-texto-centro">
                             <i class="fa-regular fa-user"></i> Ver Perfil
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Convite enviado com sucesso para Rodrigo Lima!">
+                        <button type="button" class="btn-primary btn-sm u-flex-1" data-aviso="Convite enviado com sucesso para Rodrigo Lima!">
                             <i class="fa-solid fa-paper-plane"></i> Convidar
                         </button>
                     </div>
                 </div>
 
                 <!-- Card Talento 5 -->
-                <div class="talent-card-item">
+                <div class="talent-card-item" data-campus="anapolis" data-disponibilidade="imediata bolsa" data-cadastro="2026-11-05">
                     <div class="talent-card-header-top">
                         <span class="talent-match-pill">
                             <i class="fa-solid fa-star"></i> <span th:text="${talento5.match} ?: '87% Match'">87% Match</span>
                         </span>
                         <span class="talent-availability-badge avail-open">
-                            <i class="fa-solid fa-circle" style="font-size: 8px;"></i> Início Imediato
+                            <i class="fa-solid fa-circle u-fs-8"></i> Início Imediato
                         </span>
                     </div>
 
@@ -374,7 +379,7 @@
                         Desenvolvimento de algoritmos de visão computacional (OpenCV e YOLO) para contagem de frutos e diagnóstico foliar automático em lavouras de soja.
                     </p>
 
-                    <div class="skills-container" style="margin-bottom: 16px;">
+                    <div class="skills-container u-mb-16">
                         <span class="skill-tag"><i class="fa-brands fa-python"></i> Python / PyTorch</span>
                         <span class="skill-tag"><i class="fa-solid fa-eye"></i> OpenCV / Visão</span>
                         <span class="skill-tag"><i class="fa-solid fa-brain"></i> Machine Learning</span>
@@ -382,23 +387,23 @@
                     </div>
 
                     <div class="talent-footer">
-                        <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
+                        <a href="perfil.html" class="btn-outline btn-sm u-flex-1 u-texto-centro">
                             <i class="fa-regular fa-user"></i> Ver Perfil
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Convite enviado com sucesso para Thiago Mendonça!">
+                        <button type="button" class="btn-primary btn-sm u-flex-1" data-aviso="Convite enviado com sucesso para Thiago Mendonça!">
                             <i class="fa-solid fa-paper-plane"></i> Convidar
                         </button>
                     </div>
                 </div>
 
                 <!-- Card Talento 6 -->
-                <div class="talent-card-item">
+                <div class="talent-card-item" data-campus="itumbiara" data-disponibilidade="imediata parcial" data-cadastro="2026-11-22">
                     <div class="talent-card-header-top">
                         <span class="talent-match-pill">
                             <i class="fa-solid fa-star"></i> <span th:text="${talento6.match} ?: '84% Match'">84% Match</span>
                         </span>
                         <span class="talent-availability-badge avail-open">
-                            <i class="fa-solid fa-circle" style="font-size: 8px;"></i> Início Imediato
+                            <i class="fa-solid fa-circle u-fs-8"></i> Início Imediato
                         </span>
                     </div>
 
@@ -420,17 +425,17 @@
                         Pesquisa em controle microbiológico de água para estufas, análise de patógenos em soluções hidropônicas e formulação de bioinsumos sustentáveis.
                     </p>
 
-                    <div class="skills-container" style="margin-bottom: 16px;">
+                    <div class="skills-container u-mb-16">
                         <span class="skill-tag"><i class="fa-solid fa-vial-virus"></i> Microbiologia</span>
                         <span class="skill-tag"><i class="fa-solid fa-flask"></i> Química de Solos</span>
                         <span class="skill-tag"><i class="fa-solid fa-dna"></i> Bioinsumos</span>
                     </div>
 
                     <div class="talent-footer">
-                        <a href="perfil.html" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
+                        <a href="perfil.html" class="btn-outline btn-sm u-flex-1 u-texto-centro">
                             <i class="fa-regular fa-user"></i> Ver Perfil
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Convite enviado com sucesso para Camila Vasconcelos!">
+                        <button type="button" class="btn-primary btn-sm u-flex-1" data-aviso="Convite enviado com sucesso para Camila Vasconcelos!">
                             <i class="fa-solid fa-paper-plane"></i> Convidar
                         </button>
                     </div>

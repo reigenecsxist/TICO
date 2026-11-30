@@ -20,9 +20,12 @@
         <aside class="sidebar">
             <div class="logo">
                 <h2 class="app-brand">TICO</h2>
+                <button type="button" class="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
             
-            <nav class="menu">
+            <nav class="menu" id="menu-principal">
                 <a href="feed.html" class="menu-item active">
                     <i class="fa-solid fa-house"></i>
                     <span>Feed Inicial</span>
@@ -62,7 +65,7 @@
             <header class="topbar">
                 <div>
                     <h1>Feed Acadêmico & Conexões</h1>
-                    <p class="subtitle" style="margin-bottom: 0;">Acompanhe novidades, projetos em busca de equipes e editais da UEG em tempo real.</p>
+                    <p class="subtitle u-mb-0">Acompanhe novidades, projetos em busca de equipes e editais da UEG em tempo real.</p>
                 </div>
                 
                 <div class="topbar-actions">
@@ -145,16 +148,16 @@
                     </div>
 
                     <!-- Card de Habilidades Rápidas -->
-                    <div class="card" style="padding: 20px;">
-                        <h4 style="font-size: 14px; color: var(--accent-color); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                            <i class="fa-solid fa-tags" style="color: var(--primary-color);"></i> Minhas Tags em Alta
+                    <div class="card u-p-20">
+                        <h4 class="u-fs-14 u-cor-petroleo u-mb-12 u-d-flex u-alinhar-centro u-gap-8">
+                            <i class="fa-solid fa-tags u-cor-tijolo"></i> Minhas Tags em Alta
                         </h4>
-                        <div class="skills-container" style="margin-top: 0;">
+                        <div class="skills-container u-mt-0">
                             <span class="skill-tag" th:each="hab : ${usuarioLogado.habilidades}"><i class="fa-brands fa-java"></i> Java / Spring</span>
                             <span class="skill-tag"><i class="fa-solid fa-microchip"></i> IoT / Sensores</span>
                             <span class="skill-tag"><i class="fa-solid fa-leaf"></i> Hidroponia</span>
                         </div>
-                        <a href="configuracoes.html" style="display: block; font-size: 11.5px; color: var(--primary-color); text-decoration: none; margin-top: 14px; font-weight: 600;">
+                        <a class="u-d-bloco u-fs-11_5 u-cor-tijolo u-sublinhado-nenhum u-mt-14 u-peso-600" href="configuracoes.html">
                             + Gerenciar minhas habilidades
                         </a>
                     </div>
@@ -207,6 +210,13 @@
                     </div>
 
                     <!-- POST 1: Vaga e Demanda de Projeto com Pareamento de Habilidades -->
+                    <!-- Estado vazio: aparece quando ainda não há publicações -->
+                    <div class="estado-vazio" hidden th:hidden="${not #lists.isEmpty(publicacoes)}">
+                        <i class="fa-regular fa-newspaper"></i>
+                        <p>Ainda não há publicações no seu feed.</p>
+                        <a href="talentos.html" th:href="@{/talentos}" class="btn-primary btn-sm">Encontrar pessoas para seguir</a>
+                    </div>
+
                     <article class="post-card">
                         <header class="post-header">
                             <div class="post-author">
@@ -243,7 +253,7 @@
                             <div class="opp-header">
                                 <div>
                                     <h5 class="opp-title" th:text="${post1.projetoTitulo} ?: 'Sistema de Telemetria e Irrigação Inteligente'">Sistema de Telemetria e Irrigação Inteligente</h5>
-                                    <small style="color: var(--text-secondary);">Laboratório de Inovação Agrocomputacional • UEG</small>
+                                    <small class="u-cor-secundario">Laboratório de Inovação Agrocomputacional • UEG</small>
                                 </div>
                                 <span class="opp-stipend"><i class="fa-solid fa-sack-dollar"></i> Bolsa R$ 700 / mês</span>
                             </div>
@@ -269,7 +279,7 @@
                                     <span class="reaction-icon-circle icon-like"><i class="fa-solid fa-thumbs-up"></i></span>
                                     <span class="reaction-icon-circle icon-idea"><i class="fa-solid fa-lightbulb"></i></span>
                                 </div>
-                                <span style="margin-left: 8px;">24 pessoas apoiaram</span>
+                                <span class="u-ml-8">24 pessoas apoiaram</span>
                             </div>
                             <div>
                                 <span>6 comentários</span> • <span>3 compartilhamentos</span>
@@ -318,7 +328,7 @@
                                 <div class="post-author-meta">
                                     <h4>
                                         <span th:text="${post2.autorNome} ?: 'Mariana Alencar'">Mariana Alencar</span>
-                                        <span class="author-badge" style="background: rgba(56, 142, 60, 0.12); color: var(--status-open);">Estudante Líder</span>
+                                        <span class="author-badge u-fundo-verde-suave u-cor-aberto">Estudante Líder</span>
                                     </h4>
                                     <span class="author-sub" th:text="${post2.autorSub} ?: 'Engenharia Agrícola • Câmpus Central Anápolis'">Engenharia Agrícola • Câmpus Central Anápolis</span>
                                     <span class="post-time"><i class="fa-regular fa-clock"></i> Ontem às 16:40 • Pública</span>
@@ -353,7 +363,7 @@
                                     <span class="reaction-icon-circle icon-applaud"><i class="fa-solid fa-hands-clapping"></i></span>
                                     <span class="reaction-icon-circle icon-like"><i class="fa-solid fa-thumbs-up"></i></span>
                                 </div>
-                                <span style="margin-left: 8px;">42 pessoas parabenizaram</span>
+                                <span class="u-ml-8">42 pessoas parabenizaram</span>
                             </div>
                             <div>
                                 <span>9 comentários</span>
@@ -370,7 +380,7 @@
                             <button type="button" class="btn-post-action">
                                 <i class="fa-solid fa-share-nodes"></i> Compartilhar
                             </button>
-                            <a href="projeto-detalhes.html" class="btn-post-action" style="text-decoration: none;">
+                            <a href="projeto-detalhes.html" class="btn-post-action u-sublinhado-nenhum">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver Projeto
                             </a>
                         </div>
@@ -385,7 +395,7 @@
                                 <div class="post-author-meta">
                                     <h4>
                                         <span>Pró-Reitoria de Extensão e Pesquisa - UEG</span>
-                                        <i class="fa-solid fa-circle-check" style="color: var(--primary-color); font-size: 13px;" title="Canal Oficial Verificado"></i>
+                                        <i class="fa-solid fa-circle-check u-cor-tijolo u-fs-13" title="Canal Oficial Verificado"></i>
                                     </h4>
                                     <span class="author-sub">Administração Central • Ecossistema GAIO</span>
                                     <span class="post-time"><i class="fa-regular fa-clock"></i> Há 1 dia • Comunicado Institucional</span>
@@ -407,12 +417,12 @@
                             </p>
                         </div>
 
-                        <div class="opp-footer" style="border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; background: var(--bg-main);">
-                            <div style="display: flex; align-items: center; gap: 10px;">
-                                <i class="fa-regular fa-file-pdf" style="font-size: 24px; color: var(--primary-color);"></i>
+                        <div class="opp-footer u-borda-padrao u-raio-12 u-p-12 u-fundo-claro">
+                            <div class="u-d-flex u-alinhar-centro u-gap-10">
+                                <i class="fa-regular fa-file-pdf u-fs-24 u-cor-tijolo"></i>
                                 <div>
-                                    <strong style="font-size: 13px; color: var(--accent-color); display: block;">Edital_PROEC_Inovacao_2026.pdf</strong>
-                                    <small style="color: var(--text-secondary);">Documento Oficial UEG • 3.2 MB</small>
+                                    <strong class="u-fs-13 u-cor-petroleo u-d-bloco">Edital_PROEC_Inovacao_2026.pdf</strong>
+                                    <small class="u-cor-secundario">Documento Oficial UEG • 3.2 MB</small>
                                 </div>
                             </div>
                             <a href="editais-eventos.html" class="btn-outline btn-sm">
@@ -446,7 +456,7 @@
                                 <strong>Hackathon UEG Inova 2026</strong>
                                 <div class="widget-edital-meta">
                                     <span>Inovação no Campo</span>
-                                    <span class="widget-deadline-badge" style="color: var(--status-open);"><i class="fa-solid fa-check"></i> Inscrições abertas</span>
+                                    <span class="widget-deadline-badge u-cor-aberto"><i class="fa-solid fa-check"></i> Inscrições abertas</span>
                                 </div>
                             </a>
 
@@ -475,7 +485,7 @@
                                     <small>Engenharia Agrícola • UEG Central</small>
                                     <span class="widget-talent-match">96% afinidade técnica</span>
                                 </div>
-                                <a href="talentos.html" class="btn-outline btn-sm" style="padding: 4px 8px; font-size: 11px;">
+                                <a href="talentos.html" class="btn-outline btn-sm u-p-4-8 u-fs-11">
                                     Conectar
                                 </a>
                             </div>
@@ -487,7 +497,7 @@
                                     <small>Sistemas de Informação • Pires do Rio</small>
                                     <span class="widget-talent-match">92% afinidade técnica</span>
                                 </div>
-                                <a href="talentos.html" class="btn-outline btn-sm" style="padding: 4px 8px; font-size: 11px;">
+                                <a href="talentos.html" class="btn-outline btn-sm u-p-4-8 u-fs-11">
                                     Conectar
                                 </a>
                             </div>
@@ -499,7 +509,7 @@
                                     <small>Agronomia • Câmpus Ipameri</small>
                                     <span class="widget-talent-match">88% afinidade técnica</span>
                                 </div>
-                                <a href="talentos.html" class="btn-outline btn-sm" style="padding: 4px 8px; font-size: 11px;">
+                                <a href="talentos.html" class="btn-outline btn-sm u-p-4-8 u-fs-11">
                                     Conectar
                                 </a>
                             </div>
@@ -512,10 +522,10 @@
                             <h4><i class="fa-solid fa-fire"></i> Projetos em Alta na UEG</h4>
                             <a href="explorar.html" class="widget-link-all">Ver ranking</a>
                         </div>
-                        <ol style="padding-left: 20px; font-size: 12.5px; color: var(--text-secondary); line-height: 1.8;">
-                            <li><a href="projeto-detalhes.html" style="color: var(--accent-color); font-weight: 600; text-decoration: none;">Estufa Semi-Hidropônica Integrada</a></li>
-                            <li><a href="projeto-detalhes.html" style="color: var(--accent-color); font-weight: 600; text-decoration: none;">Módulo TICO - Plataforma GAIO</a></li>
-                            <li><a href="explorar.html" style="color: var(--accent-color); font-weight: 600; text-decoration: none;">Sensor Fotovoltaico de Baixo Custo</a></li>
+                        <ol class="u-pl-20 u-fs-12_5 u-cor-secundario u-lh-1_8">
+                            <li><a class="u-cor-petroleo u-peso-600 u-sublinhado-nenhum" href="projeto-detalhes.html">Estufa Semi-Hidropônica Integrada</a></li>
+                            <li><a class="u-cor-petroleo u-peso-600 u-sublinhado-nenhum" href="projeto-detalhes.html">Módulo TICO - Plataforma GAIO</a></li>
+                            <li><a class="u-cor-petroleo u-peso-600 u-sublinhado-nenhum" href="explorar.html">Sensor Fotovoltaico de Baixo Custo</a></li>
                         </ol>
                     </div>
 
@@ -526,11 +536,11 @@
                             <a href="#">Ecossistema GAIO</a> • 
                             <a href="#">Diretrizes UEG</a>
                         </div>
-                        <div style="margin-top: 4px;">
+                        <div class="u-mt-4">
                             <a href="configuracoes.html">Privacidade</a> • 
                             <a href="#">Central de Ajuda</a>
                         </div>
-                        <div style="margin-top: 8px; color: #a19f9b;">
+                        <div class="u-mt-8 u-cor-cinza">
                             <span class="app-brand">TICO</span> © 2026 - Universidade Estadual de Goiás
                         </div>
                     </div>

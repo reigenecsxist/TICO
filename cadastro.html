@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro & Onboarding - TICO</title>
-    <!-- Fontes Google: Inter e Nunito Sans (ExtraBold/Black) -->
+    <!-- Fontes Google: Bricolage Grotesque (títulos) e Figtree (texto) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@
 
             <!-- Lado Direito: Formulário de Cadastro e Onboarding -->
             <div class="login-card-right">
-                <div class="login-header" style="text-align: left; margin-bottom: 20px;">
+                <div class="login-header u-texto-esquerda u-mb-20">
                     <h2 class="app-brand">TICO</h2>
                     <p class="subtitle">Crie sua conta institucional e configure suas habilidades</p>
                 </div>
@@ -54,7 +54,7 @@
                         <span class="step-number">1</span>
                         <span>Dados Acadêmicos</span>
                     </div>
-                    <i class="fa-solid fa-chevron-right" style="font-size: 11px; color: var(--border-color);"></i>
+                    <i class="fa-solid fa-chevron-right u-fs-11 u-cor-borda"></i>
                     <div class="step-item active">
                         <span class="step-number">2</span>
                         <span>Suas Habilidades</span>
@@ -62,7 +62,7 @@
                 </div>
 
                 <!-- Formulário com suporte a Thymeleaf -->
-                <form action="feed.html" th:action="@{/cadastro}" th:object="${usuarioCadastro}" method="POST" class="login-form">
+                <form action="feed.html" th:action="@{/cadastro}" th:object="${usuarioCadastro}" method="POST" class="login-form" data-validar novalidate>
                     
                     <!-- PASSO 1: Informações Pessoais e Acadêmicas -->
                     <div class="form-group">
@@ -74,10 +74,10 @@
 
                     <div class="form-group">
                         <label class="form-label" for="email">
-                            <i class="fa-regular fa-envelope"></i> E-mail Institucional (@ueg.br) <span class="required">*</span>
+                            <i class="fa-regular fa-envelope"></i> E-mail <span class="required">*</span>
                         </label>
-                        <input type="email" id="email" name="email" th:field="*{email}" class="form-control" placeholder="seu.usuario@ueg.br" pattern=".+@.*ueg\.br" title="Insira seu e-mail institucional @ueg.br" required>
-                        <span class="form-hint">O e-mail oficial garante a validação com a base acadêmica do GAIO.</span>
+                        <input type="email" id="email" name="email" th:field="*{email}" class="form-control" placeholder="nome@exemplo.com" required>
+                        <span class="form-hint">Pode ser o e-mail institucional ou um e-mail pessoal.</span>
                     </div>
 
                     <div class="form-row">
@@ -125,12 +125,12 @@
                             <label class="form-label" for="confirmarSenha">
                                 <i class="fa-solid fa-lock"></i> Confirmar Senha <span class="required">*</span>
                             </label>
-                            <input type="password" id="confirmarSenha" name="confirmarSenha" class="form-control" placeholder="Repita a senha" minlength="8" required>
+                            <input type="password" id="confirmarSenha" name="confirmarSenha" class="form-control" placeholder="Repita a senha" minlength="8" data-confirma="senha" required>
                         </div>
                     </div>
 
                     <!-- PASSO 2: Onboarding de Habilidades (Tags Interativas) -->
-                    <div class="form-group" style="margin-top: 10px;">
+                    <div class="form-group u-mt-10">
                         <label class="form-label">
                             <i class="fa-solid fa-tags"></i> Selecione suas Habilidades & Interesses
                         </label>
@@ -228,9 +228,9 @@
                     <span>ou</span>
                 </div>
 
-                <div style="text-align: center;">
-                    <span style="font-size: 13px; color: var(--text-secondary);">Já tem uma conta cadastrada? </span>
-                    <a href="login.html" style="color: var(--primary-color); font-weight: 600; text-decoration: none; font-size: 13px;">Iniciar Sessão</a>
+                <div class="u-texto-centro">
+                    <span class="u-fs-13 u-cor-secundario">Já tem uma conta cadastrada? </span>
+                    <a class="u-cor-tijolo u-peso-600 u-sublinhado-nenhum u-fs-13" href="login.html">Iniciar Sessão</a>
                 </div>
 
             </div>

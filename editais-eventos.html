@@ -20,9 +20,12 @@
         <aside class="sidebar">
             <div class="logo">
                 <h2 class="app-brand">TICO</h2>
+                <button type="button" class="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
             
-            <nav class="menu">
+            <nav class="menu" id="menu-principal">
                 <a href="feed.html" class="menu-item">
                     <i class="fa-solid fa-house"></i>
                     <span>Feed Inicial</span>
@@ -62,7 +65,7 @@
             <header class="topbar">
                 <div>
                     <h1>Editais & Eventos Acadêmicos</h1>
-                    <p class="subtitle" style="margin-bottom: 0;">Acompanhe chamadas públicas de bolsas PIBIC/PIBITI, fomento de extensão e hackathons da UEG.</p>
+                    <p class="subtitle u-mb-0">Acompanhe chamadas públicas de bolsas PIBIC/PIBITI, fomento de extensão e hackathons da UEG.</p>
                 </div>
                 
                 <div class="topbar-actions">
@@ -95,40 +98,42 @@
                         <p>Complete a alocação da sua equipe de pesquisa no <span class="app-brand">TICO</span> e exporte a documentação para o sistema de submissão da Pró-Reitoria.</p>
                     </div>
                 </div>
-                <a href="#edital-pibic" class="btn-primary btn-sm" style="white-space: nowrap;">
+                <a href="#edital-pibic" class="btn-primary btn-sm u-quebra-nao">
                     <i class="fa-solid fa-arrow-down"></i> Ver Edital PIBIC
                 </a>
             </div>
 
             <!-- Filtros por Categoria de Oportunidade (Pills) -->
             <div class="events-filter-pills">
-                <a href="editais-eventos.html?tipo=todos" class="event-filter-btn active">
+                <a href="editais-eventos.html?tipo=todos" data-tipo="todos" class="event-filter-btn active">
                     <i class="fa-solid fa-layer-group"></i> Todos
                     <span class="badge-pill-count" th:text="${contadores.todos} ?: '5'">5</span>
                 </a>
-                <a href="editais-eventos.html?tipo=bolsas" class="event-filter-btn">
+                <a href="editais-eventos.html?tipo=bolsas" data-tipo="bolsas" class="event-filter-btn">
                     <i class="fa-solid fa-award"></i> Bolsas de Pesquisa (PIBIC)
                     <span class="badge-pill-count" th:text="${contadores.bolsas} ?: '2'">2</span>
                 </a>
-                <a href="editais-eventos.html?tipo=extensao" class="event-filter-btn">
+                <a href="editais-eventos.html?tipo=extensao" data-tipo="extensao" class="event-filter-btn">
                     <i class="fa-solid fa-hand-holding-heart"></i> Extensão (PROEC)
                     <span class="badge-pill-count" th:text="${contadores.extensao} ?: '1'">1</span>
                 </a>
-                <a href="editais-eventos.html?tipo=hackathon" class="event-filter-btn">
+                <a href="editais-eventos.html?tipo=hackathon" data-tipo="hackathon" class="event-filter-btn">
                     <i class="fa-solid fa-laptop-code"></i> Hackathons & Desafios
                     <span class="badge-pill-count" th:text="${contadores.hackathons} ?: '1'">1</span>
                 </a>
-                <a href="editais-eventos.html?tipo=eventos" class="event-filter-btn">
+                <a href="editais-eventos.html?tipo=eventos" data-tipo="eventos" class="event-filter-btn">
                     <i class="fa-regular fa-calendar-check"></i> Congressos & Mostras
                     <span class="badge-pill-count" th:text="${contadores.eventos} ?: '1'">1</span>
                 </a>
             </div>
 
+            <p class="contador-resultados" id="contador-editais" aria-live="polite">Exibindo 4 oportunidades</p>
+
             <!-- Grade de Editais e Eventos -->
             <div class="events-grid">
                 
                 <!-- Card 1: PIBIC / PIBITI (Urgente) -->
-                <div class="edital-card" id="edital-pibic">
+                <div class="edital-card" data-tipo="bolsas" id="edital-pibic">
                     <div class="edital-header">
                         <span class="agency-tag">
                             <i class="fa-solid fa-building-columns"></i> CNPq / UEG
@@ -167,17 +172,17 @@
                     </div>
 
                     <div class="edital-footer">
-                        <a href="#" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
+                        <a href="#" class="btn-outline btn-sm u-flex-1 u-texto-centro">
                             <i class="fa-regular fa-file-pdf"></i> Edital PDF
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="A submissão de equipes é feita pelo GAIO.">
+                        <button type="button" class="btn-primary btn-sm u-flex-1" data-aviso="A submissão de equipes é feita pelo GAIO.">
                             <i class="fa-solid fa-paper-plane"></i> Submeter Equipe
                         </button>
                     </div>
                 </div>
 
                 <!-- Card 2: PROEC Extensão -->
-                <div class="edital-card">
+                <div class="edital-card" data-tipo="extensao">
                     <div class="edital-header">
                         <span class="agency-tag">
                             <i class="fa-solid fa-building-columns"></i> PROEC • UEG / FAPEG
@@ -216,17 +221,17 @@
                     </div>
 
                     <div class="edital-footer">
-                        <a href="#" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
+                        <a href="#" class="btn-outline btn-sm u-flex-1 u-texto-centro">
                             <i class="fa-regular fa-file-pdf"></i> Edital PDF
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="A submissão de equipes é feita pelo GAIO.">
+                        <button type="button" class="btn-primary btn-sm u-flex-1" data-aviso="A submissão de equipes é feita pelo GAIO.">
                             <i class="fa-solid fa-paper-plane"></i> Submeter Equipe
                         </button>
                     </div>
                 </div>
 
                 <!-- Card 3: Hackathon UEG Inova 2026 -->
-                <div class="edital-card">
+                <div class="edital-card" data-tipo="hackathon">
                     <div class="edital-header">
                         <span class="agency-tag">
                             <i class="fa-solid fa-rocket"></i> GAIO • UEG Central
@@ -265,17 +270,17 @@
                     </div>
 
                     <div class="edital-footer">
-                        <a href="#" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
+                        <a href="#" class="btn-outline btn-sm u-flex-1 u-texto-centro">
                             <i class="fa-solid fa-circle-info"></i> Regulamento
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Inscrição da equipe iniciada via GAIO!">
+                        <button type="button" class="btn-primary btn-sm u-flex-1" data-aviso="Inscrição da equipe iniciada via GAIO!">
                             <i class="fa-solid fa-user-group"></i> Montar Time
                         </button>
                     </div>
                 </div>
 
                 <!-- Card 4: Mostra de Extensão Acadêmica -->
-                <div class="edital-card">
+                <div class="edital-card" data-tipo="eventos">
                     <div class="edital-header">
                         <span class="agency-tag">
                             <i class="fa-solid fa-graduation-cap"></i> Câmpus Pires do Rio
@@ -314,10 +319,10 @@
                     </div>
 
                     <div class="edital-footer">
-                        <a href="#" class="btn-outline btn-sm" style="flex: 1; text-align: center;">
+                        <a href="#" class="btn-outline btn-sm u-flex-1 u-texto-centro">
                             <i class="fa-regular fa-file-lines"></i> Modelo Resumo
                         </a>
-                        <button type="button" class="btn-primary btn-sm" style="flex: 1;" data-aviso="Redirecionando para o formulário de submissão do resumo!">
+                        <button type="button" class="btn-primary btn-sm u-flex-1" data-aviso="Redirecionando para o formulário de submissão do resumo!">
                             <i class="fa-solid fa-upload"></i> Submeter Artigo
                         </button>
                     </div>

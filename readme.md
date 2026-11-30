@@ -39,7 +39,23 @@ Todas as páginas carregam o arquivo [`script.js`](script.js), escrito em JavaSc
 * **Filtros rápidos:** as pílulas de tecnologia em *Explorar* filtram os projetos.
 * **Feed:** apoiar (com contador), comentar com Enter, copiar link, enviar a colega e criar uma nova publicação.
 * **Configurações:** menu lateral com rolagem suave, aviso nos interruptores e ao salvar.
-* **Cadastro:** confere se as senhas são iguais e conta as competências marcadas.
+* **Cadastro:** conta as competências marcadas.
+* **Filtros do Banco de Talentos:** câmpus, disponibilidade e ordenação (afinidade, cadastro recente ou nome) funcionam junto com a busca. Os dados de cada card ficam em atributos `data-campus`, `data-disponibilidade` e `data-cadastro`.
+* **Filtros de Editais & Eventos:** as categorias filtram os cards, os números das pílulas são contados automaticamente e o filtro fica no endereço (`?tipo=bolsas`).
+* **Validação de formulários:** cadastro e configurações mostram o erro embaixo do campo enquanto o usuário digita, e o botão só é liberado com tudo certo. Aceita e-mail de qualquer domínio, desde que tenha formato válido.
+* **Login em modo demonstração:** enquanto não houver back-end, o botão Entrar sempre abre o feed, sem pedir usuário e senha, para apresentar a sequência de telas. Com o Spring, o `th:action` envia o formulário para `/login` normalmente.
+* **Menu no celular:** em telas de até 768 px o menu lateral fica recolhido e abre pelo botão de três linhas (Esc fecha).
+* **Estados vazios:** buscas e filtros sem resultado mostram um aviso com a opção de limpar; perfil sem projetos e feed sem publicações têm mensagens próprias (exibidas pelo Thymeleaf com `th:hidden`).
+
+## 🗂️ Organização do código
+
+* **`style.css`** começa com um sumário de 20 seções numeradas (Base, Estrutura, uma seção por tela, Refinamento visual, Responsividade, Utilitárias...). Para ir direto a uma seção, procure pelo número e nome, por exemplo `10. FEED`.
+* **Sem `style=""` nos HTML:** os estilos que estavam escritos direto nas tags viraram classes utilitárias com prefixo `u-` (seção 20). O nome diz o que a classe faz: `u-mb-16` é `margin-bottom: 16px`, `u-cor-tijolo` é a cor da marca. A única exceção é a variável `--afinidade` das barras do login, que é um dado de cada elemento.
+* **`script.js`** também tem um sumário: primeiro as funções usadas em todas as páginas (avisos, menu, busca, filtros, validação), depois as de cada tela.
+
+## 🚫 Página de erro
+
+O arquivo [`404.html`](404.html) é a página de endereço não encontrado. No Spring Boot, ela deve ser salva como `templates/error/404.html` para ser exibida automaticamente.
 
 ---
 
