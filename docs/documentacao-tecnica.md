@@ -399,7 +399,7 @@ Os 26 testes automatizados passam no build de 26/12/2026 (Maven no NetBeans: 0 f
 
 ### 9.1 Verificações manuais
 
-O arquivo `docs/roteiro-demonstracao.md` tem o roteiro da apresentação e uma lista de verificação por tela, com colunas para Chrome, Edge e celular. Em 26/12/2026 o ciclo completo foi executado no navegador (candidatura do Gabriel aceita pelo Ricardo), sem erros no console.
+O arquivo `docs/roteiro-demonstracao.md` tem uma lista de verificação por tela, com colunas para Chrome, Edge e celular. Em 26/12/2026 o ciclo completo foi executado no navegador (candidatura do Gabriel aceita pelo Ricardo), sem erros no console.
 
 ### 9.2 Pontos a cobrir
 
@@ -468,26 +468,3 @@ A próxima entrega é publicar o TICO na internet com proteção CSRF. A lista c
 | Média-baixa | Currículo em PDF gerado no servidor (OpenPDF) | #2205 | Pendente |
 | Média | Testes unitários dos serviços | #2209 | Parcial |
 | Baixa | API REST em JSON e integração com o GAIO | #2208 | Pendente |
-
-## Apêndice A. Pontos para a apresentação
-
-Resumo dos conceitos que sustentam o projeto, para explicar com as próprias palavras.
-
-| Tema | Explicação curta | Onde ver no código |
-| --- | --- | --- |
-| Spring Boot e Thymeleaf | Não competem: o Spring Boot é o servidor em Java; o Thymeleaf é o motor de templates que o Spring usa para trocar os atributos `th:` pelos dados e enviar o HTML pronto | `templates/*.html` |
-| MVC | Controller recebe o pedido e escolhe a tela (View), o Model leva os dados até ela | `controle/` |
-| Por que separar serviço e repositório | O serviço guarda as regras; o repositório só lê e grava. Trocar a memória pelo banco mudou só os repositórios | `servico/`, `repositorio/` |
-| Injeção de dependência | O Spring cria os objetos e entrega cada dependência pelo construtor; nenhuma classe faz `new` de serviço | Construtores dos controllers |
-| Spring Data JPA | Repositório é só uma interface; o Spring cria a consulta pelo nome do método (`findByEmailIgnoreCase`) | `UsuarioRepositorio` |
-| Entidade e tabela | `@Entity` vira tabela, `@ManyToOne` vira chave estrangeira, `@ElementCollection` vira tabela auxiliar | `modelo/Projeto.java` |
-| `@Transactional` | Tudo ou nada: aceitar uma candidatura muda vaga, equipe, perfil e notificação juntos, ou nada muda | `CandidaturaServico.responder` |
-| Bean Validation | Regras escritas como anotações no formulário; `@Valid` confere e o `BindingResult` guarda os erros | `CadastroForm` |
-| BCrypt | Hash de mão única com sal: a mesma senha gera hashes diferentes, e não dá para voltar à senha | `UsuarioServico.cadastrar` |
-| Sessão | O servidor guarda o id do usuário numa “gaveta” ligada ao cookie do navegador | `SessaoUsuario` |
-| Interceptor | Porteiro que roda antes de todo controller e manda para o login quem não entrou | `AcessoInterceptor` |
-| `@ControllerAdvice` | Coloca no Model os dados que todas as telas usam (usuário, sino) | `DadosGlobais` |
-| Post/Redirect/Get | Depois de um POST o servidor redireciona; F5 não reenvia o formulário | `CandidaturaController` |
-| `fetch` | Usado só onde não precisa recarregar a página: marcar notificação como lida. O resto são formulários normais | `script.js`, seção 12 |
-| Estrutura de dados | Listas (`List`) nas coleções das entidades, conjunto (`Set`) para as vagas já candidatadas e mapa (`Map`) nos catálogos e contadores | `Catalogos`, `ProjetoController.meusProjetos` |
-| Testes | MockMvc simula o navegador sem abrir o servidor; o Build só passa se os 26 testes passarem | `src/test/java` |
