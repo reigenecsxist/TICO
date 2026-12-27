@@ -26,7 +26,6 @@ public class PerfilController {
         Usuario usuario = usuarioServico.getUsuarioLogado();
         model.addAttribute("usuario", usuario);
         model.addAttribute("projetos", usuario.getParticipacoes());
-        model.addAttribute("avisosComunidade", notificacaoServico.listarAvisos());
         return "perfil";
     }
 

@@ -45,10 +45,10 @@
                                 Estadual de Goiás - UEG</p>
 
                             <ul class="info-list">
-                                <li><strong>Ingresso no GAIO:</strong> <span
+                                <li><strong>No TICO desde:</strong> <span
                                         th:text="${usuario.dataIngresso}">Outubro de 2026</span>
                                 </li>
-                                <li><strong>Especialidade:</strong> <span
+                                <li th:if="${usuario.especialidade != null}"><strong>Especialidade:</strong> <span
                                         th:text="${usuario.especialidade}">Engenharia
                                         de Software & IoT</span></li>
                                 <li><strong>Câmpus / Unidade:</strong> <span
@@ -62,11 +62,11 @@
                                 <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Gerar currículo
                             </a>
                             <div class="social-links">
-                                <a href="https://github.com" th:href="${usuario.githubUrl}" target="_blank" rel="noopener" aria-label="GitHub (abre em nova aba)"><i class="fa-brands fa-github"></i></a>
-                                <a href="https://linkedin.com"
+                                <a th:if="${usuario.githubUrl != null}" href="https://github.com" th:href="${usuario.githubUrl}" target="_blank" rel="noopener" aria-label="GitHub (abre em nova aba)"><i class="fa-brands fa-github"></i></a>
+                                <a th:if="${usuario.linkedinUrl != null}" href="https://linkedin.com"
                                     th:href="${usuario.linkedinUrl}" target="_blank" rel="noopener" aria-label="LinkedIn (abre em nova aba)"><i
                                         class="fa-brands fa-linkedin"></i></a>
-                                <a href="http://lattes.cnpq.br"
+                                <a th:if="${usuario.lattesUrl != null}" href="http://lattes.cnpq.br"
                                     th:href="${usuario.lattesUrl}" target="_blank" rel="noopener" title="Currículo Lattes" aria-label="Currículo Lattes (abre em nova aba)"><i class="fa-solid fa-graduation-cap"></i></a>
                             </div>
                         </div>
@@ -125,21 +125,6 @@
                             </a>
                         </div>
                     </div>
-                </div>
-
-                <!-- Card 4: Destaque / Mural da Comunidade -->
-                <div class="card dark-card">
-                    <h3>Avisos da Comunidade GAIO</h3>
-                    <ul class="features-list">
-                        <li th:each="aviso : ${avisosComunidade}">
-                            <strong th:text="${aviso.titulo}">Título do Aviso</strong> <span
-                                th:text="${aviso.conteudo}">Conteúdo</span>
-                        </li>
-                    </ul>
-                    <a href="explorar.html" th:href="@{/explorar}" class="btn-primary-inverse u-d-bloco u-texto-centro u-sublinhado-nenhum"
-                       >
-                        Buscar Novas Equipes
-                    </a>
                 </div>
 
             </div>

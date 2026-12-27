@@ -107,7 +107,7 @@ navegador ──► AcessoInterceptor ──► Controller ──► Serviço �
 | :--- | :--- |
 | **Feed** | Resumo do perfil, publicações (com vagas, fotos e anexos), ordenação por relevância/recentes/vagas e widgets de editais, conexões recomendadas e projetos em alta. |
 | **Explorar** | Catálogo de projetos com vagas e de talentos, com busca e filtros por tecnologia. |
-| **Detalhes do Projeto** | Descrição, competências, vagas, equipe e arquivos. O estudante se candidata por uma janela que compara as competências da vaga com as dele; o coordenador vê uma barra com Gerenciar candidaturas e Editar projeto. |
+| **Detalhes do Projeto** | Descrição, competências, vagas, equipe e link de divulgação. O estudante se candidata por uma janela que compara as competências da vaga com as dele; o coordenador vê uma barra com Gerenciar candidaturas e Editar projeto. |
 | **Publicar / Editar Projeto** | Formulário com dados gerais, competências e quantas vagas quiser (adicionar e remover na hora). Excluir pede confirmação. |
 | **Meus Projetos** | Projetos que a pessoa coordena, com candidaturas aguardando resposta, total e tamanho da equipe. |
 | **Candidaturas do Projeto** | Painel do coordenador: candidato, afinidade, competências, mensagem e os botões Aceitar e Recusar. |
@@ -153,6 +153,7 @@ Um arquivo só, em JavaScript puro, com sumário numerado. Cada função só age
 * **`style.css`** começa com um sumário de seções numeradas. A seção 21 tem o sino, a candidatura, o perfil público e o currículo; a seção 22, as telas do MVP (modo da conta, projetos e candidaturas).
 * **Sem `style=""` nos HTML:** os estilos que estavam nas tags viraram classes utilitárias com prefixo `u-` (seção 20).
 * **`docs/roteiro-demonstracao.md`:** roteiro da apresentação e lista de verificação de cada tela.
+* **`docs/documentacao-tecnica.pdf`** (e `.md`): documentação técnica completa do sistema, com requisitos, arquitetura, modelo de dados, rotas, segurança, testes e roadmap.
 * **`docs/tarefas-mvp.md`:** o que do GAIO foi feito no MVP e as tarefas novas, com o texto pronto para lançar.
 
 ---
@@ -179,8 +180,7 @@ Inspirada no pássaro **Tico-tico** e nas cores de Goiás:
 
 ## 👥 Equipe e Atribuições
 
-* **Desenvolvedor Back-end / Líder Técnico:** arquitetura Spring, controllers, serviços, repositórios e integração com as telas.
-* **Desenvolvedor Front-end / Requisitos (Kawic):** levantamento de requisitos e fluxos acadêmicos, design system em CSS3 puro, telas em HTML5/Thymeleaf e massa de dados para prototipagem.
+* **Gabriel de Moura Mesquita** (Sistemas para Internet, UEG Pires do Rio): requisitos, arquitetura Spring, back-end, telas em HTML5/Thymeleaf e CSS3.
 
 ---
-*Projeto acadêmico em desenvolvimento integrado ao ecossistema GAIO — Universidade Estadual de Goiás (UEG).*
+*Projeto acadêmico de extensão da Universidade Estadual de Goiás (UEG). Funciona de forma independente e pode ser integrado ao GAIO no futuro.*

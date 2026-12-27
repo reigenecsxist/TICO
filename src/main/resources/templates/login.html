@@ -16,7 +16,7 @@
             <h1 class="entrar-chamada">Encontre quem sabe o que o seu projeto precisa.</h1>
             <p class="entrar-apoio">
                 O TICO cruza as competências dos estudantes da UEG com as vagas
-                dos projetos de pesquisa e extensão do GAIO.
+                dos projetos de pesquisa e extensão da UEG.
             </p>
 
             <!-- Exemplo visual de um pareamento por competências -->
@@ -58,9 +58,9 @@
             </div>
 
             <dl class="vitrine-numeros">
-                <div><dt>Talentos</dt><dd>154</dd></div>
-                <div><dt>Câmpus</dt><dd>8</dd></div>
-                <div><dt>Disponíveis agora</dt><dd>42</dd></div>
+                <div><dt>Talentos</dt><dd th:text="${stats.totalTalentos}">154</dd></div>
+                <div><dt>Câmpus</dt><dd th:text="${stats.totalCampus}">8</dd></div>
+                <div><dt>Disponíveis agora</dt><dd th:text="${stats.disponiveisImediato}">42</dd></div>
             </dl>
         </section>
 
@@ -96,7 +96,6 @@
                     <div class="form-group">
                         <div class="entrar-linha-senha">
                             <label class="form-label" for="passwordInput">Senha</label>
-                            <a href="#" class="entrar-link-pequeno">Esqueceu a senha?</a>
                         </div>
                         <div class="entrar-senha">
                             <input type="password" id="passwordInput" name="password" class="form-control"

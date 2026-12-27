@@ -199,23 +199,13 @@
                         </div>
                     </div>
 
-                    <!-- Card: Documentos e Links -->
+                    <!-- Card: Divulgação -->
                     <div class="card">
                         <h3 class="u-cor-petroleo u-mb-14">
-                            <i class="fa-solid fa-folder-open u-cor-tijolo u-mr-8"></i>
-                            Arquivos do Projeto
+                            <i class="fa-solid fa-share-nodes u-cor-tijolo u-mr-8" aria-hidden="true"></i>
+                            Divulgar o Projeto
                         </h3>
-                        
-                        <ul class="u-lista-nenhum u-fs-13 u-d-flex u-direcao-coluna u-gap-12 u-mb-20">
-                            <li class="u-d-flex u-alinhar-centro u-justificar-entre u-p-10 u-fundo-claro u-raio-8" th:each="arquivo : ${projeto.arquivos}">
-                                <div class="u-d-flex u-alinhar-centro u-gap-8">
-                                    <i class="fa-solid fa-file-pdf u-cor-fechado u-fs-16" aria-hidden="true"></i>
-                                    <span th:text="${arquivo}">Arquivo.pdf</span>
-                                </div>
-                                <a class="u-cor-tijolo" href="#" th:aria-label="|Baixar ${arquivo}|"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
-                            </li>
-                        </ul>
-                        <p class="u-fs-13 u-cor-secundario u-mb-20" th:if="${#lists.isEmpty(projeto.arquivos)}">Nenhum arquivo publicado ainda.</p>
+                        <p class="u-fs-13 u-cor-secundario u-mb-20">Envie o link para colegas que tenham as competências pedidas nas vagas.</p>
 
                         <button type="button" class="btn-outline btn-block" data-copiar-link>
                             <i class="fa-regular fa-copy"></i> Copiar Link de Divulgação

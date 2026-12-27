@@ -38,10 +38,12 @@ public class AutenticacaoController {
     }
 
     @GetMapping("/login")
-    public String login() {
+    public String login(Model model) {
         if (sessao.talvez().isPresent()) {
             return "redirect:/feed";   // quem já entrou não precisa ver o login de novo
         }
+        // números de verdade no painel da esquerda (talentos, câmpus, disponíveis agora)
+        model.addAttribute("stats", usuarioServico.calcularEstatisticas());
         return "login";   // templates/login.html
     }
 

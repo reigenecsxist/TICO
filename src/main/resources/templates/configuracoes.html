@@ -79,15 +79,7 @@
                                      th:src="${usuarioLogado.avatarUrl} ?: 'https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=120'" 
                                      alt="Avatar" class="settings-avatar-preview">
                                 <div class="settings-avatar-actions">
-                                    <div class="u-d-flex u-gap-8">
-                                        <button type="button" class="btn-outline btn-sm">
-                                            <i class="fa-solid fa-camera"></i> Alterar Foto
-                                        </button>
-                                        <button type="button" class="btn-outline btn-sm u-cor-fechado u-cor-borda-vermelho-suave">
-                                            Remover
-                                        </button>
-                                    </div>
-                                    <small class="u-cor-secundario u-fs-11">Formatos JPG ou PNG até 2MB.</small>
+                                    <small class="u-cor-secundario u-fs-11">A foto é gerada a partir das iniciais do seu nome.</small>
                                 </div>
                             </div>
 
@@ -113,12 +105,6 @@
                                     <input type="email" id="email" name="email" class="form-control" 
                                            value="gabriel.moura@ueg.br" th:value="*{email}" required>
                                     <span class="erro-servidor" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Erro</span>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="form-label" for="matricula">Matrícula Acadêmica (GAIO)</label>
-                                    <input type="text" id="matricula" name="matricula" class="form-control u-fundo-claro" 
-                                           value="2026100142-UEG" th:value="${usuarioLogado.matricula}" readonly>
                                 </div>
                             </div>
 
@@ -304,17 +290,6 @@
                                     <h3><i class="fa-solid fa-shield-halved"></i> Segurança & Acesso</h3>
                                     <p>Gerencie seus métodos de autenticação na plataforma TICO.</p>
                                 </div>
-                            </div>
-
-                            <div class="u-fundo-claro u-borda-padrao u-raio-14 u-p-16 u-mb-20 u-d-flex u-justificar-entre u-alinhar-centro">
-                                <div class="u-d-flex u-alinhar-centro u-gap-12">
-                                    <i class="fa-solid fa-graduation-cap u-fs-24 u-cor-tijolo"></i>
-                                    <div>
-                                        <strong class="u-fs-13_5 u-cor-petroleo u-d-bloco">Login Institucional UEG (SSO)</strong>
-                                        <small class="u-cor-secundario">Vinculado à conta Google Workspace da UEG</small>
-                                    </div>
-                                </div>
-                                <span class="badge-featured u-mb-0 u-fundo-aberto">Ativo & Verificado</span>
                             </div>
 
                             <div class="form-row">

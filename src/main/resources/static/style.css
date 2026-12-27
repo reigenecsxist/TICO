@@ -5004,6 +5004,11 @@ button.modal-close {
     color: var(--status-closed);
 }
 
+/* Perfil: sem o mural de avisos, a linha do tempo de projetos ocupa a largura toda */
+.dashboard-grid > .projects-card:last-child {
+    grid-column: 1 / -1;
+}
+
 @media (max-width: 640px) {
     .escolha-objetivo {
         grid-template-columns: 1fr;

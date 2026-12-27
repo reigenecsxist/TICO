@@ -46,32 +46,6 @@
                         <i class="fa-solid fa-magnifying-glass"></i>
                         <input type="search" placeholder="Palavra-chave (ex: Java, IoT, Hidroponia, Agro...)" aria-label="Buscar por palavra-chave">
                     </div>
-
-                    <div>
-                        <select class="form-select u-p-10-14 u-fs-13 u-fundo-claro" aria-label="Curso ou área">
-                            <option value="">Todos os Cursos / Áreas</option>
-                            <option value="eng-software">Engenharia de Software</option>
-                            <option value="sistemas-internet">Sistemas para Internet</option>
-                            <option value="agronomia">Agronomia</option>
-                            <option value="farmacia">Farmácia</option>
-                            <option value="eng-civil">Engenharia Civil</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <select class="form-select u-p-10-14 u-fs-13 u-fundo-claro" aria-label="Câmpus">
-                            <option value="">Todos os Câmpus UEG</option>
-                            <option value="anapolis">Anápolis (CET)</option>
-                            <option value="pires-do-rio">Pires do Rio</option>
-                            <option value="goiania">Goiânia / Cora Coralina</option>
-                            <option value="morrinhos">Morrinhos</option>
-                            <option value="itumbiara">Itumbiara</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" class="btn-primary u-p-10-18">
-                        <i class="fa-solid fa-filter"></i> Filtrar
-                    </button>
                 </form>
 
                 <!-- Pílulas de Filtro Rápido por Habilidade -->
@@ -182,10 +156,6 @@
                                th:aria-label="|Ver perfil de ${talento.nome}|">
                                 <i class="fa-regular fa-user" aria-hidden="true"></i> Ver Perfil
                             </a>
-                            <a href="#modal-convite-talento" class="btn-primary btn-sm u-flex-1"
-                               th:aria-label="|Convidar ${talento.nome} para um projeto|">
-                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Convidar
-                            </a>
                         </div>
                     </div>
 
@@ -195,52 +165,6 @@
         </main>
     </div>
 
-    <!-- MODAL DE CONVITE PARA PROJETO (CSS PURO :target) -->
-    <div id="modal-convite-talento" class="modal-overlay">
-        <div class="modal-dialog">
-            <div class="modal-header">
-                <h3>Convidar Talento para o Projeto</h3>
-                <a href="#" class="modal-close" title="Fechar modal"><i class="fa-solid fa-xmark"></i></a>
-            </div>
-
-            <form action="explorar.html" th:action="@{/explorar}" method="GET" data-aviso-envio="Convite enviado! O estudante será avisado pelo sino de notificações.">
-                <div class="modal-body">
-                    <p class="u-fs-13 u-cor-secundario u-lh-1_5">
-                        Envie um convite oficial direto pelo <span class="app-brand">TICO</span>. O estudante receberá a notificação em seu mural acadêmico e e-mail institucional.
-                    </p>
-
-                    <div class="form-group">
-                        <label class="form-label" for="meuProjeto">Selecione seu Projeto: <span class="required">*</span></label>
-                        <select id="meuProjeto" class="form-select" required>
-                            <option value="estufa" selected>Estufa Semi-Hidropônica Integrada com IoT e Automação Solar</option>
-                            <option value="tico">Módulo TICO - Plataforma GAIO</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="vagaDestinada">Vaga Destinada: <span class="required">*</span></label>
-                        <select id="vagaDestinada" class="form-select" required>
-                            <option value="vaga1">Desenvolvedor Backend (Java & Spring Boot)</option>
-                            <option value="vaga2">Especialista em Sensores e Automação IoT</option>
-                            <option value="vaga3">Designer de Interface (UI/UX)</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="mensagemConvite">Mensagem de Convite: <span class="required">*</span></label>
-                        <textarea id="mensagemConvite" class="form-textarea" placeholder="Olá! Vimos suas tags de habilidades no TICO e gostaríamos de te convidar para compor nossa equipe neste projeto..." required></textarea>
-                    </div>
-                </div>
-
-                <div class="modal-footer">
-                    <a href="#" class="btn-outline">Cancelar</a>
-                    <button type="submit" class="btn-primary">
-                        <i class="fa-solid fa-paper-plane"></i> Enviar Convite
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
 
     <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
 </body>
