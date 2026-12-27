@@ -399,7 +399,7 @@ Os 26 testes automatizados passam no build de 26/12/2026 (Maven no NetBeans: 0 f
 
 ### 9.1 Verificações manuais
 
-O arquivo `docs/roteiro-demonstracao.md` tem uma lista de verificação por tela, com colunas para Chrome, Edge e celular. Em 26/12/2026 o ciclo completo foi executado no navegador (candidatura do Gabriel aceita pelo Ricardo), sem erros no console.
+Em 26/12/2026 o ciclo completo foi executado no navegador (candidatura do Gabriel aceita pelo Ricardo), sem erros no console.
 
 ### 9.2 Pontos a cobrir
 

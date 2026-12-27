@@ -152,7 +152,6 @@ Um arquivo só, em JavaScript puro, com sumário numerado. Cada função só age
 
 * **`style.css`** começa com um sumário de seções numeradas. A seção 21 tem o sino, a candidatura, o perfil público e o currículo; a seção 22, as telas do MVP (modo da conta, projetos e candidaturas).
 * **Sem `style=""` nos HTML:** os estilos que estavam nas tags viraram classes utilitárias com prefixo `u-` (seção 20).
-* **`docs/roteiro-demonstracao.md`:** roteiro da apresentação e lista de verificação de cada tela.
 * **`docs/documentacao-tecnica.pdf`** (e `.md`): documentação técnica completa do sistema, com requisitos, arquitetura, modelo de dados, rotas, segurança, testes e roadmap.
 * **`docs/tarefas-mvp.md`:** o que do GAIO foi feito no MVP e as tarefas novas, com o texto pronto para lançar.
 
