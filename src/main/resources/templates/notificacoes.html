@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeca('Notificações')}">
+    <meta charset="UTF-8">
+    <title>Notificações - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Menu lateral: templates/fragmentos/layout.html -->
+        <aside class="sidebar" th:replace="~{fragmentos/layout :: barraLateral('')}"></aside>
+
+        <main class="main-content" id="conteudo" tabindex="-1">
+
+            <!-- Cabeçalho: templates/fragmentos/layout.html -->
+            <header class="topbar" th:replace="~{fragmentos/layout :: barraSuperior(titulo='Notificações', subtitulo='Convites, vagas compatíveis e prazos de editais.')}">
+                <h1>Notificações</h1>
+            </header>
+
+            <!-- Lista completa: as mesmas notificações do sino (DadosGlobais) -->
+            <section class="card lista-notificacoes-pagina">
+                <div class="u-d-flex u-justificar-entre u-alinhar-centro u-mb-16">
+                    <h3 class="u-cor-petroleo u-mb-0" th:text="|${notificacoesNaoLidas} não lidas|">3 não lidas</h3>
+                    <button type="button" class="btn-outline btn-sm" data-marcar-todas>
+                        <i class="fa-solid fa-check-double" aria-hidden="true"></i> Marcar todas como lidas
+                    </button>
+                </div>
+
+                <ul class="lista-notificacoes">
+                    <li th:each="n : ${notificacoes}" class="item-notificacao" th:classappend="${n.lida} ? 'lida'" th:attr="data-id=${n.id}">
+                        <a th:href="@{${n.link}}" href="#">
+                            <span class="icone-notificacao" th:classappend="'tipo-' + ${n.tipo}" aria-hidden="true">
+                                <i th:class="${n.icone}" class="fa-solid fa-bell"></i>
+                            </span>
+                            <span class="texto-notificacao">
+                                <span th:text="${n.texto}">Texto da notificação</span>
+                                <small th:text="${n.tempo}">Há 3 horas</small>
+                            </span>
+                            <span class="marca-nao-lida" th:unless="${n.lida}" aria-label="não lida"></span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="estado-vazio" th:if="${#lists.isEmpty(notificacoes)}">
+                    <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                    <p>Nenhuma notificação por aqui.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeca('Configurações')}">
+    <meta charset="UTF-8">
+    <title>Configurações - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- Menu lateral: templates/fragmentos/layout.html -->
+        <aside class="sidebar" th:replace="~{fragmentos/layout :: barraLateral('configuracoes')}"></aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content" id="conteudo" tabindex="-1">
+            
+            <!-- Cabeçalho: templates/fragmentos/layout.html -->
+            <header class="topbar" th:replace="~{fragmentos/layout :: barraSuperior(titulo='Configurações da Conta', subtitulo='Gerencie suas preferências de match, visibilidade acadêmica e segurança.')}">
+                <h1>Configurações da Conta</h1>
+            </header>
+
+            <!-- Layout das Configurações: Navegação Lateral + Painéis de Formulário -->
+            <div class="settings-wrapper">
+                
+                <!-- Menu Lateral das Configurações -->
+                <aside class="settings-nav-card">
+                    <span class="settings-nav-title">Menu de Opções</span>
+                    <nav class="settings-nav-menu">
+                        <a href="#perfil" class="settings-nav-item active">
+                            <i class="fa-regular fa-user"></i>
+                            <span>Dados Acadêmicos</span>
+                        </a>
+                        <a href="#match" class="settings-nav-item">
+                            <i class="fa-solid fa-sliders"></i>
+                            <span>Pareamento & Match</span>
+                        </a>
+                        <a href="#notificacoes" class="settings-nav-item">
+                            <i class="fa-regular fa-bell"></i>
+                            <span>Notificações</span>
+                        </a>
+                        <a href="#demonstracao" class="settings-nav-item">
+                            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                            <span>Demonstração</span>
+                        </a>
+                        <a href="#seguranca" class="settings-nav-item">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Segurança & Acesso</span>
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Área Central dos Formulários -->
+                <div class="settings-content-cards">
+                    
+                    <!-- Formulário Preparado para Spring Boot / Thymeleaf -->
+                    <div hidden th:if="${param.salvo}" data-aviso-inicial="Configurações salvas no servidor!"></div>
+                    <form action="#" th:action="@{/configuracoes/salvar}" th:object="${usuarioForm}" method="POST" data-validar novalidate>
+
+                        <!-- Erros do servidor: regras gerais (senha atual errada, e-mail repetido) e campos inválidos -->
+                        <div class="entrar-alerta entrar-alerta-erro u-mb-20" th:if="${#fields.hasAnyErrors()}" role="alert">
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                            <span th:if="${#fields.hasGlobalErrors()}" th:each="erro : ${#fields.globalErrors()}" th:text="${erro}">Erro</span>
+                            <span th:unless="${#fields.hasGlobalErrors()}">Confira os campos marcados abaixo. Nada foi salvo.</span>
+                        </div>
+                        
+                        <!-- CARD 1: Dados Acadêmicos & Perfil -->
+                        <div class="settings-card u-mb-24" id="perfil">
+                            <div class="settings-card-header">
+                                <div>
+                                    <h3><i class="fa-regular fa-id-card"></i> Identidade & Dados Acadêmicos</h3>
+                                    <p>Informações sincronizadas com o banco de talentos e visíveis aos líderes de projeto.</p>
+                                </div>
+                            </div>
+
+                            <!-- Avatar do Usuário -->
+                            <div class="settings-avatar-row">
+                                <img src="https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=120" 
+                                     th:src="${usuarioLogado.avatarUrl} ?: 'https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=120'" 
+                                     alt="Avatar" class="settings-avatar-preview">
+                                <div class="settings-avatar-actions">
+                                    <div class="u-d-flex u-gap-8">
+                                        <button type="button" class="btn-outline btn-sm">
+                                            <i class="fa-solid fa-camera"></i> Alterar Foto
+                                        </button>
+                                        <button type="button" class="btn-outline btn-sm u-cor-fechado u-cor-borda-vermelho-suave">
+                                            Remover
+                                        </button>
+                                    </div>
+                                    <small class="u-cor-secundario u-fs-11">Formatos JPG ou PNG até 2MB.</small>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="nome">Nome Completo</label>
+                                    <input type="text" id="nome" name="nome" class="form-control" required 
+                                           value="Gabriel de Moura" th:value="*{nome}">
+                                    <span class="erro-servidor" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}">Erro</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="cargo">Título / Especialidade Principal</label>
+                                    <input type="text" id="cargo" name="cargo" class="form-control" 
+                                           value="Desenvolvedor Fullstack | Sistemas para Internet" 
+                                           th:value="*{cargo}">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="email">E-mail</label>
+                                    <input type="email" id="email" name="email" class="form-control" 
+                                           value="gabriel.moura@ueg.br" th:value="*{email}" required>
+                                    <span class="erro-servidor" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Erro</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="matricula">Matrícula Acadêmica (GAIO)</label>
+                                    <input type="text" id="matricula" name="matricula" class="form-control u-fundo-claro" 
+                                           value="2026100142-UEG" th:value="${usuarioLogado.matricula}" readonly>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="campus">Câmpus / Unidade Universitária</label>
+                                    <select id="campus" name="campus" class="form-control">
+                                        <option value="pires-do-rio" th:selected="*{campus} == 'pires-do-rio'">Câmpus Pires do Rio</option>
+                                        <option value="anapolis" th:selected="*{campus} == 'anapolis'">Câmpus Central • Anápolis</option>
+                                        <option value="goiania" th:selected="*{campus} == 'goiania'">Câmpus Goiânia</option>
+                                        <option value="ipameri" th:selected="*{campus} == 'ipameri'">Câmpus Ipameri</option>
+                                        <option value="formosa" th:selected="*{campus} == 'formosa'">Câmpus Formosa</option>
+                                        <option value="itumbiara" th:selected="*{campus} == 'itumbiara'">Câmpus Itumbiara</option>
+                                        <option value="morrinhos" th:selected="*{campus} == 'morrinhos'">Câmpus Morrinhos</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="curso">Curso de Graduação / Pós</label>
+                                    <input type="text" id="curso" name="curso" class="form-control" 
+                                           value="Sistemas para Internet (2º período)" 
+                                           th:value="*{curso}">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="bio">Biografia Curta (Resumo de Interesses de Pesquisa)</label>
+                                <textarea id="bio" name="bio" class="form-control" rows="3" 
+                                          placeholder="Descreva suas áreas de interesse, projetos anteriores e afinidades técnicas..." th:text="*{bio}">Desenvolvedor focado em ecossistemas de software robustos com Java e Spring Boot. Entusiasta de IoT para agricultura familiar e prototipagem ágil no TICO/GAIO.</textarea>
+                                <span class="erro-servidor" th:if="${#fields.hasErrors('bio')}" th:errors="*{bio}">Erro</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="habilidades">Minhas habilidades</label>
+                                <textarea id="habilidades" name="habilidades" class="form-control" rows="2"
+                                          placeholder="Separe por vírgula. Ex: Java, Spring Boot, HTML5 & CSS3, Hidroponia" th:text="*{habilidades}"></textarea>
+                                <span class="form-hint">São comparadas com as competências pedidas pelas vagas para calcular sua afinidade.</span>
+                                <span class="erro-servidor" th:if="${#fields.hasErrors('habilidades')}" th:errors="*{habilidades}">Erro</span>
+                            </div>
+
+                            <div class="form-row-3">
+                                <div class="form-group">
+                                    <label class="form-label" for="github"><i class="fa-brands fa-github"></i> GitHub</label>
+                                    <input type="url" id="github" name="github" class="form-control" placeholder="https://github.com/seu-perfil" th:value="*{github}">
+                                    <span class="erro-servidor" th:if="${#fields.hasErrors('github')}" th:errors="*{github}">Erro</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="linkedin"><i class="fa-brands fa-linkedin"></i> LinkedIn</label>
+                                    <input type="url" id="linkedin" name="linkedin" class="form-control" placeholder="https://linkedin.com/in/seu-perfil" th:value="*{linkedin}">
+                                    <span class="erro-servidor" th:if="${#fields.hasErrors('linkedin')}" th:errors="*{linkedin}">Erro</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="lattes"><i class="fa-solid fa-graduation-cap"></i> Currículo Lattes</label>
+                                    <input type="url" id="lattes" name="lattes" class="form-control" placeholder="http://lattes.cnpq.br/..." th:value="*{lattes}">
+                                    <span class="erro-servidor" th:if="${#fields.hasErrors('lattes')}" th:errors="*{lattes}">Erro</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CARD 2: Pareamento & Match -->
+                        <div class="settings-card u-mb-24" id="match">
+                            <div class="settings-card-header">
+                                <div>
+                                    <h3><i class="fa-solid fa-sliders"></i> Preferências de Pareamento & Match</h3>
+                                    <p>Configure como e quando líderes de projeto podem encontrar e convidar você para equipes.</p>
+                                </div>
+                            </div>
+
+                            <!-- Modo da conta (enum Objetivo). Muda o menu e o que a pessoa pode fazer. -->
+                            <fieldset class="escolha-objetivo escolha-objetivo-config">
+                                <legend class="form-label">O que você procura no TICO agora?</legend>
+                                <label class="opcao-objetivo">
+                                    <input type="radio" name="objetivo" value="PARTICIPAR" th:checked="*{objetivo?.name() == 'PARTICIPAR'}">
+                                    <span class="opcao-objetivo-cartao">
+                                        <i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>
+                                        <strong>Participar de projetos</strong>
+                                        <small>Aparecer no Banco de Talentos e me candidatar às vagas.</small>
+                                    </span>
+                                </label>
+                                <label class="opcao-objetivo">
+                                    <input type="radio" name="objetivo" value="RECRUTAR" th:checked="*{objetivo?.name() == 'RECRUTAR'}">
+                                    <span class="opcao-objetivo-cartao">
+                                        <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                                        <strong>Montar a equipe do meu projeto</strong>
+                                        <small>Publicar projetos com vagas e escolher quem entra.</small>
+                                    </span>
+                                </label>
+                                <span class="erro-servidor" th:if="${#fields.hasErrors('objetivo')}" th:errors="*{objetivo}">Erro</span>
+                            </fieldset>
+
+                            <div class="settings-switch-row">
+                                <div class="switch-info">
+                                    <h5>Exibir meu perfil no Banco de Talentos UEG</h5>
+                                    <p>Permite que outros alunos e professores visualizem suas competências cadastradas para compor equipes.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="visivelBancoTalentos" checked th:checked="${configuracoes.visivelBancoTalentos}">
+                                    <span class="slider-switch"></span>
+                                </label>
+                            </div>
+
+                            <div class="settings-switch-row">
+                                <div class="switch-info">
+                                    <h5>Receber convites diretos para novos projetos</h5>
+                                    <p>Permite que líderes enviem convites de adesão à equipe quando houver afinidade acima de 80%.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="receberConvites" checked th:checked="${configuracoes.receberConvites}">
+                                    <span class="slider-switch"></span>
+                                </label>
+                            </div>
+
+                            <div class="settings-switch-row">
+                                <div class="switch-info">
+                                    <h5>Interesse em Bolsas de Pesquisa & Iniciação Tecnológica</h5>
+                                    <p>Sua conta terá prioridade nos filtros de vagas com bolsas vinculadas (PIBIC/PIBITI/FAPEG).</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="interesseBolsas" checked th:checked="${configuracoes.interesseBolsas}">
+                                    <span class="slider-switch"></span>
+                                </label>
+                            </div>
+
+                            <div class="settings-switch-row">
+                                <div class="switch-info">
+                                    <h5>Disponibilidade para Projetos Voluntários / Horas Complementares</h5>
+                                    <p>Indica que você tem interesse em somar horas de extensão sem necessidade de remuneração.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="disponivelVoluntario" th:checked="${configuracoes.disponivelVoluntario}">
+                                    <span class="slider-switch"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- CARD 3: Notificações -->
+                        <div class="settings-card u-mb-24" id="notificacoes">
+                            <div class="settings-card-header">
+                                <div>
+                                    <h3><i class="fa-regular fa-bell"></i> Notificações & Alertas</h3>
+                                    <p>Escolha os comunicados que deseja receber no seu e-mail institucional.</p>
+                                </div>
+                            </div>
+
+                            <div class="settings-switch-row">
+                                <div class="switch-info">
+                                    <h5>Avisos de novos editais abertos na UEG</h5>
+                                    <p>Receba alertas imediatos quando a Pró-Reitoria publicar chamadas PIBIC ou PROEC.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="notificarEditais" checked th:checked="${configuracoes.notificarEditais}">
+                                    <span class="slider-switch"></span>
+                                </label>
+                            </div>
+
+                            <div class="settings-switch-row">
+                                <div class="switch-info">
+                                    <h5>Alertas de novas vagas que correspondam às minhas tags</h5>
+                                    <p>Se um projeto for cadastrado solicitando suas habilidades, você receberá um e-mail de match.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="notificarMatch" checked th:checked="${configuracoes.notificarMatch}">
+                                    <span class="slider-switch"></span>
+                                </label>
+                            </div>
+
+                            <div class="settings-switch-row">
+                                <div class="switch-info">
+                                    <h5>Resumo semanal de projetos em alta no Feed do TICO</h5>
+                                    <p>Boletim com os principais destaques, conquistas de protótipos e hackathons.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="boletimSemanal" th:checked="${configuracoes.boletimSemanal}">
+                                    <span class="slider-switch"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- CARD 4: Segurança & Senha -->
+                        <div class="settings-card u-mb-24" id="seguranca">
+                            <div class="settings-card-header">
+                                <div>
+                                    <h3><i class="fa-solid fa-shield-halved"></i> Segurança & Acesso</h3>
+                                    <p>Gerencie seus métodos de autenticação na plataforma TICO.</p>
+                                </div>
+                            </div>
+
+                            <div class="u-fundo-claro u-borda-padrao u-raio-14 u-p-16 u-mb-20 u-d-flex u-justificar-entre u-alinhar-centro">
+                                <div class="u-d-flex u-alinhar-centro u-gap-12">
+                                    <i class="fa-solid fa-graduation-cap u-fs-24 u-cor-tijolo"></i>
+                                    <div>
+                                        <strong class="u-fs-13_5 u-cor-petroleo u-d-bloco">Login Institucional UEG (SSO)</strong>
+                                        <small class="u-cor-secundario">Vinculado à conta Google Workspace da UEG</small>
+                                    </div>
+                                </div>
+                                <span class="badge-featured u-mb-0 u-fundo-aberto">Ativo & Verificado</span>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="senhaAtual">Senha Atual</label>
+                                    <input type="password" id="senhaAtual" name="senhaAtual" class="form-control" placeholder="••••••••" data-obrigatorio-se="novaSenha">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="novaSenha">Nova Senha</label>
+                                    <input type="password" id="novaSenha" name="novaSenha" class="form-control" placeholder="Mínimo 8 caracteres" minlength="8">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CARD 5: Dados da demonstração (localStorage) -->
+                        <div class="settings-card u-mb-24" id="demonstracao">
+                            <div class="settings-card-header">
+                                <div>
+                                    <h3><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Dados da Demonstração</h3>
+                                    <p>Conta, projetos, candidaturas e notificações já ficam no banco de dados do servidor.
+                                       Só as publicações, apoios e comentários do feed ainda ficam guardados neste navegador até você restaurar.</p>
+                                </div>
+                            </div>
+                            <div class="u-d-flex u-justificar-entre u-alinhar-centro u-gap-12 linha-demonstracao">
+                                <p class="u-fs-13 u-cor-secundario u-mb-0" data-resumo-demonstracao>Nenhuma alteração guardada.</p>
+                                <button type="button" class="btn-outline btn-sm" data-restaurar-demonstracao>
+                                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Restaurar dados de demonstração
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Barra Fixa de Salvamento -->
+                        <div class="settings-sticky-footer">
+                            <button type="reset" class="btn-outline">
+                                Descartar Alterações
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fa-solid fa-floppy-disk"></i> Salvar Preferências
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+</html>

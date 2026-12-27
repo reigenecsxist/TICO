@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeca('Candidaturas do Projeto')}">
+    <meta charset="UTF-8">
+    <title>Candidaturas do Projeto - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar" th:replace="~{fragmentos/layout :: barraLateral('meus-projetos')}"></aside>
+
+        <main class="main-content" id="conteudo" tabindex="-1">
+
+            <header class="topbar" th:replace="~{fragmentos/layout :: barraSuperior(titulo='Candidaturas', subtitulo=${projeto.titulo}, voltar='/meus-projetos')}">
+                <h1>Candidaturas</h1>
+            </header>
+
+            <!-- Resumo das vagas: quantas ainda estão abertas -->
+            <section class="card u-mb-20">
+                <div class="u-d-flex u-justificar-entre u-alinhar-centro u-mb-14">
+                    <h3 class="u-cor-petroleo u-mb-0" th:text="${pendentes == 1} ? '1 candidatura aguardando resposta' : |${pendentes} candidaturas aguardando resposta|">2 aguardando</h3>
+                    <a class="btn-outline btn-sm" th:href="@{/projeto/{id}(id=${projeto.id})}" href="#">
+                        <i class="fa-solid fa-eye" aria-hidden="true"></i> Ver página do projeto
+                    </a>
+                </div>
+                <div class="skills-container u-mt-0">
+                    <span class="skill-tag" th:each="vaga : ${projeto.vagas}">
+                        <span th:text="${vaga.titulo}">Vaga</span>:
+                        <strong th:text="${vaga.textoQuantidade}">1 Vaga</strong>
+                    </span>
+                </div>
+            </section>
+
+            <section class="card">
+                <ul class="lista-candidaturas" th:unless="${#lists.isEmpty(candidaturas)}">
+                    <li class="item-candidatura" th:each="c : ${candidaturas}" th:classappend="${c.pendente} ? 'pendente'">
+                        <div class="item-candidatura-topo">
+                            <div class="candidato">
+                                <img th:src="${c.estudante.avatarUrl}" src="https://ui-avatars.com/api/?name=Aluno" alt="">
+                                <div>
+                                    <h4>
+                                        <a th:href="@{/talentos/{id}(id=${c.estudante.id})}" href="#" th:text="${c.estudante.nome}">Nome do estudante</a>
+                                    </h4>
+                                    <p class="u-fs-13 u-cor-secundario u-mb-0">
+                                        <span th:text="${c.estudante.cursoComPeriodo}">Curso</span> •
+                                        <span th:text="${c.estudante.campus}">Câmpus</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="status-badge" th:classappend="${c.situacao.classeCss}">
+                                <i th:class="${c.situacao.icone}" class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
+                                <span th:text="${c.situacao.texto}">Aguardando resposta</span>
+                            </span>
+                        </div>
+
+                        <p class="u-fs-13 u-mb-6">
+                            Vaga: <strong th:text="${c.vaga.titulo}">Desenvolvedor Backend</strong>
+                            • <span class="afinidade" th:text="|${c.afinidade}% de afinidade|">100% de afinidade</span>
+                        </p>
+                        <div class="skills-container u-mt-0 u-mb-10">
+                            <span class="skill-tag" th:each="hab : ${c.estudante.habilidades}"><i th:class="${hab.icone}" class="fa-solid fa-star" aria-hidden="true"></i> <span th:text="${hab.nome}">Java</span></span>
+                        </div>
+                        <blockquote class="mensagem-candidatura" th:text="${c.mensagem}">Mensagem do estudante.</blockquote>
+
+                        <div class="item-candidatura-rodape">
+                            <small class="u-cor-secundario">Enviada em <span th:text="${c.enviadaEmFormatada}">26/12/2026 às 21:00</span></small>
+                            <div class="u-d-flex u-gap-8" th:if="${c.pendente}">
+                                <form method="post" th:action="@{/candidaturas/{id}/recusar(id=${c.id})}" action="#">
+                                    <button type="submit" class="btn-outline btn-sm">
+                                        <i class="fa-solid fa-xmark" aria-hidden="true"></i> Recusar
+                                    </button>
+                                </form>
+                                <form method="post" th:action="@{/candidaturas/{id}/aceitar(id=${c.id})}" action="#">
+                                    <button type="submit" class="btn-primary btn-sm" th:disabled="${c.vaga.quantidade == 0}">
+                                        <i class="fa-solid fa-check" aria-hidden="true"></i> Aceitar na equipe
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="estado-vazio" th:if="${#lists.isEmpty(candidaturas)}">
+                    <i class="fa-solid fa-inbox" aria-hidden="true"></i>
+                    <p>Este projeto ainda não recebeu candidaturas.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeca(${talento.nome})}">
+    <meta charset="UTF-8">
+    <title>Perfil do talento - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Menu lateral: templates/fragmentos/layout.html -->
+        <aside class="sidebar" th:replace="~{fragmentos/layout :: barraLateral('talentos')}"></aside>
+
+        <main class="main-content" id="conteudo" tabindex="-1">
+
+            <!-- Cabeçalho: templates/fragmentos/layout.html -->
+            <header class="topbar" th:replace="~{fragmentos/layout :: barraSuperior(titulo='Perfil do Talento', subtitulo='Competências, projetos e disponibilidade de um estudante da UEG.', voltar='/talentos')}">
+                <h1>Perfil do Talento</h1>
+            </header>
+
+            <!-- Perfil público: dados do objeto "talento" (TalentoController) -->
+            <div class="dashboard-grid">
+
+                <!-- Card 1: identificação -->
+                <div class="card profile-card">
+                    <div class="profile-header">
+                        <div class="avatar">
+                            <img th:src="${talento.avatarUrl}" src="https://ui-avatars.com/api/?name=Beatriz+Santos&background=D46A4F&color=fff&size=120" alt="">
+                        </div>
+                        <div class="profile-info">
+                            <h2 th:text="${talento.nome}">Beatriz Santos</h2>
+                            <span th:text="${talento.cursoComPeriodo}">Sistemas para Internet (4º período)</span>
+                            <p class="subtitle" th:text="${talento.instituicao}">Universidade Estadual de Goiás - UEG</p>
+
+                            <div class="talento-selos">
+                                <span class="talent-match-pill">
+                                    <i class="fa-solid fa-star" aria-hidden="true"></i> <span th:text="|${talento.afinidade}% de afinidade com você|">94% de afinidade com você</span>
+                                </span>
+                                <span class="talent-availability-badge" th:classappend="${talento.disponibilidadeClasse}">
+                                    <i class="fa-solid fa-circle u-fs-8" aria-hidden="true"></i> <span th:text="${talento.disponibilidadeTexto}">Início Imediato</span>
+                                </span>
+                            </div>
+
+                            <ul class="info-list">
+                                <li><strong>Câmpus / Unidade:</strong> <span th:text="${talento.campus}">Câmpus Pires do Rio</span></li>
+                                <li><strong>No TICO desde:</strong> <span th:text="${#temporals.format(talento.dataCadastro, 'dd/MM/yyyy')}">18/11/2026</span></li>
+                                <li><strong>Contato:</strong> <span th:text="${talento.email}">beatriz.santos@aluno.ueg.br</span></li>
+                            </ul>
+
+                            <div class="talento-acoes">
+                                <button type="button" class="btn-primary btn-sm"
+                                        th:attr="data-aviso=|Convite enviado para ${talento.primeiroNome}! Ela ou ele vai receber o aviso pelo sino.|">
+                                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Convidar para projeto
+                                </button>
+                                <a href="talentos.html" th:href="@{/talentos}" class="btn-outline btn-sm">
+                                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: competências -->
+                <div class="card skills-card">
+                    <div>
+                        <h3>Competências</h3>
+                        <p class="subtitle">Tags usadas no cálculo de afinidade com as vagas</p>
+                    </div>
+                    <div class="skills-container">
+                        <span class="skill-tag" th:each="hab : ${talento.habilidades}">
+                            <i th:class="${hab.icone}" class="fa-solid fa-tag" aria-hidden="true"></i> <span th:text="${hab.nome}">Figma / UI</span>
+                        </span>
+                    </div>
+                    <h4 class="u-fs-14 u-cor-petroleo u-mt-14 u-mb-10">Sobre</h4>
+                    <p class="u-fs-13_5 u-cor-secundario u-lh-1_7" th:text="${talento.bio}">Biografia do estudante.</p>
+                </div>
+
+                <!-- Card 3: projetos -->
+                <div class="card projects-card">
+                    <div class="u-d-flex u-justificar-entre u-alinhar-centro u-mb-20">
+                        <h3 class="u-mb-0">Projetos de que participou</h3>
+                    </div>
+
+                    <div class="estado-vazio" th:if="${#lists.isEmpty(talento.participacoes)}">
+                        <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+                        <p th:text="|${talento.primeiroNome} ainda não participa de nenhum projeto no TICO.|">Ainda não participa de nenhum projeto.</p>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-item" th:each="p : ${talento.participacoes}"
+                             th:classappend="${p.concluida} ? 'item-light-green' : 'item-light-orange'">
+                            <div class="timeline-dot" th:classappend="${p.concluida} ? 'dot-green' : 'dot-orange'"></div>
+                            <div class="timeline-content">
+                                <div class="item-header">
+                                    <h4 th:text="${p.projeto.titulo}">Projeto</h4>
+                                    <span class="status-badge" th:classappend="${p.concluida} ? 'bg-green' : 'bg-orange'" th:text="${p.situacao}">Concluído</span>
+                                </div>
+                                <p th:text="${p.projeto.resumo}">Resumo do projeto.</p>
+                                <span class="meta-info" th:text="${p.papel}">Pesquisador</span>
+                            </div>
+                            <a href="projeto-detalhes.html" th:href="@{|/projeto/${p.projeto.id}|}"
+                               class="action-btn u-d-flex u-alinhar-centro u-justificar-centro u-sublinhado-nenhum"
+                               th:aria-label="|Ver detalhes do projeto ${p.projeto.titulo}|" title="Ver detalhes do projeto">
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: disponibilidade -->
+                <div class="card dark-card">
+                    <h3>Disponibilidade</h3>
+                    <ul class="features-list">
+                        <li><strong>Situação:</strong> <span th:text="${talento.disponibilidadeTexto}">Início Imediato</span></li>
+                        <li th:if="${#strings.contains(talento.disponibilidade, 'bolsa')}"><strong>Bolsa:</strong> aceita vagas com bolsa remunerada.</li>
+                        <li th:if="${#strings.contains(talento.disponibilidade, 'parcial')}"><strong>Carga horária:</strong> disponível em tempo parcial ou voluntário.</li>
+                        <li th:if="${#strings.contains(talento.disponibilidade, 'imediata')}"><strong>Início:</strong> pode começar imediatamente.</li>
+                        <li><strong>Idiomas:</strong> <span th:text="${#strings.listJoin(talento.idiomas, ', ')}">Português (nativo)</span></li>
+                    </ul>
+                    <a href="explorar.html" th:href="@{/explorar}" class="btn-primary-inverse u-d-bloco u-texto-centro u-sublinhado-nenhum">
+                        Ver projetos com vagas
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+</html>

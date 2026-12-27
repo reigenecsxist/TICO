@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeca('Detalhes do Projeto')}">
+    <meta charset="UTF-8">
+    <title>Detalhes do Projeto - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- Menu lateral: templates/fragmentos/layout.html -->
+        <aside class="sidebar" th:replace="~{fragmentos/layout :: barraLateral('explorar')}"></aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content" id="conteudo" tabindex="-1">
+            
+            <!-- Cabeçalho: templates/fragmentos/layout.html -->
+            <header class="topbar" th:replace="~{fragmentos/layout :: barraSuperior(titulo='Detalhes do Projeto', busca='Buscar talentos ou projetos...', voltar='/explorar')}">
+                <h1>Detalhes do Projeto</h1>
+            </header>
+
+            <!-- Barra do coordenador: só aparece para quem publicou o projeto -->
+            <section class="barra-coordenador" th:if="${ehCoordenador}" aria-label="Gerenciar projeto">
+                <div>
+                    <strong><i class="fa-solid fa-user-gear" aria-hidden="true"></i> Você coordena este projeto</strong>
+                    <span th:text="${candidaturasPendentes == 1} ? '1 candidatura aguardando resposta' : |${candidaturasPendentes} candidaturas aguardando resposta|">2 candidaturas aguardando resposta</span>
+                </div>
+                <div class="u-d-flex u-gap-8">
+                    <a class="btn-primary btn-sm" th:href="@{/projeto/{id}/candidaturas(id=${projeto.id})}" href="#">
+                        <i class="fa-solid fa-inbox" aria-hidden="true"></i> Gerenciar candidaturas
+                    </a>
+                    <a class="btn-outline btn-sm" th:href="@{/projeto/{id}/editar(id=${projeto.id})}" href="#">
+                        <i class="fa-solid fa-pen" aria-hidden="true"></i> Editar projeto
+                    </a>
+                </div>
+            </section>
+
+            <!-- Topo do projeto: dados do objeto "projeto" (ProjetoController) -->
+            <section class="project-hero">
+                <div class="project-hero-top">
+                    <div class="project-badges">
+                        <span class="badge-category"><i th:class="${projeto.categoriaIcone}" class="fa-solid fa-seedling" aria-hidden="true"></i> <span th:text="${projeto.categoria}">Extensão Universitária</span></span>
+                        <span class="status-badge" th:classappend="${projeto.classeVagas}">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span th:text="${projeto.aceitaCandidaturas} ? 'Vagas Abertas' : ${projeto.textoVagas}">Vagas Abertas</span>
+                        </span>
+                        <span class="badge-category" th:if="${projeto.edital != null}"><i class="fa-solid fa-tag" aria-hidden="true"></i> <span th:text="${projeto.edital}">Edital 04/2026</span></span>
+                    </div>
+
+                    <div class="u-d-flex u-gap-8">
+                        <button type="button" class="btn-outline btn-sm" data-salvar-projeto th:attr="data-projeto-id=${projeto.id}" aria-pressed="false">
+                            <i class="fa-regular fa-bookmark" aria-hidden="true"></i> <span>Salvar</span>
+                        </button>
+                        <button type="button" class="btn-outline btn-sm" data-copiar-link>
+                            <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Compartilhar
+                        </button>
+                    </div>
+                </div>
+
+                <h2 class="project-title-main" th:text="${projeto.titulo}">Estufa Semi-Hidropônica Integrada com IoT e Automação Solar</h2>
+                <p class="project-summary-text" th:text="${projeto.descricao}">
+                    Descrição do projeto.
+                </p>
+
+                <div class="project-meta-strip">
+                    <div class="meta-strip-item">
+                        <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+                        <div>
+                            <small class="u-d-bloco">Coordenador / Líder</small>
+                            <strong th:text="${projeto.liderNomeCompleto}">Prof. Dr. Ricardo Albuquerque</strong>
+                        </div>
+                    </div>
+                    <div class="meta-strip-item">
+                        <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                        <div>
+                            <small class="u-d-bloco">Câmpus UEG</small>
+                            <strong th:text="${projeto.campus}">CET - Anápolis (Ciências Exatas)</strong>
+                        </div>
+                    </div>
+                    <div class="meta-strip-item">
+                        <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                        <div>
+                            <small class="u-d-bloco">Oportunidades</small>
+                            <strong th:text="${projeto.totalVagas == 1} ? '1 Vaga Disponível' : |${projeto.totalVagas} Vagas Disponíveis|">3 Vagas Disponíveis</strong>
+                        </div>
+                    </div>
+                    <div class="meta-strip-item">
+                        <i class="fa-regular fa-calendar-days" aria-hidden="true"></i>
+                        <div>
+                            <small class="u-d-bloco">Vigência</small>
+                            <strong th:text="${projeto.vigencia}">Out/2026 - Out/2027 (12 meses)</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Layout em Duas Colunas -->
+            <div class="project-columns">
+                
+                <!-- Coluna Esquerda: Descrição Detalhada e Lista de Vagas Abertas -->
+                <div class="u-d-flex u-direcao-coluna u-gap-25">
+                    
+                    <!-- Card: Sobre o Projeto -->
+                    <div class="card">
+                        <h3 class="u-mb-16 u-cor-petroleo">
+                            <i class="fa-solid fa-file-lines u-cor-tijolo u-mr-8" aria-hidden="true"></i>
+                            Sobre o Projeto & Metodologia
+                        </h3>
+                        <p class="u-fs-14 u-cor-secundario u-lh-1_7 u-mb-14" th:each="paragrafo : ${projeto.paragrafos}" th:text="${paragrafo}">
+                            Texto sobre o projeto.
+                        </p>
+
+                        <h4 class="u-fs-14 u-cor-principal u-mb-10">Competências Aplicadas no Projeto:</h4>
+                        <div class="skills-container">
+                            <span class="skill-tag" th:each="hab : ${projeto.competencias}"><i th:class="${hab.icone}" class="fa-brands fa-java" aria-hidden="true"></i> <span th:text="${hab.nome}">Java / Spring Boot</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Card: Lista de Vagas Abertas -->
+                    <div class="card" id="vagas">
+                        <div class="u-d-flex u-justificar-entre u-alinhar-centro u-mb-20">
+                            <div>
+                                <h3 class="u-cor-petroleo u-mb-4">
+                                    <i class="fa-solid fa-bullhorn u-cor-tijolo u-mr-8" aria-hidden="true"></i>
+                                    Vagas Abertas na Equipe
+                                </h3>
+                                <p class="subtitle u-mb-0">Candidate-se de acordo com suas habilidades cadastradas no <span class="app-brand">TICO</span></p>
+                            </div>
+                            <span class="status-badge" th:classappend="${projeto.classeVagas}" th:text="${projeto.textoVagas}">3 Vagas Ativas</span>
+                        </div>
+
+                        <p class="aviso-vagas" th:unless="${projeto.aceitaCandidaturas}">
+                            <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
+                            <span th:text="${projeto.emAnalise} ? 'O líder está analisando as candidaturas recebidas. Novas inscrições serão abertas em breve.' : 'Este projeto não está recebendo candidaturas no momento.'">O líder está analisando as candidaturas recebidas.</span>
+                        </p>
+                        <p class="u-fs-13 u-cor-secundario" th:if="${#lists.isEmpty(projeto.vagas)}">Nenhuma vaga cadastrada ainda.</p>
+
+                        <div class="vacancies-list">
+                            <div class="vacancy-card" th:each="vaga : ${projeto.vagas}">
+                                <div class="vacancy-header">
+                                    <div class="vacancy-title-area">
+                                        <h4 th:text="${vaga.titulo}">Desenvolvedor Backend (Java & Spring Boot)</h4>
+                                        <span class="vacancy-workload">
+                                            <i class="fa-solid fa-clock" aria-hidden="true"></i> <span th:text="${vaga.cargaHoraria}">12h semanais • Bolsa</span>
+                                        </span>
+                                    </div>
+                                    <span class="status-badge" th:classappend="${vaga.quantidade > 0} ? 'bg-green' : 'bg-gray'" th:text="${vaga.textoQuantidade}">1 Vaga</span>
+                                </div>
+                                <p class="vacancy-desc" th:text="${vaga.descricao}">Descrição da vaga.</p>
+                                <div class="vacancy-footer">
+                                    <div class="skills-container u-mt-0">
+                                        <span class="skill-tag" th:each="hab : ${vaga.habilidades}"><i th:class="${hab.icone}" class="fa-brands fa-java" aria-hidden="true"></i> <span th:text="${hab.nome}">Java</span></span>
+                                    </div>
+                                    <!-- O botão muda conforme quem está vendo (ProjetoController.detalhes) -->
+                                    <span class="status-badge bg-green" th:if="${#sets.contains(vagasCandidatadas, vaga.id)}">
+                                        <i class="fa-solid fa-check" aria-hidden="true"></i> Candidatura enviada
+                                    </span>
+                                    <th:block th:unless="${#sets.contains(vagasCandidatadas, vaga.id)}">
+                                        <button type="button" class="btn-primary btn-sm" data-candidatura
+                                                th:if="${podeCandidatar}"
+                                                th:disabled="${!projeto.aceitaCandidaturas or vaga.quantidade == 0}"
+                                                th:attr="data-vaga-id=${vaga.id},data-vaga=${vaga.titulo},data-projeto=|${projeto.titulo} • ${projeto.campus}|,data-habilidades=${vaga.habilidadesTexto}">
+                                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Candidatar-se a esta Vaga
+                                        </button>
+                                        <a class="btn-outline btn-sm" th:if="${!podeCandidatar and !ehCoordenador}" th:href="@{/configuracoes}" href="#"
+                                           title="Sua conta está no modo montar equipe">
+                                            <i class="fa-solid fa-repeat" aria-hidden="true"></i> Mude para "participar" para se candidatar
+                                        </a>
+                                    </th:block>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Membros Atuais da Equipe e Documentos -->
+                <div class="u-d-flex u-direcao-coluna u-gap-25">
+                    
+                    <!-- Card: Membros da Equipe -->
+                    <div class="card">
+                        <h3 class="u-cor-petroleo u-mb-4">
+                            <i class="fa-solid fa-users u-cor-tijolo u-mr-8"></i>
+                            Equipe Atual
+                        </h3>
+                        <p class="subtitle">Integrantes já alocados neste projeto</p>
+
+                        <div class="team-list">
+                            <div class="team-member" th:each="membro : ${projeto.equipe}">
+                                <img th:src="${membro.avatarUrl}" src="https://ui-avatars.com/api/?name=Ricardo+Albuquerque&background=182229&color=fff&size=80" alt="">
+                                <div class="team-member-info">
+                                    <div class="u-d-flex u-alinhar-centro u-justificar-entre">
+                                        <strong th:text="${membro.nome}">Prof. Dr. Ricardo Albuquerque</strong>
+                                        <span class="team-role-badge" th:classappend="${membro.classePapel}" th:text="${membro.papel}">Orientador</span>
+                                    </div>
+                                    <small th:text="${membro.descricao}">Docente • Câmpus Central Anápolis</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Documentos e Links -->
+                    <div class="card">
+                        <h3 class="u-cor-petroleo u-mb-14">
+                            <i class="fa-solid fa-folder-open u-cor-tijolo u-mr-8"></i>
+                            Arquivos do Projeto
+                        </h3>
+                        
+                        <ul class="u-lista-nenhum u-fs-13 u-d-flex u-direcao-coluna u-gap-12 u-mb-20">
+                            <li class="u-d-flex u-alinhar-centro u-justificar-entre u-p-10 u-fundo-claro u-raio-8" th:each="arquivo : ${projeto.arquivos}">
+                                <div class="u-d-flex u-alinhar-centro u-gap-8">
+                                    <i class="fa-solid fa-file-pdf u-cor-fechado u-fs-16" aria-hidden="true"></i>
+                                    <span th:text="${arquivo}">Arquivo.pdf</span>
+                                </div>
+                                <a class="u-cor-tijolo" href="#" th:aria-label="|Baixar ${arquivo}|"><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+                            </li>
+                        </ul>
+                        <p class="u-fs-13 u-cor-secundario u-mb-20" th:if="${#lists.isEmpty(projeto.arquivos)}">Nenhum arquivo publicado ainda.</p>
+
+                        <button type="button" class="btn-outline btn-block" data-copiar-link>
+                            <i class="fa-regular fa-copy"></i> Copiar Link de Divulgação
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Janela de candidatura: templates/fragmentos/layout.html (só para quem pode se candidatar) -->
+    <th:block th:if="${podeCandidatar}">
+        <div th:replace="~{fragmentos/layout :: modalCandidatura}"></div>
+    </th:block>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+</html>

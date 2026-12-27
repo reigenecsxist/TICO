@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeca('Feed Acadêmico')}">
+    <meta charset="UTF-8">
+    <title>Feed Acadêmico - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- Menu lateral: templates/fragmentos/layout.html -->
+        <aside class="sidebar" th:replace="~{fragmentos/layout :: barraLateral('feed')}"></aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content" id="conteudo" tabindex="-1">
+            <div hidden th:if="${param.bemvindo}" data-aviso-inicial="Conta criada! Bem-vindo(a) ao TICO."></div>
+            
+            <!-- Cabeçalho: templates/fragmentos/layout.html -->
+            <header class="topbar" th:replace="~{fragmentos/layout :: barraSuperior(titulo='Feed Acadêmico &amp; Conexões', subtitulo='Acompanhe novidades, projetos em busca de equipes e editais da UEG em tempo real.', busca='Buscar no feed, projetos ou talentos...')}">
+                <h1>Feed Acadêmico &amp; Conexões</h1>
+            </header>
+
+            <!-- Layout do Feed: Estilo LinkedIn Social Acadêmico (3 Colunas) -->
+            <div class="feed-layout">
+                
+                <!-- COLUNA ESQUERDA: Resumo do Perfil & Atalhos -->
+                <aside class="feed-col-left">
+                    
+                    <div class="profile-summary-card">
+                        <div class="profile-cover"></div>
+                        <div class="profile-avatar-wrapper">
+                            <img src="https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=100" 
+                                 th:src="${usuarioLogado.avatarUrl} ?: 'https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=100'" 
+                                 alt="Avatar do Usuário" 
+                                 class="profile-summary-avatar">
+                        </div>
+                        <div class="profile-summary-body">
+                            <h3 th:text="${usuarioLogado.nome} ?: 'Gabriel de Moura'">Gabriel de Moura</h3>
+                            <p class="user-headline" th:text="${usuarioLogado.titulo} ?: 'Desenvolvedor Fullstack | Sistemas para Internet'">Desenvolvedor Fullstack | Sistemas para Internet</p>
+                            <span class="campus-pill">
+                                <i class="fa-solid fa-graduation-cap"></i> 
+                                <span th:text="${usuarioLogado.campus} ?: 'Câmpus Pires do Rio'">Câmpus Pires do Rio</span>
+                            </span>
+
+                            <div class="profile-metrics">
+                                <div class="metric-item">
+                                    <span>Visualizações do Perfil</span>
+                                    <strong th:text="${metricas.viewsPerfil} ?: '48'">48</strong>
+                                </div>
+                                <div class="metric-item">
+                                    <span>Matches com Projetos</span>
+                                    <strong th:text="${metricas.totalMatches} ?: '7'">7</strong>
+                                </div>
+                                <div class="metric-item">
+                                    <span>Projetos Ativos</span>
+                                    <strong th:text="${metricas.projetosAtivos} ?: '2'">2</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-summary-footer">
+                            <a href="perfil.html" th:href="@{/perfil}">
+                                <i class="fa-regular fa-id-badge"></i> Ver meu perfil completo
+                            </a>
+                            <a href="explorar.html" th:href="@{/explorar}">
+                                <i class="fa-regular fa-bookmark"></i> Projetos salvos
+                            </a>
+                            <a href="talentos.html" th:href="@{/talentos}">
+                                <i class="fa-solid fa-network-wired"></i> Meus pares recomendados
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card de Habilidades Rápidas -->
+                    <div class="card u-p-20">
+                        <h4 class="u-fs-14 u-cor-petroleo u-mb-12 u-d-flex u-alinhar-centro u-gap-8">
+                            <i class="fa-solid fa-tags u-cor-tijolo"></i> Minhas Tags em Alta
+                        </h4>
+                        <div class="skills-container u-mt-0">
+                            <span class="skill-tag" th:each="hab : ${usuarioLogado.habilidades}"><i th:class="${hab.icone}" class="fa-brands fa-java" aria-hidden="true"></i> <span th:text="${hab.nome}">Java / Spring</span></span>
+                            <span class="skill-tag" th:remove="all"><i class="fa-solid fa-microchip"></i> IoT / Sensores</span>
+                        </div>
+                        <a class="u-d-bloco u-fs-11_5 u-cor-tijolo u-sublinhado-nenhum u-mt-14 u-peso-600" href="configuracoes.html" th:href="@{/configuracoes}">
+                            + Gerenciar minhas habilidades
+                        </a>
+                    </div>
+
+                </aside>
+
+                <!-- COLUNA CENTRAL: Criação de Post & Linha do Tempo de Publicações -->
+                <section class="feed-col-center">
+                    
+                    <!-- Caixa de Publicar / Criar Demanda -->
+                    <div class="create-post-card">
+                        <div class="create-post-top">
+                            <img src="https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=80" 
+                                 th:src="${usuarioLogado.avatarUrl} ?: 'https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=80'" 
+                                 alt="Avatar">
+                            <button class="create-post-trigger" type="button" id="abrir-publicacao">
+                                No que você está trabalhando ou precisando de equipe na UEG?
+                            </button>
+                        </div>
+                        <div class="create-post-actions">
+                            <button type="button" class="post-action-btn action-midia">
+                                <i class="fa-regular fa-image"></i>
+                                <span>Mídia / Foto</span>
+                            </button>
+                            <a href="editais-eventos.html" th:href="@{/editais}" class="post-action-btn action-evento">
+                                <i class="fa-regular fa-calendar-check"></i>
+                                <span>Evento / Edital</span>
+                            </a>
+                            <button type="button" class="post-action-btn action-artigo">
+                                <i class="fa-solid fa-newspaper"></i>
+                                <span>Artigo / Relato</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Filtros Rápidos do Feed -->
+                    <div class="feed-filter-bar">
+                        <span class="filter-title">Classificar por:</span>
+                        <div class="feed-filter-options">
+                            <a href="feed.html?sort=relevancia" th:href="@{/feed(sort=relevancia)}" class="feed-filter-pill"
+                               th:classappend="${ordem == 'relevancia'} ? 'active'" th:aria-current="${ordem == 'relevancia'} ? 'true'">
+                                <i class="fa-solid fa-bolt" aria-hidden="true"></i> Mais Relevantes
+                            </a>
+                            <a href="feed.html?sort=recentes" th:href="@{/feed(sort=recentes)}" class="feed-filter-pill"
+                               th:classappend="${ordem == 'recentes'} ? 'active'" th:aria-current="${ordem == 'recentes'} ? 'true'">
+                                Recentes
+                            </a>
+                            <a href="feed.html?sort=vagas" th:href="@{/feed(sort=vagas)}" class="feed-filter-pill"
+                               th:classappend="${ordem == 'vagas'} ? 'active'" th:aria-current="${ordem == 'vagas'} ? 'true'">
+                                <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Vagas Abertas
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="estado-vazio" hidden th:hidden="${not #lists.isEmpty(publicacoes)}">
+                        <i class="fa-regular fa-newspaper"></i>
+                        <p>Ainda não há publicações no seu feed.</p>
+                        <a href="talentos.html" th:href="@{/talentos}" class="btn-primary btn-sm">Encontrar pessoas para seguir</a>
+                    </div>
+
+                    <!-- Publicações (lista "publicacoes" do FeedController). Cada bloco opcional só aparece se existir. -->
+                    <article class="post-card" th:each="post : ${publicacoes}" th:attr="data-post-id=${post.id}">
+                        <header class="post-header">
+                            <div class="post-author">
+                                <img th:src="${post.autorAvatar}" th:alt="${post.autorNome}" class="post-author-avatar"
+                                     src="https://ui-avatars.com/api/?name=Carlos+Eduardo&background=182229&color=fff&size=80" alt="">
+                                <div class="post-author-meta">
+                                    <h4>
+                                        <span th:text="${post.autorNome}">Prof. Dr. Carlos Eduardo</span>
+                                        <span class="author-badge" th:if="${post.autorSelo != null}"
+                                              th:classappend="${post.autorSeloClasse}" th:text="${post.autorSelo}">Orientador</span>
+                                        <i class="fa-solid fa-circle-check u-cor-tijolo u-fs-13" th:if="${post.autorVerificado}"
+                                           title="Canal oficial verificado" aria-label="Canal oficial verificado"></i>
+                                    </h4>
+                                    <span class="author-sub" th:text="${post.autorDescricao}">Coord. Lab. Agrocomputação • Câmpus Pires do Rio</span>
+                                    <span class="post-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> <span th:text="${post.tempo}">Há 2 horas • UEG Pública</span></span>
+                                </div>
+                            </div>
+                            <button type="button" class="post-options-btn" title="Mais opções" aria-label="Mais opções da publicação"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button>
+                        </header>
+
+                        <div class="post-tag-badge" th:if="${post.etiquetaTexto != null}" th:classappend="${post.etiquetaClasse}">
+                            <i th:class="${post.etiquetaIcone}" class="fa-solid fa-bullhorn" aria-hidden="true"></i> <span th:text="${post.etiquetaTexto}">Oportunidade com Bolsa</span>
+                        </div>
+
+                        <div class="post-body">
+                            <!-- th:utext aceita <strong> e links. Só é seguro porque o texto vem dos dados
+                                 de exemplo; texto digitado por usuários deve usar th:text. -->
+                            <p th:each="paragrafo : ${post.paragrafos}" th:utext="${paragrafo}">Texto da publicação.</p>
+                        </div>
+
+                        <!-- Card de vaga dentro da publicação -->
+                        <div class="post-opportunity-card" th:if="${post.oportunidade != null}" th:with="op=${post.oportunidade}">
+                            <div class="opp-header">
+                                <div>
+                                    <h5 class="opp-title" th:text="${op.titulo}">Sistema de Telemetria e Irrigação Inteligente</h5>
+                                    <small class="u-cor-secundario" th:text="${op.descricao}">Laboratório de Inovação Agrocomputacional • UEG</small>
+                                </div>
+                                <span class="opp-stipend"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i> <span th:text="${op.bolsa}">Bolsa R$ 700 / mês</span></span>
+                            </div>
+                            <div class="opp-skills">
+                                <span class="skill-tag" th:each="hab : ${op.habilidades}"><i th:class="${hab.icone}" class="fa-brands fa-java" aria-hidden="true"></i> <span th:text="${hab.nome}">Java</span></span>
+                            </div>
+                            <div class="opp-footer">
+                                <span><i class="fa-solid fa-users" aria-hidden="true"></i> <span th:text="${op.rodape}">2 vagas abertas • Início Imediato</span></span>
+                                <a href="projeto-detalhes.html" th:href="@{|/projeto/${op.projetoId}#vagas|}" class="btn-primary btn-sm">
+                                    <i class="fa-solid fa-hand-holding-hand" aria-hidden="true"></i> Tenho Interesse / Match
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="post-media-box" th:if="${post.imagemUrl != null}">
+                            <img th:src="${post.imagemUrl}" th:alt="${post.imagemDescricao}" src="" alt="">
+                        </div>
+
+                        <div class="opp-footer u-borda-padrao u-raio-12 u-p-12 u-fundo-claro" th:if="${post.anexoNome != null}">
+                            <div class="u-d-flex u-alinhar-centro u-gap-10">
+                                <i class="fa-regular fa-file-pdf u-fs-24 u-cor-tijolo" aria-hidden="true"></i>
+                                <div>
+                                    <strong class="u-fs-13 u-cor-petroleo u-d-bloco" th:text="${post.anexoNome}">Edital.pdf</strong>
+                                    <small class="u-cor-secundario" th:text="${post.anexoDescricao}">Documento Oficial UEG</small>
+                                </div>
+                            </div>
+                            <a href="editais-eventos.html" th:href="@{/editais}" class="btn-outline btn-sm">
+                                <i class="fa-solid fa-eye" aria-hidden="true"></i> Ver Detalhes do Edital
+                            </a>
+                        </div>
+
+                        <div class="post-stats-row">
+                            <div class="reactions-cluster">
+                                <div class="reaction-icons-stack" th:unless="${#lists.isEmpty(post.reacoes)}" aria-hidden="true">
+                                    <span th:each="r : ${post.reacoes}" class="reaction-icon-circle" th:classappend="'icon-' + ${r}">
+                                        <i class="fa-solid" th:classappend="${r == 'like'} ? 'fa-thumbs-up' : (${r == 'idea'} ? 'fa-lightbulb' : 'fa-hands-clapping')"></i>
+                                    </span>
+                                </div>
+                                <span class="u-ml-8 contador-apoios" th:attr="data-texto=${post.textoApoios}" th:text="|${post.apoios} ${post.textoApoios}|">24 pessoas apoiaram</span>
+                            </div>
+                            <div>
+                                <span th:text="|${post.comentarios} comentários|">6 comentários</span><th:block th:if="${post.compartilhamentos > 0}"> • <span th:text="|${post.compartilhamentos} compartilhamentos|">3 compartilhamentos</span></th:block>
+                            </div>
+                        </div>
+
+                        <div class="post-actions-toolbar">
+                            <button type="button" class="btn-post-action" th:classappend="${post.apoiadoPeloUsuario} ? 'active'"
+                                    th:aria-pressed="${post.apoiadoPeloUsuario}">
+                                <i th:class="${post.acaoApoioIcone}" class="fa-regular fa-thumbs-up" aria-hidden="true"></i> <span th:text="${post.acaoApoio}">Apoiar</span>
+                            </button>
+                            <button type="button" class="btn-post-action">
+                                <i class="fa-regular fa-comment-dots" aria-hidden="true"></i> Comentar
+                            </button>
+                            <button type="button" class="btn-post-action">
+                                <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Compartilhar
+                            </button>
+                            <a th:if="${post.projetoId != null}" href="projeto-detalhes.html" th:href="@{|/projeto/${post.projetoId}|}" class="btn-post-action u-sublinhado-nenhum">
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Ver Projeto
+                            </a>
+                            <button th:unless="${post.projetoId != null}" type="button" class="btn-post-action">
+                                <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Enviar a Colega
+                            </button>
+                        </div>
+
+                        <div class="post-comments-box">
+                            <div class="comment-input-row">
+                                <img th:src="${usuarioLogado.avatarUrl}" src="https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=80" alt="">
+                                <input type="text" th:placeholder="${post.textoCampoComentario}" th:aria-label="|Comentar a publicação de ${post.autorNome}|" placeholder="Escreva um comentário...">
+                            </div>
+                            <div class="comment-item" th:each="c : ${post.listaComentarios}">
+                                <img th:src="${c.avatarUrl}" src="" alt="">
+                                <div class="comment-bubble">
+                                    <strong th:text="${c.autor}">Mariana Alencar • Eng. Agrícola</strong>
+                                    <p th:text="${c.texto}">Comentário.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- COLUNA DIREITA: Widgets Laterais (Editais, Recomendações e Tendências) -->
+                <aside class="feed-col-right">
+                    
+                    <!-- Widget 1: Editais & Prazos Próximos -->
+                    <div class="feed-widget">
+                        <div class="widget-header">
+                            <h4><i class="fa-regular fa-calendar-days"></i> Editais em Destaque</h4>
+                            <a href="editais-eventos.html" th:href="@{/editais}" class="widget-link-all">Ver todos</a>
+                        </div>
+
+                        <div class="widget-list">
+                            <a th:each="edital : ${editaisDestaque}" th:href="@{|/editais#${edital.ancora}|}" href="editais-eventos.html" class="widget-item-edital">
+                                <strong th:text="${edital.nomeCurto}">Edital PIBIC / PIBITI 2026-2027</strong>
+                                <div class="widget-edital-meta">
+                                    <span th:text="${edital.resumoCurto}">Bolsas CNPq / UEG</span>
+                                    <span class="widget-deadline-badge" th:classappend="${!edital.urgente} ? 'u-cor-aberto'">
+                                        <i class="fa-solid" th:classappend="${edital.urgente} ? 'fa-stopwatch' : 'fa-check'" aria-hidden="true"></i>
+                                        <span th:text="${edital.prazoCurto}">Faltam 5 dias</span>
+                                    </span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Widget 2: Talentos Recomendados (Baseado nas Habilidades do Usuário) -->
+                    <div class="feed-widget">
+                        <div class="widget-header">
+                            <h4><i class="fa-solid fa-user-plus"></i> Conexões Recomendadas</h4>
+                            <a href="talentos.html" th:href="@{/talentos}" class="widget-link-all">Explorar</a>
+                        </div>
+
+                        <div class="widget-list">
+                            <div class="widget-item-talent" th:each="talento : ${recomendados}">
+                                <img th:src="${talento.avatarUrl}" src="https://ui-avatars.com/api/?name=Lucas+Ferreira&background=388E3C&color=fff&size=60" alt="">
+                                <div class="widget-talent-info">
+                                    <strong th:text="${talento.nome}">Lucas Ferreira</strong>
+                                    <small th:text="|${talento.curso} • ${talento.campus}|">Engenharia Agrícola • UEG Central</small>
+                                    <span class="widget-talent-match" th:text="|${talento.afinidade}% afinidade técnica|">96% afinidade técnica</span>
+                                </div>
+                                <a href="talentos.html" th:href="@{|/talentos/${talento.id}|}" class="btn-outline btn-sm u-p-4-8 u-fs-11"
+                                   th:aria-label="|Ver perfil de ${talento.nome}|">
+                                    Ver perfil
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Widget 3: Projetos em Alta -->
+                    <div class="feed-widget">
+                        <div class="widget-header">
+                            <h4><i class="fa-solid fa-fire"></i> Projetos em Alta na UEG</h4>
+                            <a href="explorar.html" th:href="@{/explorar}" class="widget-link-all">Ver ranking</a>
+                        </div>
+                        <ol class="u-pl-20 u-fs-12_5 u-cor-secundario u-lh-1_8">
+                            <li th:each="p : ${projetosEmAlta}"><a class="u-cor-petroleo u-peso-600 u-sublinhado-nenhum" href="projeto-detalhes.html" th:href="@{|/projeto/${p.id}|}" th:text="${p.titulo}">Estufa Semi-Hidropônica Integrada</a></li>
+                        </ol>
+                    </div>
+
+                    <!-- Rodapé Institucional -->
+                    <div class="feed-widget-footer">
+                        <div>
+                            <a href="#">Sobre o TICO</a> • 
+                            <a href="#">Ecossistema GAIO</a> • 
+                            <a href="#">Diretrizes UEG</a>
+                        </div>
+                        <div class="u-mt-4">
+                            <a href="configuracoes.html" th:href="@{/configuracoes}">Privacidade</a> • 
+                            <a href="#">Central de Ajuda</a>
+                        </div>
+                        <div class="u-mt-8 u-cor-cinza">
+                            <span class="app-brand">TICO</span> © 2026 - Universidade Estadual de Goiás
+                        </div>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+</html>

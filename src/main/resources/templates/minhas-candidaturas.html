@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeca('Minhas Candidaturas')}">
+    <meta charset="UTF-8">
+    <title>Minhas Candidaturas - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar" th:replace="~{fragmentos/layout :: barraLateral('candidaturas')}"></aside>
+
+        <main class="main-content" id="conteudo" tabindex="-1">
+
+            <header class="topbar" th:replace="~{fragmentos/layout :: barraSuperior(titulo='Minhas Candidaturas', subtitulo='As vagas em que você se candidatou e a resposta de cada coordenador.')}">
+                <h1>Minhas Candidaturas</h1>
+            </header>
+
+            <section class="card">
+                <ul class="lista-candidaturas" th:unless="${#lists.isEmpty(candidaturas)}">
+                    <li class="item-candidatura" th:each="c : ${candidaturas}">
+                        <div class="item-candidatura-topo">
+                            <div>
+                                <h4>
+                                    <a th:href="@{/projeto/{id}(id=${c.projeto.id})}" href="#" th:text="${c.vaga.titulo}">Desenvolvedor Backend</a>
+                                </h4>
+                                <p class="u-fs-13 u-cor-secundario u-mb-0">
+                                    <span th:text="${c.projeto.titulo}">Projeto</span> •
+                                    <span th:text="${c.projeto.liderNomeCompleto}">Coordenador</span>
+                                </p>
+                            </div>
+                            <span class="status-badge" th:classappend="${c.situacao.classeCss}">
+                                <i th:class="${c.situacao.icone}" class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
+                                <span th:text="${c.situacao.texto}">Aguardando resposta</span>
+                            </span>
+                        </div>
+                        <blockquote class="mensagem-candidatura" th:text="${c.mensagem}">Mensagem enviada.</blockquote>
+                        <small class="u-cor-secundario">
+                            Enviada em <span th:text="${c.enviadaEmFormatada}">26/12/2026 às 21:00</span>
+                            • <span th:text="|${c.afinidade}% de afinidade com a vaga|">100% de afinidade</span>
+                        </small>
+                    </li>
+                </ul>
+
+                <div class="estado-vazio" th:if="${#lists.isEmpty(candidaturas)}">
+                    <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                    <p>Você ainda não se candidatou a nenhuma vaga.</p>
+                    <a class="btn-primary btn-sm" th:href="@{/explorar}" href="#">Explorar projetos</a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeca('Editais &amp; Eventos')}">
+    <meta charset="UTF-8">
+    <title>Editais &amp; Eventos - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- Menu lateral: templates/fragmentos/layout.html -->
+        <aside class="sidebar" th:replace="~{fragmentos/layout :: barraLateral('editais')}"></aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content" id="conteudo" tabindex="-1">
+            
+            <!-- Cabeçalho: templates/fragmentos/layout.html -->
+            <header class="topbar" th:replace="~{fragmentos/layout :: barraSuperior(titulo='Editais &amp; Eventos Acadêmicos', subtitulo='Acompanhe chamadas públicas de bolsas PIBIC/PIBITI, fomento de extensão e hackathons da UEG.')}">
+                <h1>Editais &amp; Eventos Acadêmicos</h1>
+            </header>
+
+            <!-- Aviso de prazo crítico: só aparece quando existe edital terminando em até 7 dias -->
+            <div class="events-alert-banner" th:if="${editalUrgente != null}">
+                <div class="events-alert-content">
+                    <div class="events-alert-icon" aria-hidden="true">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </div>
+                    <div class="events-alert-text">
+                        <h4 th:text="|Reta final: ${editalUrgente.titulo} (${#strings.toLowerCase(editalUrgente.situacao)})|">Reta Final: Edital PIBIC & PIBITI 2026/2027 encerra em 5 dias!</h4>
+                        <p>Complete a alocação da sua equipe de pesquisa no <span class="app-brand">TICO</span> e exporte a documentação para o sistema de submissão da Pró-Reitoria.</p>
+                    </div>
+                </div>
+                <a href="#edital-pibic" th:href="|#${editalUrgente.ancora}|" class="btn-primary btn-sm u-quebra-nao">
+                    <i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Ver edital
+                </a>
+            </div>
+
+            <!-- Filtros por Categoria de Oportunidade (Pills) -->
+            <div class="events-filter-pills">
+                <a href="editais-eventos.html?tipo=todos" th:href="@{/editais(tipo=todos)}" data-tipo="todos" class="event-filter-btn">
+                    <i class="fa-solid fa-layer-group"></i> Todos
+                    <span class="badge-pill-count" th:text="${contadores.todos}">5</span>
+                </a>
+                <a href="editais-eventos.html?tipo=bolsas" th:href="@{/editais(tipo=bolsas)}" data-tipo="bolsas" class="event-filter-btn">
+                    <i class="fa-solid fa-award"></i> Bolsas de Pesquisa (PIBIC)
+                    <span class="badge-pill-count" th:text="${contadores.bolsas}">2</span>
+                </a>
+                <a href="editais-eventos.html?tipo=extensao" th:href="@{/editais(tipo=extensao)}" data-tipo="extensao" class="event-filter-btn">
+                    <i class="fa-solid fa-hand-holding-heart"></i> Extensão (PROEC)
+                    <span class="badge-pill-count" th:text="${contadores.extensao}">1</span>
+                </a>
+                <a href="editais-eventos.html?tipo=hackathon" th:href="@{/editais(tipo=hackathon)}" data-tipo="hackathon" class="event-filter-btn">
+                    <i class="fa-solid fa-laptop-code"></i> Hackathons & Desafios
+                    <span class="badge-pill-count" th:text="${contadores.hackathons}">1</span>
+                </a>
+                <a href="editais-eventos.html?tipo=eventos" th:href="@{/editais(tipo=eventos)}" data-tipo="eventos" class="event-filter-btn">
+                    <i class="fa-regular fa-calendar-check"></i> Congressos & Mostras
+                    <span class="badge-pill-count" th:text="${contadores.eventos}">1</span>
+                </a>
+            </div>
+
+            <p class="contador-resultados" id="contador-editais" aria-live="polite" th:text="|Exibindo ${#lists.size(editais)} oportunidades|">Exibindo 4 oportunidades</p>
+
+            <!-- Grade de Editais e Eventos -->
+            <div class="events-grid">
+
+                <!-- Um card para cada edital ou evento (EditalController). O data-tipo alimenta o filtro. -->
+                <div class="edital-card" th:each="edital : ${editais}" th:id="${edital.ancora}" th:attr="data-tipo=${edital.tipo}"
+                     th:classappend="${edital.encerrado} ? 'edital-encerrado'">
+                    <div class="edital-header">
+                        <span class="agency-tag">
+                            <i th:class="${edital.orgaoIcone}" class="fa-solid fa-building-columns" aria-hidden="true"></i> <span th:text="${edital.orgao}">CNPq / UEG</span>
+                        </span>
+                        <span class="edital-status-pill" th:classappend="${edital.urgente} ? 'status-urgent-pill' : (${edital.encerrado} ? 'status-closed-pill' : 'status-open-pill')">
+                            <i th:class="${edital.situacaoIconeAtual}" class="fa-solid fa-fire" aria-hidden="true"></i> <span th:text="${edital.situacao}">Faltam 5 dias</span>
+                        </span>
+                    </div>
+
+                    <h3 class="edital-title" th:text="${edital.titulo}">Programa de Iniciação Científica & Tecnológica (PIBIC / PIBITI 2026)</h3>
+                    <p class="edital-desc" th:text="${edital.descricao}">Descrição do edital.</p>
+
+                    <div class="edital-meta-box">
+                        <div class="edital-meta-row" th:each="item : ${edital.detalhes}">
+                            <span th:text="${item.rotulo}">Valor da Bolsa:</span>
+                            <strong th:classappend="${item.destaque} ? 'grant-highlight'" th:text="${item.valor}">R$ 700,00 / mês</strong>
+                        </div>
+                    </div>
+
+                    <div class="edital-tags">
+                        <span class="skill-tag" th:each="tag : ${edital.etiquetas}"><i th:class="${tag.icone}" class="fa-solid fa-microchip" aria-hidden="true"></i> <span th:text="${tag.nome}">Tecnologia</span></span>
+                    </div>
+
+                    <div class="edital-footer">
+                        <a href="#" class="btn-outline btn-sm u-flex-1 u-texto-centro">
+                            <i class="fa-regular fa-file-pdf" aria-hidden="true"></i> <span th:text="${edital.documentoTexto}">Edital PDF</span>
+                        </a>
+                        <button type="button" class="btn-primary btn-sm u-flex-1" th:attr="data-aviso=${edital.acaoAviso}"
+                                th:disabled="${edital.encerrado}">
+                            <i th:class="${edital.acaoIcone}" class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span th:text="${edital.acaoTexto}">Submeter Equipe</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+</html>

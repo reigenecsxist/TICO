@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeca(${editando} ? 'Editar Projeto' : 'Publicar Projeto')}">
+    <meta charset="UTF-8">
+    <title>Publicar Projeto - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar" th:replace="~{fragmentos/layout :: barraLateral('meus-projetos')}"></aside>
+
+        <main class="main-content" id="conteudo" tabindex="-1">
+
+            <header class="topbar" th:replace="~{fragmentos/layout :: barraSuperior(titulo=${editando} ? 'Editar Projeto' : 'Publicar Projeto', voltar='/meus-projetos')}">
+                <h1>Publicar Projeto</h1>
+            </header>
+
+            <div class="create-project-wrapper">
+                <div class="form-card">
+
+                    <div class="u-mb-24">
+                        <span class="badge-featured u-mb-10" th:text="${editando} ? 'Edição do projeto' : 'Nova iniciativa'">Nova iniciativa</span>
+                        <h2 class="u-fs-24 u-cor-petroleo u-mb-6" th:text="${editando} ? 'Atualize as informações do projeto' : 'Publique sua iniciativa'">Publique sua iniciativa</h2>
+                        <p class="subtitle u-mb-0">Defina o escopo e as vagas. Os estudantes veem as competências pedidas e o <span class="app-brand">TICO</span> calcula a afinidade de cada um.</p>
+                    </div>
+
+                    <!--
+                        Um formulário serve para publicar e para editar: o endereço do envio
+                        muda conforme "editando" (ProjetoController).
+                    -->
+                    <form method="POST" th:object="${projetoForm}" novalidate data-formulario-projeto
+                          th:action="${editando} ? @{/projeto/{id}/editar(id=${projetoId})} : @{/projetos/novo}" action="#">
+
+                        <div class="entrar-alerta entrar-alerta-erro" th:if="${#fields.hasGlobalErrors()}" role="alert">
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                            <span th:each="erro : ${#fields.globalErrors()}" th:text="${erro}">Erro</span>
+                        </div>
+                        <div class="entrar-alerta entrar-alerta-erro" th:if="${#fields.hasErrors('*') and !#fields.hasGlobalErrors()}" role="alert">
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                            Confira os campos marcados abaixo.
+                        </div>
+
+                        <!-- SEÇÃO 1: dados gerais -->
+                        <div class="form-section-divider u-mt-10">
+                            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                            <h3>1. Informações gerais</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="titulo">Título do projeto <span class="required">*</span></label>
+                            <input type="text" id="titulo" th:field="*{titulo}" class="form-control" maxlength="150"
+                                   placeholder="Ex: Sistema de Telemetria e Monitoramento de Solo para Agricultura Familiar">
+                            <span class="erro-servidor" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}">Erro</span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="categoria">Categoria <span class="required">*</span></label>
+                                <select id="categoria" th:field="*{categoria}" class="form-select">
+                                    <option value="">Selecione</option>
+                                    <option th:each="cat : ${catalogoCategorias.keySet()}" th:value="${cat}" th:text="${cat}">Extensão</option>
+                                </select>
+                                <span class="erro-servidor" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}">Erro</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="campus">Câmpus / Unidade UEG <span class="required">*</span></label>
+                                <select id="campus" th:field="*{campus}" class="form-select">
+                                    <option value="">Selecione</option>
+                                    <option th:each="c : ${catalogoCampi}" th:value="${c.key}" th:text="${c.value}">Câmpus</option>
+                                </select>
+                                <span class="erro-servidor" th:if="${#fields.hasErrors('campus')}" th:errors="*{campus}">Erro</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="resumo">Resumo <span class="required">*</span></label>
+                            <input type="text" id="resumo" th:field="*{resumo}" class="form-control" maxlength="180"
+                                   placeholder="Uma ou duas frases para o card na vitrine de projetos">
+                            <span class="form-hint">Até 180 caracteres. Aparece nos cards de Explorar Projetos.</span>
+                            <span class="erro-servidor" th:if="${#fields.hasErrors('resumo')}" th:errors="*{resumo}">Erro</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="descricao">Descrição <span class="required">*</span></label>
+                            <textarea id="descricao" th:field="*{descricao}" class="form-textarea" rows="3" maxlength="2000"
+                                      placeholder="O que o projeto faz e para quem"></textarea>
+                            <span class="erro-servidor" th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}">Erro</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="sobre">Sobre o projeto e metodologia</label>
+                            <textarea id="sobre" th:field="*{sobre}" class="form-textarea" rows="5" maxlength="5000"
+                                      placeholder="Justificativa, desafios e resultados esperados. Deixe uma linha em branco entre os parágrafos."></textarea>
+                            <span class="erro-servidor" th:if="${#fields.hasErrors('sobre')}" th:errors="*{sobre}">Erro</span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="edital">Edital ou programa</label>
+                                <input type="text" id="edital" th:field="*{edital}" class="form-control" placeholder="Ex: PROEC 04/2026">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="vigencia">Vigência</label>
+                                <input type="text" id="vigencia" th:field="*{vigencia}" class="form-control" placeholder="Ex: Mar/2027 - Fev/2028 (12 meses)">
+                            </div>
+                        </div>
+
+                        <!-- SEÇÃO 2: competências -->
+                        <div class="form-section-divider">
+                            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                            <h3>2. Competências do projeto</h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="competencias">Competências aplicadas <span class="required">*</span></label>
+                            <input type="text" id="competencias" th:field="*{competencias}" class="form-control"
+                                   placeholder="Separe por vírgula. Ex: Java, Eletrônica, Hidroponia">
+                            <span class="form-hint">As três primeiras aparecem no card do projeto.</span>
+                            <span class="erro-servidor" th:if="${#fields.hasErrors('competencias')}" th:errors="*{competencias}">Erro</span>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="opcao-check">
+                                <input type="checkbox" th:field="*{vagasAbertas}">
+                                <span>Recebendo candidaturas</span>
+                            </label>
+                            <label class="opcao-check">
+                                <input type="checkbox" th:field="*{emAnalise}">
+                                <span>Pausar para analisar candidatos</span>
+                            </label>
+                        </div>
+
+                        <!-- SEÇÃO 3: vagas (o JavaScript adiciona e remove linhas, seção 17) -->
+                        <div class="form-section-divider">
+                            <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                            <h3>3. Vagas da equipe</h3>
+                        </div>
+                        <p class="form-hint u-mb-12">Cada vaga é uma função na equipe. A quantidade diminui sozinha quando você aceita um candidato; use 0 para parar de receber candidaturas naquela vaga.</p>
+
+                        <div class="lista-vagas-form" data-lista-vagas>
+                            <fieldset class="vaga-form" th:each="vaga, i : *{vagas}" data-vaga>
+                                <legend class="sr-only" th:text="|Vaga ${i.count}|">Vaga 1</legend>
+                                <input type="hidden" th:field="*{vagas[__${i.index}__].id}">
+                                <div class="vaga-form-topo">
+                                    <strong class="u-cor-petroleo" data-numero-vaga th:text="|Vaga ${i.count}|">Vaga 1</strong>
+                                    <button type="button" class="botao-texto" data-remover-vaga>
+                                        <i class="fa-solid fa-trash" aria-hidden="true"></i> Remover
+                                    </button>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Função <span class="required">*</span></label>
+                                        <input type="text" class="form-control" th:field="*{vagas[__${i.index}__].titulo}" placeholder="Ex: Desenvolvedor Backend">
+                                        <span class="erro-servidor" th:if="${#fields.hasErrors('vagas[__${i.index}__].titulo')}" th:errors="*{vagas[__${i.index}__].titulo}">Erro</span>
+                                    </div>
+                                    <div class="form-group form-group-pequeno">
+                                        <label class="form-label">Quantidade</label>
+                                        <input type="number" class="form-control" min="0" max="20" th:field="*{vagas[__${i.index}__].quantidade}">
+                                        <span class="erro-servidor" th:if="${#fields.hasErrors('vagas[__${i.index}__].quantidade')}" th:errors="*{vagas[__${i.index}__].quantidade}">Erro</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Carga horária e vínculo</label>
+                                    <input type="text" class="form-control" th:field="*{vagas[__${i.index}__].cargaHoraria}" placeholder="Ex: 12h semanais • Bolsa de Extensão (R$ 700,00/mês)">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Competências exigidas</label>
+                                    <input type="text" class="form-control" th:field="*{vagas[__${i.index}__].habilidades}" placeholder="Separe por vírgula. Ex: Java, Spring Boot, SQL">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">O que a pessoa vai fazer</label>
+                                    <textarea class="form-textarea" rows="2" th:field="*{vagas[__${i.index}__].descricao}"></textarea>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <button type="button" class="btn-outline btn-sm" data-adicionar-vaga>
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i> Adicionar vaga
+                        </button>
+
+                        <!-- Modelo de uma vaga em branco: o JavaScript copia e troca __i__ pelo número da linha -->
+                        <template id="modelo-vaga">
+                            <fieldset class="vaga-form" data-vaga>
+                                <legend class="sr-only">Nova vaga</legend>
+                                <input type="hidden" name="vagas[__i__].id" value="">
+                                <div class="vaga-form-topo">
+                                    <strong class="u-cor-petroleo" data-numero-vaga>Nova vaga</strong>
+                                    <button type="button" class="botao-texto" data-remover-vaga>
+                                        <i class="fa-solid fa-trash" aria-hidden="true"></i> Remover
+                                    </button>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Função <span class="required">*</span></label>
+                                        <input type="text" class="form-control" name="vagas[__i__].titulo" placeholder="Ex: Desenvolvedor Backend">
+                                    </div>
+                                    <div class="form-group form-group-pequeno">
+                                        <label class="form-label">Quantidade</label>
+                                        <input type="number" class="form-control" min="0" max="20" name="vagas[__i__].quantidade" value="1">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Carga horária e vínculo</label>
+                                    <input type="text" class="form-control" name="vagas[__i__].cargaHoraria" placeholder="Ex: 12h semanais • Voluntário com certificado">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Competências exigidas</label>
+                                    <input type="text" class="form-control" name="vagas[__i__].habilidades" placeholder="Separe por vírgula. Ex: Java, Spring Boot, SQL">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">O que a pessoa vai fazer</label>
+                                    <textarea class="form-textarea" rows="2" name="vagas[__i__].descricao"></textarea>
+                                </div>
+                            </fieldset>
+                        </template>
+
+                        <div class="form-actions">
+                            <a th:href="${editando} ? @{/projeto/{id}(id=${projetoId})} : @{/meus-projetos}" href="#" class="btn-outline">
+                                <i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn-primary">
+                                <i class="fa-solid" th:classappend="${editando} ? 'fa-floppy-disk' : 'fa-rocket'" aria-hidden="true"></i>
+                                <span th:text="${editando} ? 'Salvar alterações' : 'Publicar projeto'">Publicar projeto</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Excluir fica fora do formulário principal: é outro envio, com confirmação -->
+                    <form th:if="${editando}" method="POST" th:action="@{/projeto/{id}/excluir(id=${projetoId})}" action="#"
+                          class="zona-perigo" data-confirmar="Excluir este projeto? As vagas e as candidaturas dele também serão apagadas.">
+                        <div>
+                            <strong>Excluir projeto</strong>
+                            <p class="u-fs-13 u-cor-secundario u-mb-0">Apaga o projeto, as vagas e as candidaturas recebidas. Não dá para desfazer.</p>
+                        </div>
+                        <button type="submit" class="btn-outline btn-sm u-cor-fechado">
+                            <i class="fa-solid fa-trash" aria-hidden="true"></i> Excluir
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+</html>

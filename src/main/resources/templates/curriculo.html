@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeca('Gerar Currículo')}">
+    <meta charset="UTF-8">
+    <title>Gerar Currículo - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Menu lateral: templates/fragmentos/layout.html -->
+        <aside class="sidebar" th:replace="~{fragmentos/layout :: barraLateral('perfil')}"></aside>
+
+        <main class="main-content" id="conteudo" tabindex="-1">
+
+            <!-- Cabeçalho: templates/fragmentos/layout.html -->
+            <header class="topbar" th:replace="~{fragmentos/layout :: barraSuperior(titulo='Gerar Currículo', subtitulo='Monte um currículo com os dados que você já tem no TICO e salve em PDF.', voltar='/perfil')}">
+                <h1>Gerar Currículo</h1>
+            </header>
+
+            <div class="curriculo-layout">
+
+                <!-- Painel de opções: quais seções entram no documento -->
+                <aside class="card curriculo-opcoes" aria-labelledby="titulo-opcoes">
+                    <h3 id="titulo-opcoes" class="u-cor-petroleo u-mb-4">Seções do currículo</h3>
+                    <p class="subtitle">Desmarque o que não quiser no documento. A pré-visualização muda na hora.</p>
+
+                    <fieldset class="curriculo-secoes">
+                        <legend class="sr-only">Seções que entram no currículo</legend>
+                        <label><input type="checkbox" data-alternar-secao="resumo" checked> Resumo</label>
+                        <label><input type="checkbox" data-alternar-secao="formacao" checked> Formação</label>
+                        <label><input type="checkbox" data-alternar-secao="competencias" checked> Competências</label>
+                        <label><input type="checkbox" data-alternar-secao="projetos" checked> Projetos de pesquisa e extensão</label>
+                        <label><input type="checkbox" data-alternar-secao="idiomas" checked> Idiomas</label>
+                        <label><input type="checkbox" data-alternar-secao="links" checked> Links (GitHub, LinkedIn, Lattes)</label>
+                    </fieldset>
+
+                    <button type="button" class="btn-primary btn-block" data-imprimir>
+                        <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Baixar PDF
+                    </button>
+                    <p class="u-fs-12 u-cor-secundario u-mt-14">
+                        Na janela que abrir, escolha <strong>Salvar como PDF</strong> no campo "Destino".
+                    </p>
+                </aside>
+
+                <!-- Pré-visualização: a folha A4 que vai para a impressão -->
+                <article class="curriculo-folha" aria-label="Pré-visualização do currículo">
+                    <header class="cv-cabecalho">
+                        <img th:src="${usuario.avatarUrl}" src="https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=120" alt="" class="cv-foto">
+                        <div>
+                            <h2 class="cv-nome" th:text="${usuario.nome}">Gabriel de Moura</h2>
+                            <p class="cv-titulo" th:text="${usuario.titulo}">Desenvolvedor Fullstack | Sistemas para Internet</p>
+                            <p class="cv-contato">
+                                <span><i class="fa-regular fa-envelope" aria-hidden="true"></i> <span th:text="${usuario.email}">gabriel.moura@ueg.br</span></span>
+                                <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span th:text="${usuario.campus}">Câmpus Pires do Rio</span></span>
+                            </p>
+                        </div>
+                    </header>
+
+                    <section class="cv-secao" data-secao="resumo">
+                        <h3>Resumo</h3>
+                        <p th:text="${usuario.bio}">Desenvolvedor Fullstack com foco em Spring Boot.</p>
+                    </section>
+
+                    <section class="cv-secao" data-secao="formacao">
+                        <h3>Formação</h3>
+                        <div class="cv-item">
+                            <strong th:text="${usuario.curso}">Sistemas para Internet</strong>
+                            <span th:text="|${usuario.instituicao} • ${usuario.campus}|">Universidade Estadual de Goiás - UEG • Câmpus Pires do Rio</span>
+                            <small th:text="|Cursando o ${usuario.periodo}|">Cursando o 2º período</small>
+                        </div>
+                    </section>
+
+                    <section class="cv-secao" data-secao="competencias">
+                        <h3>Competências</h3>
+                        <ul class="cv-lista-tags">
+                            <li th:each="hab : ${usuario.habilidades}" th:text="${hab.nome}">Java / Spring Boot</li>
+                        </ul>
+                    </section>
+
+                    <section class="cv-secao" data-secao="projetos" th:unless="${#lists.isEmpty(usuario.participacoes)}">
+                        <h3>Projetos de pesquisa e extensão</h3>
+                        <div class="cv-item" th:each="p : ${usuario.participacoes}">
+                            <strong th:text="${p.projeto.titulo}">Estufa Semi-Hidropônica Integrada</strong>
+                            <span th:text="|${p.papel} • ${p.projeto.categoria} • ${p.situacao}|">Líder discente • Extensão • Concluído</span>
+                            <p th:text="${p.projeto.resumo}">Resumo do projeto.</p>
+                        </div>
+                    </section>
+
+                    <section class="cv-secao" data-secao="idiomas">
+                        <h3>Idiomas</h3>
+                        <ul class="cv-lista">
+                            <li th:each="idioma : ${usuario.idiomas}" th:text="${idioma}">Português (nativo)</li>
+                        </ul>
+                    </section>
+
+                    <section class="cv-secao" data-secao="links">
+                        <h3>Links</h3>
+                        <ul class="cv-lista">
+                            <li th:if="${usuario.githubUrl != null}">GitHub: <span th:text="${usuario.githubUrl}">https://github.com/</span></li>
+                            <li th:if="${usuario.linkedinUrl != null}">LinkedIn: <span th:text="${usuario.linkedinUrl}">https://linkedin.com/</span></li>
+                            <li th:if="${usuario.lattesUrl != null}">Lattes: <span th:text="${usuario.lattesUrl}">http://lattes.cnpq.br/</span></li>
+                        </ul>
+                    </section>
+
+                    <footer class="cv-rodape">
+                        Currículo gerado pelo <span class="app-brand">TICO</span> • Universidade Estadual de Goiás
+                    </footer>
+                </article>
+            </div>
+        </main>
+    </div>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+</html>

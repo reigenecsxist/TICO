@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeca('Entrar')}">
+    <meta charset="UTF-8">
+    <title>Entrar - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body class="entrar-body">
+
+    <main class="entrar-layout">
+
+        <!-- ============ Lado esquerdo: o que o TICO faz ============ -->
+        <section class="entrar-vitrine" aria-label="Sobre o TICO">
+            <h2 class="app-brand entrar-marca">TICO</h2>
+
+            <h1 class="entrar-chamada">Encontre quem sabe o que o seu projeto precisa.</h1>
+            <p class="entrar-apoio">
+                O TICO cruza as competências dos estudantes da UEG com as vagas
+                dos projetos de pesquisa e extensão do GAIO.
+            </p>
+
+            <!-- Exemplo visual de um pareamento por competências -->
+            <div class="vitrine-match" aria-hidden="true">
+                <div class="vitrine-projeto">
+                    <span class="vitrine-rotulo">Projeto procurando equipe</span>
+                    <strong>Estufa Semi-Hidropônica com IoT</strong>
+                    <div class="vitrine-tags">
+                        <span>ESP32</span><span>Java</span><span>Hidroponia</span>
+                    </div>
+                </div>
+
+                <ul class="vitrine-pessoas">
+                    <li>
+                        <span class="vitrine-avatar">LF</span>
+                        <div class="vitrine-info">
+                            <strong>Lucas Ferreira</strong>
+                            <span class="vitrine-barra"><span style="--afinidade: 98%"></span></span>
+                        </div>
+                        <span class="vitrine-percentual">98%</span>
+                    </li>
+                    <li>
+                        <span class="vitrine-avatar">TM</span>
+                        <div class="vitrine-info">
+                            <strong>Thiago Mendonça</strong>
+                            <span class="vitrine-barra"><span style="--afinidade: 89%"></span></span>
+                        </div>
+                        <span class="vitrine-percentual">89%</span>
+                    </li>
+                    <li>
+                        <span class="vitrine-avatar">BS</span>
+                        <div class="vitrine-info">
+                            <strong>Beatriz Santos</strong>
+                            <span class="vitrine-barra"><span style="--afinidade: 74%"></span></span>
+                        </div>
+                        <span class="vitrine-percentual">74%</span>
+                    </li>
+                </ul>
+            </div>
+
+            <dl class="vitrine-numeros">
+                <div><dt>Talentos</dt><dd>154</dd></div>
+                <div><dt>Câmpus</dt><dd>8</dd></div>
+                <div><dt>Disponíveis agora</dt><dd>42</dd></div>
+            </dl>
+        </section>
+
+        <!-- ============ Lado direito: formulário ============ -->
+        <section class="entrar-formulario">
+            <div class="entrar-caixa">
+                <h2 class="entrar-titulo">Entrar no TICO</h2>
+                <p class="entrar-subtitulo">Use o e-mail e a senha da sua conta.</p>
+
+                <!-- Mensagens do login (AutenticacaoController): escondidas no modo estático (hidden); o th:hidden="false" as mostra quando o th:if for verdadeiro -->
+                <div class="entrar-alerta entrar-alerta-erro" hidden th:hidden="false" th:if="${param.error}">
+                    <i class="fa-solid fa-triangle-exclamation"></i> E-mail ou senha incorretos. Confira e tente de novo.
+                </div>
+                <div class="entrar-alerta entrar-alerta-ok" hidden th:hidden="false" th:if="${param.cadastrado}" role="status">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Conta criada! Entre com seu e-mail e senha.
+                </div>
+                <div class="entrar-alerta entrar-alerta-ok" hidden th:hidden="false" th:if="${param.logout}">
+                    <i class="fa-solid fa-circle-check"></i> Você saiu da sua conta.
+                </div>
+
+                <!--
+                    O POST vai para /login (AutenticacaoController), que confere o e-mail e o
+                    hash BCrypt da senha e guarda o usuário na sessão.
+                    Aberto como arquivo, sem o Spring, o botão só abre o feed (action="feed.html").
+                -->
+                <form class="entrar-form" id="form-login" action="feed.html" th:action="@{/login}" method="POST" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="username">E-mail</label>
+                        <input type="text" id="username" name="username" class="form-control"
+                               placeholder="nome@exemplo.com" autocomplete="username">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="entrar-linha-senha">
+                            <label class="form-label" for="passwordInput">Senha</label>
+                            <a href="#" class="entrar-link-pequeno">Esqueceu a senha?</a>
+                        </div>
+                        <div class="entrar-senha">
+                            <input type="password" id="passwordInput" name="password" class="form-control"
+                                   placeholder="Sua senha" autocomplete="current-password">
+                            <button type="button" class="entrar-ver-senha" aria-label="Mostrar senha" aria-pressed="false">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary entrar-botao">Entrar</button>
+                </form>
+
+                <!-- Contas criadas pela CargaInicial para a apresentação -->
+                <details class="contas-demonstracao">
+                    <summary>Contas de demonstração</summary>
+                    <p>Todas usam a senha <code>tico1234</code>.</p>
+                    <ul>
+                        <li><code>gabriel.moura@ueg.br</code>: estudante, modo "participar"</li>
+                        <li><code>ricardo.albuquerque@ueg.br</code>: coordena a Estufa IoT, modo "montar equipe"</li>
+                        <li><code>beatriz.santos@aluno.ueg.br</code>: estudante de Sistemas para Internet</li>
+                    </ul>
+                </details>
+
+                <div class="entrar-divisor"><span>ou</span></div>
+
+                <a href="feed.html" th:href="@{/feed}" class="btn-outline entrar-botao">
+                    <i class="fa-solid fa-graduation-cap"></i> Entrar com a conta UEG
+                </a>
+
+                <p class="entrar-cadastro">
+                    Ainda não tem conta? <a href="cadastro.html" th:href="@{/cadastro}">Criar conta</a>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+</html>

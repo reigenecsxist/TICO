@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeca('Meus Projetos')}">
+    <meta charset="UTF-8">
+    <title>Meus Projetos - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar" th:replace="~{fragmentos/layout :: barraLateral('meus-projetos')}"></aside>
+
+        <main class="main-content" id="conteudo" tabindex="-1">
+
+            <header class="topbar" th:replace="~{fragmentos/layout :: barraSuperior(titulo='Meus Projetos', subtitulo='Projetos que você coordena e as candidaturas que eles receberam.')}">
+                <h1>Meus Projetos</h1>
+            </header>
+
+            <!-- Topo: publicar projeto (modo "montar equipe") ou explicação do modo -->
+            <section class="card faixa-acao">
+                <div th:if="${usuarioLogado.recrutador}">
+                    <h3 class="u-cor-petroleo u-mb-4">Publique uma nova iniciativa</h3>
+                    <p class="subtitle u-mb-0">Descreva o projeto, cadastre as vagas e receba candidaturas de estudantes de todos os câmpus.</p>
+                </div>
+                <div th:unless="${usuarioLogado.recrutador}">
+                    <h3 class="u-cor-petroleo u-mb-4">Sua conta está no modo "participar de projetos"</h3>
+                    <p class="subtitle u-mb-0">Para publicar projetos e montar equipe, troque o modo da conta em Configurações. Você pode voltar quando quiser.</p>
+                </div>
+                <a th:if="${usuarioLogado.recrutador}" class="btn-primary" th:href="@{/projetos/novo}" href="#">
+                    <i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Publicar projeto
+                </a>
+                <a th:unless="${usuarioLogado.recrutador}" class="btn-outline" th:href="@{/configuracoes}" href="#">
+                    <i class="fa-solid fa-repeat" aria-hidden="true"></i> Trocar modo da conta
+                </a>
+            </section>
+
+            <div class="cards-grid u-mt-20" th:unless="${#lists.isEmpty(projetos)}">
+                <div class="project-card-item" th:each="projeto : ${projetos}">
+                    <div>
+                        <div class="project-card-header">
+                            <span class="badge-category"><i th:class="${projeto.categoriaIcone}" class="fa-solid fa-seedling" aria-hidden="true"></i> <span th:text="${projeto.categoria}">Extensão</span></span>
+                            <span class="status-badge" th:classappend="${projeto.classeVagas}" th:text="${projeto.textoVagas}">3 Vagas</span>
+                        </div>
+                        <h4 class="project-card-title">
+                            <a th:href="@{/projeto/{id}(id=${projeto.id})}" href="#" th:text="${projeto.titulo}">Título do projeto</a>
+                        </h4>
+                        <p class="project-card-desc" th:text="${projeto.resumo}">Resumo.</p>
+
+                        <ul class="contadores-projeto">
+                            <li>
+                                <strong th:text="${pendentes[projeto.id]}">2</strong>
+                                <span>aguardando resposta</span>
+                            </li>
+                            <li>
+                                <strong th:text="${totalCandidaturas[projeto.id]}">5</strong>
+                                <span>candidaturas no total</span>
+                            </li>
+                            <li>
+                                <strong th:text="${#lists.size(projeto.equipe)}">3</strong>
+                                <span>na equipe</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="project-card-footer">
+                        <a class="btn-outline btn-sm" th:href="@{/projeto/{id}/editar(id=${projeto.id})}" href="#">
+                            <i class="fa-solid fa-pen" aria-hidden="true"></i> Editar
+                        </a>
+                        <a class="btn-primary btn-sm" th:href="@{/projeto/{id}/candidaturas(id=${projeto.id})}" href="#">
+                            <i class="fa-solid fa-inbox" aria-hidden="true"></i> Candidaturas
+                            <span class="contador-pill" th:if="${pendentes[projeto.id] > 0}" th:text="${pendentes[projeto.id]}">2</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card estado-vazio u-mt-20" th:if="${#lists.isEmpty(projetos)}">
+                <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+                <p>Você ainda não coordena nenhum projeto.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+</html>

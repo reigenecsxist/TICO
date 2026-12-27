@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragmentos/layout :: cabeca('Meu Perfil')}">
+    <meta charset="UTF-8">
+    <title>Meu Perfil - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+
+        <!-- Menu lateral: templates/fragmentos/layout.html -->
+        <aside class="sidebar" th:replace="~{fragmentos/layout :: barraLateral('perfil')}"></aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content" id="conteudo" tabindex="-1">
+
+            <!-- Cabeçalho: templates/fragmentos/layout.html -->
+            <header class="topbar" th:replace="~{fragmentos/layout :: barraSuperior(titulo='Meu Perfil Acadêmico', subtitulo='Visualize seus dados institucionais, histórico de equipes e competências cadastradas.', busca='Buscar talentos ou projetos...')}">
+                <h1>Meu Perfil Acadêmico</h1>
+            </header>
+
+            <!-- Grid de Cards (Bento Grid) -->
+            <div class="dashboard-grid">
+
+                <!-- Card 1: Informações do Usuário -->
+                <div class="card profile-card">
+                    <a href="configuracoes.html" th:href="@{/configuracoes}" class="edit-btn" title="Editar informações nas Configurações" aria-label="Editar informações nas Configurações">
+                        <i class="fa-regular fa-pen-to-square"></i>
+                    </a>
+
+                    <div class="profile-header">
+                        <div class="avatar">
+                            <img src="https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=120"
+                                th:src="${usuario.avatarUrl}"
+                                alt="Avatar do Usuário">
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="user-name" th:text="${usuario.nome}">Gabriel de Moura</h2>
+                            <span id="user-role"
+                                th:text="${usuario.cargo}">Desenvolvedor Fullstack | Sistemas para Internet</span>
+                            <p class="subtitle"
+                                th:text="${usuario.instituicao}">Universidade
+                                Estadual de Goiás - UEG</p>
+
+                            <ul class="info-list">
+                                <li><strong>Ingresso no GAIO:</strong> <span
+                                        th:text="${usuario.dataIngresso}">Outubro de 2026</span>
+                                </li>
+                                <li><strong>Especialidade:</strong> <span
+                                        th:text="${usuario.especialidade}">Engenharia
+                                        de Software & IoT</span></li>
+                                <li><strong>Câmpus / Unidade:</strong> <span
+                                        th:text="${usuario.campus}">Pires do Rio, GO</span></li>
+                                <li><strong>Email Oficial:</strong> <span
+                                        th:text="${usuario.email}">gabriel.moura@ueg.br</span>
+                                </li>
+                            </ul>
+
+                            <a th:href="@{/perfil/curriculo}" href="curriculo.html" class="btn-primary btn-sm botao-curriculo">
+                                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Gerar currículo
+                            </a>
+                            <div class="social-links">
+                                <a href="https://github.com" th:href="${usuario.githubUrl}" target="_blank" rel="noopener" aria-label="GitHub (abre em nova aba)"><i class="fa-brands fa-github"></i></a>
+                                <a href="https://linkedin.com"
+                                    th:href="${usuario.linkedinUrl}" target="_blank" rel="noopener" aria-label="LinkedIn (abre em nova aba)"><i
+                                        class="fa-brands fa-linkedin"></i></a>
+                                <a href="http://lattes.cnpq.br"
+                                    th:href="${usuario.lattesUrl}" target="_blank" rel="noopener" title="Currículo Lattes" aria-label="Currículo Lattes (abre em nova aba)"><i class="fa-solid fa-graduation-cap"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Habilidades Cadastradas -->
+                <div class="card skills-card">
+                    <div class="u-d-flex u-justificar-entre u-alinhar-inicio">
+                        <div>
+                            <h3>Minhas Habilidades</h3>
+                            <p class="subtitle">Tags de pareamento automático em projetos</p>
+                        </div>
+                        <a class="u-fs-12 u-cor-tijolo u-sublinhado-nenhum u-peso-600" href="configuracoes.html" th:href="@{/configuracoes}"
+                           >+
+                            Gerenciar</a>
+                    </div>
+
+                    <div class="skills-container">
+                        <span class="skill-tag" th:each="hab : ${usuario.habilidades}">
+                            <i th:class="${hab.icone}" class="fa-solid fa-tag" aria-hidden="true"></i> <span th:text="${hab.nome}">Java / Spring Boot</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Histórico de Projetos -->
+                <div class="card projects-card">
+                    <div class="u-d-flex u-justificar-entre u-alinhar-centro u-mb-20"
+                       >
+                        <h3 class="u-mb-0">Meus Projetos & Equipes</h3>
+                    </div>
+
+                    <!-- Estado vazio: aparece quando o usuário ainda não tem projetos -->
+                    <div class="estado-vazio" hidden th:hidden="${not #lists.isEmpty(projetos)}">
+                        <i class="fa-regular fa-folder-open"></i>
+                        <p>Você ainda não participa de nenhum projeto.</p>
+                        <a href="explorar.html" th:href="@{/explorar}" class="btn-primary btn-sm">Explorar projetos com vagas</a>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-item" th:each="p : ${projetos}"
+                             th:classappend="${p.concluida} ? 'item-light-green' : 'item-light-orange'">
+                            <div class="timeline-dot" th:classappend="${p.concluida} ? 'dot-green' : 'dot-orange'"></div>
+                            <div class="timeline-content">
+                                <div class="item-header">
+                                    <h4 th:text="${p.projeto.titulo}">Estufa Semi-Hidropônica Integrada</h4>
+                                    <span class="status-badge" th:classappend="${p.concluida} ? 'bg-green' : 'bg-orange'" th:text="${p.situacao}">Concluído</span>
+                                </div>
+                                <p th:text="${p.projeto.resumo}">Estruturação em eucalipto tratado e telemetria de solo e irrigação automatizada.</p>
+                                <span class="meta-info" th:text="|${p.papel} • ${p.detalhe}|">Equipe de 3 pessoas • Bolsista PIBIC</span>
+                            </div>
+                            <a href="projeto-detalhes.html" th:href="@{|/projeto/${p.projeto.id}|}"
+                               class="action-btn u-d-flex u-alinhar-centro u-justificar-centro u-sublinhado-nenhum"
+                               th:aria-label="|Ver detalhes do projeto ${p.projeto.titulo}|" title="Ver detalhes do projeto">
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Destaque / Mural da Comunidade -->
+                <div class="card dark-card">
+                    <h3>Avisos da Comunidade GAIO</h3>
+                    <ul class="features-list">
+                        <li th:each="aviso : ${avisosComunidade}">
+                            <strong th:text="${aviso.titulo}">Título do Aviso</strong> <span
+                                th:text="${aviso.conteudo}">Conteúdo</span>
+                        </li>
+                    </ul>
+                    <a href="explorar.html" th:href="@{/explorar}" class="btn-primary-inverse u-d-bloco u-texto-centro u-sublinhado-nenhum"
+                       >
+                        Buscar Novas Equipes
+                    </a>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+
+</html>

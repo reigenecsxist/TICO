@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeca('Banco de Talentos')}">
+    <meta charset="UTF-8">
+    <title>Banco de Talentos - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- Menu lateral: templates/fragmentos/layout.html -->
+        <aside class="sidebar" th:replace="~{fragmentos/layout :: barraLateral('talentos')}"></aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content" id="conteudo" tabindex="-1">
+            
+            <!-- Cabeçalho: templates/fragmentos/layout.html -->
+            <header class="topbar" th:replace="~{fragmentos/layout :: barraSuperior(titulo='Banco de Talentos UEG', subtitulo='Encontre colaboradores, pesquisadores e bolsistas filtrando por competências comprovadas e câmpus.')}">
+                <h1>Banco de Talentos UEG</h1>
+            </header>
+
+            <!-- Banner Hero com Estatísticas de Pareamento -->
+            <div class="talents-hero-banner">
+                <div class="talents-hero-info">
+                    <h2><i class="fa-solid fa-circle-nodes u-cor-tijolo"></i> Conexão Inteligente por Competências</h2>
+                    <p>O algoritmo do <span class="app-brand">TICO</span> calcula a afinidade técnica das tags dos estudantes com as necessidades declaradas nos projetos de pesquisa e extensão do GAIO.</p>
+                </div>
+
+                <div class="talents-stats-cards">
+                    <div class="talent-stat-box">
+                        <strong th:text="${stats.totalTalentos}">154</strong>
+                        <small>Talentos</small>
+                    </div>
+                    <div class="talent-stat-box">
+                        <strong th:text="${stats.totalCampus}">8</strong>
+                        <small>Câmpus</small>
+                    </div>
+                    <div class="talent-stat-box">
+                        <strong class="u-cor-verde" th:text="${stats.disponiveisImediato}">42</strong>
+                        <small>Disponíveis</small>
+                    </div>
+                    <div class="talent-stat-box">
+                        <strong class="u-cor-amarelo" th:text="${stats.bolsistasAtivos}">18</strong>
+                        <small>Bolsistas</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Busca e Filtros Rápidos -->
+            <div class="filter-bar">
+                <form class="filter-form" id="filtros-talentos" action="#" th:action="@{/talentos}" method="GET">
+                    
+                    <div class="filter-search-input">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" name="busca" th:value="${termoBusca}" aria-label="Buscar talentos por competência, nome ou tecnologia" placeholder="Buscar por competência, nome ou tecnologia (ex: Java, IoT, Solo, Soldagem)...">
+                    </div>
+
+                    <div class="filter-select">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <select name="campus" aria-label="Câmpus">
+                            <option value="" th:selected="${campusSelecionado == ''}">Todos os Câmpus UEG</option>
+                            <option value="pires-do-rio" th:selected="${campusSelecionado == 'pires-do-rio'}">Pires do Rio</option>
+                            <option value="anapolis" th:selected="${campusSelecionado == 'anapolis'}">Anápolis (Central)</option>
+                            <option value="goiania" th:selected="${campusSelecionado == 'goiania'}">Goiânia (ESEFFEGO / Laranjeiras)</option>
+                            <option value="ipameri" th:selected="${campusSelecionado == 'ipameri'}">Ipameri</option>
+                            <option value="formosa" th:selected="${campusSelecionado == 'formosa'}">Formosa</option>
+                            <option value="morrinhos" th:selected="${campusSelecionado == 'morrinhos'}">Morrinhos</option>
+                            <option value="itumbiara" th:selected="${campusSelecionado == 'itumbiara'}">Itumbiara</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-select">
+                        <i class="fa-solid fa-bolt"></i>
+                        <select name="disponibilidade" aria-label="Disponibilidade">
+                            <option value="" th:selected="${dispSelecionada == ''}">Qualquer Disponibilidade</option>
+                            <option value="imediata" th:selected="${dispSelecionada == 'imediata'}">Início Imediato</option>
+                            <option value="parcial" th:selected="${dispSelecionada == 'parcial'}">Parcial / Voluntário</option>
+                            <option value="bolsa" th:selected="${dispSelecionada == 'bolsa'}">Apenas Bolsista Remunerado</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-select">
+                        <i class="fa-solid fa-arrow-down-wide-short"></i>
+                        <select name="ordenacao" aria-label="Ordenar por">
+                            <option value="match" th:selected="${ordemSelecionada == 'match'}">Maior Afinidade / Match</option>
+                            <option value="recentes" th:selected="${ordemSelecionada == 'recentes'}">Novos Cadastros</option>
+                            <option value="nome" th:selected="${ordemSelecionada == 'nome'}">Ordem Alfabética</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <i class="fa-solid fa-filter"></i> Filtrar
+                    </button>
+                </form>
+            </div>
+
+            <p class="contador-resultados" id="contador-talentos" aria-live="polite" th:text="|Exibindo ${#lists.size(talentos)} talentos|">Exibindo 6 talentos</p>
+
+            <!-- Grade de Talentos Registrados -->
+            <div class="talents-grid">
+
+                <!-- Um card para cada talento da lista "talentos" (TalentoController).
+                     Os atributos data-* alimentam os filtros do script.js. -->
+                <div class="talent-card-item" th:each="talento : ${talentos}"
+                     th:attr="data-campus=${talento.campusSlug},data-disponibilidade=${talento.disponibilidade},data-cadastro=${talento.dataCadastro}">
+                    <div class="talent-card-header-top">
+                        <span class="talent-match-pill">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i> <span th:text="${talento.match}">98% Match</span>
+                        </span>
+                        <span class="talent-availability-badge" th:classappend="${talento.disponibilidadeClasse}">
+                            <i class="fa-solid fa-circle u-fs-8" aria-hidden="true"></i> <span th:text="${talento.disponibilidadeTexto}">Início Imediato</span>
+                        </span>
+                    </div>
+
+                    <div class="talent-header">
+                        <div class="talent-avatar-wrapper">
+                            <img th:src="${talento.avatarUrl}" src="https://ui-avatars.com/api/?name=Lucas+Ferreira&background=388E3C&color=fff&size=100" alt="" class="talent-avatar">
+                            <span class="talent-status-dot" th:title="${talento.disponibilidadeTexto}" title="Disponível para Projetos"></span>
+                        </div>
+                        <div class="talent-details">
+                            <h4 th:text="${talento.nome}">Lucas Ferreira</h4>
+                            <span class="talent-course" th:text="${talento.cursoComPeriodo}">Engenharia Agrícola (6º período)</span>
+                            <span class="talent-campus" th:text="${talento.campus}">Câmpus Central • Anápolis</span>
+                        </div>
+                    </div>
+
+                    <p class="talent-bio" th:text="${talento.bio}">
+                        Pesquisador com foco em automação agrícola de baixo custo.
+                    </p>
+
+                    <div class="skills-container u-mb-16">
+                        <span class="skill-tag" th:each="hab : ${talento.habilidades}"><i th:class="${hab.icone}" class="fa-solid fa-microchip" aria-hidden="true"></i> <span th:text="${hab.nome}">ESP32 / Arduino</span></span>
+                    </div>
+
+                    <div class="talent-footer">
+                        <a href="perfil.html" th:href="@{|/talentos/${talento.id}|}" class="btn-outline btn-sm u-flex-1 u-texto-centro"
+                           th:aria-label="|Ver perfil de ${talento.nome}|">
+                            <i class="fa-regular fa-user" aria-hidden="true"></i> Ver Perfil
+                        </a>
+                        <button type="button" class="btn-primary btn-sm u-flex-1"
+                                th:attr="data-aviso=|Convite enviado com sucesso para ${talento.nome}!|"
+                                th:aria-label="|Convidar ${talento.nome} para um projeto|">
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Convidar
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+</html>

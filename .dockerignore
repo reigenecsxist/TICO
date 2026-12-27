@@ -1,0 +1,4 @@
+target/
+dados/
+.git/
+*.md

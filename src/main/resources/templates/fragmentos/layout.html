@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!--
+    FRAGMENTOS COMUNS DO TICO
+    Pedaços de HTML que se repetiam em todas as telas. Cada tela chama o
+    fragmento com th:replace, por exemplo:
+
+        <aside th:replace="~{fragmentos/layout :: barraLateral('feed')}"></aside>
+
+    e o Thymeleaf troca aquela tag pelo conteúdo do fragmento. Para mudar o
+    menu, o cabeçalho ou o sino, basta mudar aqui.
+-->
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<!-- =====================================================================
+     1. CABEÇA (<head>): título da aba, fontes, ícones e CSS
+     Uso: <head th:replace="~{fragmentos/layout :: cabeca('Feed Acadêmico')}"></head>
+     ===================================================================== -->
+<head th:fragment="cabeca(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo} + ' - TICO'">TICO</title>
+    <!-- Fontes Google: Bricolage Grotesque (títulos) e Figtree (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ícones FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../static/style.css" th:href="@{/style.css}">
+</head>
+<body>
+
+<!-- =====================================================================
+     2. BARRA LATERAL (menu principal)
+     O parâmetro "ativo" diz qual item fica destacado: feed, perfil,
+     explorar, meus-projetos, candidaturas, talentos, editais ou configuracoes.
+     "Meus Projetos" só aparece para quem recruta ou coordena algum projeto,
+     e "Minhas Candidaturas" para quem está no modo "participar".
+     Inclui o link "Pular para o conteúdo", o primeiro item que o Tab
+     alcança, para quem navega pelo teclado não ter de passar pelo menu.
+     ===================================================================== -->
+<th:block th:fragment="barraLateral(ativo)">
+    <a href="#conteudo" class="pular-conteudo">Pular para o conteúdo</a>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <a th:href="@{/feed}" href="feed.html" class="app-brand-link" aria-label="TICO - ir para o feed">
+                <h2 class="app-brand">TICO</h2>
+            </a>
+            <button type="button" class="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <nav class="menu" id="menu-principal" aria-label="Menu principal">
+            <a th:href="@{/feed}" href="feed.html" class="menu-item"
+               th:classappend="${ativo == 'feed'} ? 'active'" th:aria-current="${ativo == 'feed'} ? 'page'">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span>Feed Inicial</span>
+            </a>
+            <a th:href="@{/perfil}" href="perfil.html" class="menu-item"
+               th:classappend="${ativo == 'perfil'} ? 'active'" th:aria-current="${ativo == 'perfil'} ? 'page'">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span>Meu Perfil</span>
+            </a>
+            <a th:href="@{/explorar}" href="explorar.html" class="menu-item"
+               th:classappend="${ativo == 'explorar'} ? 'active'" th:aria-current="${ativo == 'explorar'} ? 'page'">
+                <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                <span>Explorar Projetos</span>
+            </a>
+            <a th:if="${mostrarMeusProjetos}" th:href="@{/meus-projetos}" href="#" class="menu-item"
+               th:classappend="${ativo == 'meus-projetos'} ? 'active'" th:aria-current="${ativo == 'meus-projetos'} ? 'page'">
+                <i class="fa-solid fa-folder-tree" aria-hidden="true"></i>
+                <span>Meus Projetos</span>
+            </a>
+            <a th:if="${usuarioLogado != null and !usuarioLogado.recrutador}" th:href="@{/candidaturas}" href="#" class="menu-item"
+               th:classappend="${ativo == 'candidaturas'} ? 'active'" th:aria-current="${ativo == 'candidaturas'} ? 'page'">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                <span>Minhas Candidaturas</span>
+            </a>
+            <a th:href="@{/talentos}" href="talentos.html" class="menu-item"
+               th:classappend="${ativo == 'talentos'} ? 'active'" th:aria-current="${ativo == 'talentos'} ? 'page'">
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                <span>Banco de Talentos</span>
+            </a>
+            <a th:href="@{/editais}" href="editais-eventos.html" class="menu-item"
+               th:classappend="${ativo == 'editais'} ? 'active'" th:aria-current="${ativo == 'editais'} ? 'page'">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                <span>Editais & Eventos</span>
+                <span class="badge-count" th:text="${totalEditaisAbertos}"
+                      th:aria-label="|${totalEditaisAbertos} editais abertos|">3</span>
+            </a>
+            <a th:href="@{/configuracoes}" href="configuracoes.html" class="menu-item"
+               th:classappend="${ativo == 'configuracoes'} ? 'active'" th:aria-current="${ativo == 'configuracoes'} ? 'page'">
+                <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                <span>Configurações</span>
+            </a>
+        </nav>
+
+        <div class="mascot-placeholder" aria-hidden="true">
+            <i class="fa-solid fa-dove"></i>
+        </div>
+    </aside>
+</th:block>
+
+<!-- =====================================================================
+     3. BARRA SUPERIOR (título da tela, busca, sino, usuário e sair)
+     Recebe valores com nome, e os que não forem informados ficam vazios:
+       titulo    - texto do <h1>
+       subtitulo - frase embaixo do título
+       busca     - texto de exemplo do campo de busca (sem ele, não há busca)
+       voltar    - endereço do botão Voltar (sem ele, não há botão)
+     Uso: <header th:replace="~{fragmentos/layout :: barraSuperior(titulo='Feed', busca='Buscar...')}"></header>
+     ===================================================================== -->
+<header class="topbar" th:fragment="barraSuperior">
+    <!-- Mensagem de uma ação anterior (flash attribute "aviso" do controller): o JavaScript mostra como aviso -->
+    <div hidden th:if="${aviso != null}" th:attr="data-aviso-inicial=${aviso}"></div>
+    <div th:classappend="${voltar != null} ? 'u-d-flex u-alinhar-centro u-gap-12'">
+        <a th:if="${voltar != null}" th:href="@{${voltar}}" href="explorar.html" class="btn-outline btn-sm" aria-label="Voltar à lista">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar
+        </a>
+        <div>
+            <h1 th:text="${titulo}">Título da tela</h1>
+            <p class="subtitle u-mb-0" th:if="${subtitulo != null}" th:text="${subtitulo}">Subtítulo</p>
+        </div>
+    </div>
+
+    <div class="topbar-actions">
+        <div class="search-box" th:if="${busca != null}" role="search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" th:placeholder="${busca}" th:aria-label="${busca}" placeholder="Buscar...">
+        </div>
+
+        <!-- Sino de notificações: o painel abre e fecha pelo JavaScript (script.js, seção 12) -->
+        <div class="notificacoes">
+            <button type="button" class="icon-btn-badge botao-notificacoes"
+                    aria-haspopup="true" aria-expanded="false" aria-controls="painel-notificacoes"
+                    th:aria-label="|Notificações: ${notificacoesNaoLidas} não lidas|">
+                <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                <span class="contador-notificacoes" th:text="${notificacoesNaoLidas}"
+                      th:hidden="${notificacoesNaoLidas == 0}">3</span>
+            </button>
+
+            <div class="painel-notificacoes" id="painel-notificacoes" role="region" aria-label="Notificações recentes" hidden>
+                <div class="painel-notificacoes-topo">
+                    <strong>Notificações</strong>
+                    <button type="button" class="botao-texto" data-marcar-todas>Marcar todas como lidas</button>
+                </div>
+                <ul class="lista-notificacoes">
+                    <li th:each="n : ${notificacoes}" class="item-notificacao"
+                        th:classappend="${n.lida} ? 'lida'" th:attr="data-id=${n.id}">
+                        <a th:href="@{${n.link}}" href="#">
+                            <span class="icone-notificacao" th:classappend="'tipo-' + ${n.tipo}" aria-hidden="true">
+                                <i th:class="${n.icone}" class="fa-solid fa-bell"></i>
+                            </span>
+                            <span class="texto-notificacao">
+                                <span th:text="${n.texto}">Texto da notificação</span>
+                                <small th:text="${n.tempo}">Há 3 horas</small>
+                            </span>
+                            <span class="marca-nao-lida" th:unless="${n.lida}" aria-label="não lida"></span>
+                        </a>
+                    </li>
+                </ul>
+                <p class="painel-notificacoes-vazio" th:if="${#lists.isEmpty(notificacoes)}">Nenhuma notificação por aqui.</p>
+                <a class="painel-notificacoes-todas" th:href="@{/notificacoes}" href="#">Ver todas</a>
+            </div>
+        </div>
+
+        <a th:href="@{/perfil}" href="perfil.html" class="topbar-user-badge" aria-label="Ir para o meu perfil">
+            <img th:src="${usuarioLogado.avatarUrl}" src="https://ui-avatars.com/api/?name=Gabriel+Moura&background=D46A4F&color=fff&size=80" alt="">
+            <div class="topbar-user-info">
+                <strong th:text="${usuarioLogado.nome}">Gabriel de Moura</strong>
+                <small th:text="${usuarioLogado.campus}">Câmpus Pires do Rio</small>
+            </div>
+        </a>
+
+        <a th:href="@{/logout}" href="login.html" class="logout-btn" title="Terminar sessão" aria-label="Terminar sessão">
+            <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+        </a>
+    </div>
+</header>
+
+<!-- =====================================================================
+     4. JANELA DE CANDIDATURA (uma só para todas as vagas)
+     Os botões "Candidatar-se" têm o atributo data-candidatura e trazem os
+     dados da vaga em atributos data-*. O JavaScript (seção 13) copia esses
+     dados para cá, coloca o id da vaga no campo escondido vagaId e compara
+     as competências exigidas com as do usuário (data-habilidades-usuario).
+     O envio é um POST normal para /projeto/{id}/candidatura
+     (CandidaturaController), que grava no banco e volta para a página.
+     ===================================================================== -->
+<div th:fragment="modalCandidatura" class="modal-overlay modal-candidatura" id="modal-candidatura"
+     role="dialog" aria-modal="true" aria-labelledby="titulo-candidatura" hidden
+     th:attr="data-habilidades-usuario=${usuarioLogado.habilidadesTexto}">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h3 id="titulo-candidatura">Candidatar-se à vaga</h3>
+            <button type="button" class="modal-close" data-fechar-modal aria-label="Fechar janela">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <form class="candidatura-form" method="post" novalidate
+              th:action="@{/projeto/{id}/candidatura(id=${projeto.id})}">
+            <input type="hidden" name="vagaId" value="">
+            <div class="modal-body">
+                <div class="modal-job-summary">
+                    <strong class="u-fs-14 u-cor-petroleo u-d-bloco" data-campo="vaga">Vaga</strong>
+                    <span class="u-fs-12 u-cor-secundario" data-campo="projeto">Projeto</span>
+                </div>
+
+                <div class="form-group">
+                    <span class="form-label">Candidato:</span>
+                    <p class="candidato-nome" th:text="|${usuarioLogado.nome} (${usuarioLogado.email})|">Gabriel de Moura</p>
+                </div>
+
+                <div class="form-group">
+                    <span class="form-label">Competências exigidas x as suas:</span>
+                    <ul class="comparacao-competencias" data-campo="competencias"></ul>
+                    <p class="resumo-afinidade" data-campo="afinidade" aria-live="polite"></p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="mensagem-candidatura">Mensagem ao orientador: <span class="required">*</span></label>
+                    <textarea id="mensagem-candidatura" name="mensagem" class="form-textarea" minlength="20" maxlength="1000" required
+                              placeholder="Conte por que você tem interesse no projeto e qual sua experiência com as tecnologias pedidas..."></textarea>
+                    <small class="mensagem-erro" id="erro-mensagem-candidatura" hidden>Escreva pelo menos 20 caracteres.</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-outline" data-fechar-modal>Cancelar</button>
+                <button type="submit" class="btn-primary"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Enviar candidatura</button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<!-- =====================================================================
+     5. SCRIPT comum a todas as telas
+     ===================================================================== -->
+<script th:fragment="scripts" src="../../static/script.js" th:src="@{/script.js}"></script>
+
+</body>
+</html>

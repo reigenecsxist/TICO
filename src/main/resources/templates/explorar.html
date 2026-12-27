@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeca('Explorar Oportunidades')}">
+    <meta charset="UTF-8">
+    <title>Explorar Oportunidades - TICO</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- Menu lateral: templates/fragmentos/layout.html -->
+        <aside class="sidebar" th:replace="~{fragmentos/layout :: barraLateral('explorar')}"></aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content" id="conteudo" tabindex="-1">
+            
+            <!-- Cabeçalho: templates/fragmentos/layout.html -->
+            <header class="topbar" th:replace="~{fragmentos/layout :: barraSuperior(titulo='Explorar Oportunidades', subtitulo='Encontre projetos acadêmicos com vagas ou descubra colaboradores com as habilidades certas.')}">
+                <h1>Explorar Oportunidades</h1>
+            </header>
+
+            <!-- Sistema de Abas Alternáveis (CSS Puro via Radio Buttons) -->
+            <input type="radio" name="explore-tab" id="tab-projetos" class="tab-radio-control" checked>
+            <input type="radio" name="explore-tab" id="tab-talentos" class="tab-radio-control">
+
+            <!-- Navegação de Abas -->
+            <div class="tabs-navigation">
+                <label for="tab-projetos" class="tab-nav-item">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Buscar Projetos</span>
+                    <span class="badge-tag-count" th:text="|${#lists.size(projetos)} Abertos|">6 Abertos</span>
+                </label>
+                <label for="tab-talentos" class="tab-nav-item">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                    <span>Buscar Talentos</span>
+                    <span class="badge-tag-count" th:text="|${#lists.size(talentos)} Disponíveis|">6 Disponíveis</span>
+                </label>
+            </div>
+
+            <!-- Barra de Busca e Filtros Rápidos (Compartilhada) -->
+            <div class="filter-bar">
+                <form class="filter-form" action="#" method="GET">
+                    
+                    <div class="filter-search-input">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" placeholder="Palavra-chave (ex: Java, IoT, Hidroponia, Agro...)" aria-label="Buscar por palavra-chave">
+                    </div>
+
+                    <div>
+                        <select class="form-select u-p-10-14 u-fs-13 u-fundo-claro" aria-label="Curso ou área">
+                            <option value="">Todos os Cursos / Áreas</option>
+                            <option value="eng-software">Engenharia de Software</option>
+                            <option value="sistemas-internet">Sistemas para Internet</option>
+                            <option value="agronomia">Agronomia</option>
+                            <option value="farmacia">Farmácia</option>
+                            <option value="eng-civil">Engenharia Civil</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <select class="form-select u-p-10-14 u-fs-13 u-fundo-claro" aria-label="Câmpus">
+                            <option value="">Todos os Câmpus UEG</option>
+                            <option value="anapolis">Anápolis (CET)</option>
+                            <option value="pires-do-rio">Pires do Rio</option>
+                            <option value="goiania">Goiânia / Cora Coralina</option>
+                            <option value="morrinhos">Morrinhos</option>
+                            <option value="itumbiara">Itumbiara</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary u-p-10-18">
+                        <i class="fa-solid fa-filter"></i> Filtrar
+                    </button>
+                </form>
+
+                <!-- Pílulas de Filtro Rápido por Habilidade -->
+                <div class="quick-filter-pills">
+                    <span>Habilidades em alta:</span>
+                    <a href="#" class="quick-pill active">Todas</a>
+                    <a href="#" class="quick-pill">Java / Spring</a>
+                    <a href="#" class="quick-pill">Eletrônica / ESP32</a>
+                    <a href="#" class="quick-pill">Hidroponia</a>
+                    <a href="#" class="quick-pill">UI/UX Design</a>
+                    <a href="#" class="quick-pill">Python</a>
+                    <a href="#" class="quick-pill">Soldagem MIG</a>
+                    <a href="#" class="quick-pill">SQL / Postgres</a>
+                </div>
+            </div>
+
+            <!-- ================= PAINEL 1: VITRINE DE PROJETOS ================= -->
+            <div id="painel-projetos">
+                
+                <div class="u-d-flex u-justificar-entre u-alinhar-centro u-mb-20">
+                    <h3 class="u-fs-18 u-cor-petroleo">
+                        Projetos com Vagas de Pareamento Abertas
+                    </h3>
+                    <a th:if="${usuarioLogado.recrutador}" th:href="@{/projetos/novo}" href="#" class="btn-primary btn-sm">
+                        <i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Publicar projeto
+                    </a>
+                    <span class="contador-resultados" id="contador-projetos" aria-live="polite" th:text="|Exibindo ${#lists.size(projetos)} projetos|">Exibindo 6 projetos</span>
+                </div>
+
+                <div class="cards-grid">
+
+                    <!-- Um card para cada projeto da lista "projetos" (ExplorarController) -->
+                    <div class="project-card-item" th:each="projeto : ${projetos}">
+                        <div>
+                            <div class="project-card-header">
+                                <span class="badge-category"><i th:class="${projeto.categoriaIcone}" class="fa-solid fa-seedling" aria-hidden="true"></i> <span th:text="${projeto.categoria}">Extensão</span></span>
+                                <span class="status-badge" th:classappend="${projeto.classeVagas}" th:text="${projeto.textoVagas}">3 Vagas</span>
+                            </div>
+
+                            <h4 class="project-card-title">
+                                <a href="projeto-detalhes.html" th:href="@{|/projeto/${projeto.id}|}" th:text="${projeto.titulo}">Estufa Semi-Hidropônica Integrada com IoT e Automação Solar</a>
+                            </h4>
+
+                            <p class="project-card-desc" th:text="${projeto.resumo}">
+                                Estruturação de estufa com monitoramento de umidade, condutividade e temperatura via ESP32 para agricultores familiares.
+                            </p>
+
+                            <div class="project-card-skills">
+                                <span class="skill-tag" th:each="hab : ${projeto.habilidades}"><i th:class="${hab.icone}" class="fa-brands fa-java" aria-hidden="true"></i> <span th:text="${hab.nome}">Java</span></span>
+                            </div>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <div class="project-leader-info">
+                                <img th:src="${projeto.liderAvatar}" src="https://ui-avatars.com/api/?name=Ricardo+Albuquerque&background=182229&color=fff&size=68" alt="">
+                                <div>
+                                    <strong th:text="${projeto.liderNome}">Prof. Ricardo A.</strong>
+                                    <small th:text="${projeto.liderDescricao}">UEG Anápolis (CET)</small>
+                                </div>
+                            </div>
+                            <a href="projeto-detalhes.html" th:href="@{|/projeto/${projeto.id}#vagas|}" class="btn-sm"
+                               th:classappend="${projeto.aceitaCandidaturas} ? 'btn-primary' : 'btn-outline'"
+                               th:aria-label="|Ver vagas do projeto ${projeto.titulo}|">
+                                Ver Vagas <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ================= PAINEL 2: BANCO DE TALENTOS ================= -->
+            <div id="painel-talentos">
+                
+                <div class="u-d-flex u-justificar-entre u-alinhar-centro u-mb-20">
+                    <h3 class="u-fs-18 u-cor-petroleo">
+                        Estudantes e Pesquisadores com Habilidades Cadastradas
+                    </h3>
+                    <span class="u-fs-13 u-cor-secundario" th:text="|Exibindo ${#lists.size(talentos)} talentos|">Exibindo 6 talentos</span>
+                </div>
+
+                <div class="cards-grid">
+
+                    <!-- Um card para cada talento da lista "talentos" -->
+                    <div class="talent-card-item" th:each="talento : ${talentos}">
+                        <div class="talent-header">
+                            <div class="talent-avatar-wrapper">
+                                <img th:src="${talento.avatarUrl}" src="https://ui-avatars.com/api/?name=Kawic+Brito&background=182229&color=fff&size=120" alt="" class="talent-avatar">
+                                <span class="talent-status-dot" th:title="${talento.disponibilidadeTexto}" title="Disponível"></span>
+                            </div>
+                            <div class="talent-details">
+                                <h4 th:text="${talento.nome}">Kawic Araújo Brito</h4>
+                                <span class="talent-course" th:text="${talento.curso}">Sistemas para Internet</span>
+                                <span class="talent-campus" th:text="|${talento.campus} • ${talento.periodo}|">Câmpus Pires do Rio • 4º período</span>
+                            </div>
+                        </div>
+
+                        <p class="talent-bio" th:text="${talento.bio}">
+                            Especialista em levantamento de requisitos, prototipagem ágil e desenvolvimento frontend com CSS moderno e acessível.
+                        </p>
+
+                        <div class="skills-container u-mt-0 u-mb-16">
+                            <span class="skill-tag" th:each="hab : ${talento.habilidades}"><i th:class="${hab.icone}" class="fa-brands fa-html5" aria-hidden="true"></i> <span th:text="${hab.nome}">HTML5/CSS3</span></span>
+                        </div>
+
+                        <div class="talent-footer">
+                            <a href="perfil.html" th:href="@{|/talentos/${talento.id}|}" class="btn-outline btn-sm u-flex-1"
+                               th:aria-label="|Ver perfil de ${talento.nome}|">
+                                <i class="fa-regular fa-user" aria-hidden="true"></i> Ver Perfil
+                            </a>
+                            <a href="#modal-convite-talento" class="btn-primary btn-sm u-flex-1"
+                               th:aria-label="|Convidar ${talento.nome} para um projeto|">
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Convidar
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MODAL DE CONVITE PARA PROJETO (CSS PURO :target) -->
+    <div id="modal-convite-talento" class="modal-overlay">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>Convidar Talento para o Projeto</h3>
+                <a href="#" class="modal-close" title="Fechar modal"><i class="fa-solid fa-xmark"></i></a>
+            </div>
+
+            <form action="explorar.html" th:action="@{/explorar}" method="GET" data-aviso-envio="Convite enviado! O estudante será avisado pelo sino de notificações.">
+                <div class="modal-body">
+                    <p class="u-fs-13 u-cor-secundario u-lh-1_5">
+                        Envie um convite oficial direto pelo <span class="app-brand">TICO</span>. O estudante receberá a notificação em seu mural acadêmico e e-mail institucional.
+                    </p>
+
+                    <div class="form-group">
+                        <label class="form-label" for="meuProjeto">Selecione seu Projeto: <span class="required">*</span></label>
+                        <select id="meuProjeto" class="form-select" required>
+                            <option value="estufa" selected>Estufa Semi-Hidropônica Integrada com IoT e Automação Solar</option>
+                            <option value="tico">Módulo TICO - Plataforma GAIO</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="vagaDestinada">Vaga Destinada: <span class="required">*</span></label>
+                        <select id="vagaDestinada" class="form-select" required>
+                            <option value="vaga1">Desenvolvedor Backend (Java & Spring Boot)</option>
+                            <option value="vaga2">Especialista em Sensores e Automação IoT</option>
+                            <option value="vaga3">Designer de Interface (UI/UX)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="mensagemConvite">Mensagem de Convite: <span class="required">*</span></label>
+                        <textarea id="mensagemConvite" class="form-textarea" placeholder="Olá! Vimos suas tags de habilidades no TICO e gostaríamos de te convidar para compor nossa equipe neste projeto..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <a href="#" class="btn-outline">Cancelar</a>
+                    <button type="submit" class="btn-primary">
+                        <i class="fa-solid fa-paper-plane"></i> Enviar Convite
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../static/script.js" th:replace="~{fragmentos/layout :: scripts}"></script>
+</body>
+</html>
